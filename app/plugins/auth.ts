@@ -1,11 +1,10 @@
 import type { IAuthUser } from '~/shared/types/type.user';
-
 //! This plugin run on server once when the application initialize at the first time, and run in client when hydration
 export default defineNuxtPlugin(async () => {
   const runtimeConfig = useRuntimeConfig();
   const requestFetch = useRequestFetch();
 
-  const { setUser, isAuthenticated } = useAuthStore();
+  const { setUser, isAuthenticated, clearnAuth } = useAuthStore();
 
   //-- Acquire to check with backend if current user is literally expired
   if (import.meta.server && !isAuthenticated) {
@@ -14,6 +13,8 @@ export default defineNuxtPlugin(async () => {
         `${runtimeConfig.public.apiBase}/auth/readme`,
         { credentials: 'include' },
       );
+
+      if (!response?.status) throw new Error('Backend error!');
 
       setUser({
         id: response?.data?.id,
@@ -30,6 +31,12 @@ export default defineNuxtPlugin(async () => {
         resources: response?.data?.resources,
         created_at: response?.data?.created_at,
       });
-    } catch (error) {}
+    } catch (err) {
+      console.info('xxx......');
+      const { code } = responseErrorExtrator(err);
+      if (code == '401' || code == '403') {
+        clearnAuth;
+      }
+    }
   }
 });

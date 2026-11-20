@@ -6,10 +6,12 @@ import IconClose from '~~/public/icons/x-close.svg';
 interface Props {
   title?: string;
   subtitle?: string;
+  headerClass?: string;
   preventAutoClose?: boolean;
+  hideCloseButton?: boolean;
 }
 
-withDefaults(defineProps<Props>(), { preventAutoClose: false });
+withDefaults(defineProps<Props>(), { preventAutoClose: false, hideCloseButton: false });
 
 const model = defineModel<boolean>({ required: true });
 
@@ -51,19 +53,23 @@ const closeModal = () => {
             <DialogPanel
               class="relative w-full max-w-md transform overflow-hidden rounded-2xl bg-white text-left align-middle shadow-lg transition-all"
             >
-              <div class="flex items-center justify-between px-5 pt-4">
-                <div class="flex flex-col gap-0">
-                  <DialogTitle
-                    v-if="title"
-                    as="h3"
-                    class="text-lg leading-6 font-semibold text-gray-900"
-                  >
-                    {{ title }}
-                  </DialogTitle>
-                  <p v-if="subtitle" class="text-[13px] text-gray-600">{{ subtitle }}</p>
+              <div class="flex items-center justify-between px-5 pt-4" :class="[headerClass]">
+                <div class="flex items-center gap-2">
+                  <slot name="icon-title"></slot>
+                  <div class="flex flex-col gap-0">
+                    <DialogTitle
+                      v-if="title"
+                      as="h3"
+                      class="text-lg leading-6 font-semibold text-gray-900"
+                    >
+                      {{ title }}
+                    </DialogTitle>
+                    <p v-if="subtitle" class="text-[13px] text-gray-600">{{ subtitle }}</p>
+                  </div>
                 </div>
 
                 <button
+                  v-if="!hideCloseButton"
                   @click.stop="closeModal"
                   class="ease-linears cursor-pointer rounded-lg bg-blue-50 p-1"
                 >

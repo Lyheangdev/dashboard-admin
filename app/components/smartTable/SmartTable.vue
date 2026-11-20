@@ -1,5 +1,8 @@
 <script setup lang="ts" generic="T extends IColumnsField, K extends ICollumnHeader<T>">
 import IconNotFoundData from '~~/public/icons/not-found-data.svg';
+import IconEdit from '~~/public/icons/edit.svg';
+import IconDelete from '~~/public/icons/trash.svg';
+import IconOption from '~~/public/icons/options.svg';
 
 import dayjs from 'dayjs';
 
@@ -9,12 +12,16 @@ interface Props {
   columnsConfig: K;
   displayFields: string[];
   defaultSortField: string;
+  defaultSortOrder?: ISortOrder;
+  defaultSortType?: ISortType;
   stickyField?: string;
   columnsData: ICollumnData<K>[];
 }
 
 const emiter = defineEmits<{
-  (event: 'onSelect', ids: number[]): void;
+  (event: 'select', ids: number[]): void;
+  (event: 'delete', id: number | null): void;
+  (event: 'edit', id: number | null): void;
 }>();
 
 interface ISorting {
@@ -27,8 +34,8 @@ const props = withDefaults(defineProps<Props>(), { isLoading: false });
 const recordIds = ref<Set<number>>(new Set());
 const sorting = reactive<ISorting>({
   key: `${props.defaultSortField}`,
-  type: 'number',
-  order: 'asc',
+  type: props?.defaultSortType || 'number',
+  order: props?.defaultSortOrder || 'asc',
 });
 
 /**
@@ -143,6 +150,15 @@ const handleSelectIndividual = (isChecked: boolean, recordId: number | null | un
   else recordIds.value.delete(recordId);
 };
 
+//--- Watch active record selection ids
+watch(
+  recordIds,
+  (ids) => {
+    emiter('select', [...ids]);
+  },
+  { deep: true, immediate: false },
+);
+
 /**
  * @description: Handle sorting
  */
@@ -159,135 +175,206 @@ const checkStickyField = (colKey?: string | null) => {
   if (!props?.stickyField || !colKey) return false;
   return colKey == props.stickyField;
 };
+
+// ---
+const handleEdit = (id: number | null) => {
+  emiter('edit', id);
+};
+
+const handleDelete = (id: number | null) => {
+  emiter('delete', id);
+};
 </script>
 
 <template>
-  <div>
-    <ScrollableWrapper ref="tableScroll">
-      <table class="w-full table-fixed" :style="{ minWidth: `${dynamicMinWithTable}px` }">
-        <thead>
-          <tr>
-            <!--! Select all record -->
-            <th
-              :style="{ width: `40px` }"
-              class="sticky left-0 z-10 bg-blue-400/90 last:border-r-0"
-            >
-              <div class="flex items-center justify-center">
-                <SmartCheckBox :disabled="isLoading" @change="handleSelectAll" />
-              </div>
-            </th>
+  <ClientOnly>
+    <div class="relative">
+      <!-- Overlay loading -->
+      <div
+        v-if="isLoading"
+        class="absolute top-0 right-0 bottom-0 left-0 z-40 h-full w-full animate-pulse bg-white/70"
+      />
 
-            <!--! If you want other field to left sticky instead, just change the value of (i) which respect to the field index -->
-            <template v-for="([colKey, config], i) in Object.entries(columnsConfig)" :key="colKey">
-              <SmartColumn
-                v-if="displayFields.includes(colKey)"
-                :columnConfigs="config as ICollumnHeaderValue<T>"
-                :is-last-colmn="i == (headerConfigs || []).length - 1"
-                :class="{ 'sticky left-10 z-10 backdrop-blur-sm': checkStickyField(colKey) }"
-                @change="
-                  (width) => {
-                    handleColumnWidthResize(colKey, width);
-                  }
-                "
-                @sort="
-                  (sortOrder) =>
-                    handleSorting(
-                      colKey,
-                      sortOrder,
-                      (config as ICollumnHeaderValue<T>)?.sort?.sortType as ISortType,
-                    )
-                "
-              />
-            </template>
-          </tr>
-        </thead>
-
-        <tbody>
-          <template v-if="!recordsData?.length">
+      <ScrollableWrapper :is-loading="isLoading" ref="tableScroll">
+        <table class="w-full table-fixed" :style="{ minWidth: `${dynamicMinWithTable}px` }">
+          <thead>
             <tr>
-              <td :colspan="Object.keys(columnsConfig)?.length + 1">
-                <div class="flex flex-col items-center justify-center bg-blue-50 py-8">
-                  <IconNotFoundData class="size-12! text-blue-400" filled />
-                  <h5 class="text-sm font-medium">Data not found</h5>
-                  <p class="text-xs">Try to refetch your data again!</p>
+              <!--! Select all record -->
+              <th
+                :style="{ width: `40px` }"
+                class="sticky left-0 z-10! bg-blue-400/90 last:border-r-0"
+              >
+                <div class="flex items-center justify-center">
+                  <SmartCheckBox :disabled="isLoading" @change="handleSelectAll" />
                 </div>
-              </td>
-            </tr>
-          </template>
-          <template v-else>
-            <tr
-              v-for="(row, i) in recordsData"
-              :key="i"
-              class="border-b border-b-white/70 duration-200 ease-linear last:border-none even:bg-blue-200 hover:bg-blue-400"
-              :class="[
-                {
-                  'bg-blue-500 even:bg-blue-500': recordIds.has(
-                    extractRowDataProperty(row, 'id') as number,
-                  ),
-                },
-              ]"
-            >
-              <!--!select individual record  -->
-              <td class="borde-r sticky left-0 border-r-white bg-blue-50 text-sm last:border-none">
-                <div class="relative flex items-center justify-center">
-                  <SmartCheckBox
-                    :is-checked="recordIds.has(extractRowDataProperty(row, 'id') as number)"
-                    :disabled="isLoading"
-                    @change="
-                      (checked) =>
-                        handleSelectIndividual(
-                          checked,
-                          (row as Record<string, any>)['id'] as number,
-                        )
-                    "
-                  />
-                </div>
-              </td>
+              </th>
 
-              <!--! If you want other field to left sticky instead, just change the value of (j) which respect to the field index  -->
-              <template v-for="([colKey, valueData], j) in Object.entries(row)" :key="`${i}_${j}`">
-                <td
-                  v-if="displayFields.includes(String(colKey))"
-                  class="border-r border-r-white/70 bg-blue-50/70 text-sm last:border-none"
-                  :class="[
-                    'px-5 py-2',
-                    {
-                      'sticky left-10 z-10 bg-blue-200 px-8 text-center font-medium':
-                        checkStickyField(colKey),
-                    },
-                    headerConfigs[i]?.class,
-                  ]"
-                >
-                  <!-- Column Data -->
-                  <template v-if="extractColumnConfig(colKey)?.selfRender">
-                    <slot :col-field="colKey" :col-value="String(valueData)" />
-                  </template>
-                  <template v-else>
-                    <div class="flex items-center gap-2">
-                      <CopyClipboard
-                        v-if="!!extractColumnConfig(colKey)?.copied"
-                        :text="String(valueData)"
-                      />
-                      <span
-                        class="line-clamp-1 text-gray-700"
-                        :class="extractColumnConfig(colKey)?.textClass"
-                        >{{ valueData }}</span
-                      >
-                    </div>
-                  </template>
-                </td>
+              <!--! If you want other field to left sticky instead, just change the value of (i) which respect to the field index -->
+              <template
+                v-for="([colKey, config], i) in Object.entries(columnsConfig)"
+                :key="colKey"
+              >
+                <SmartColumn
+                  v-if="displayFields.includes(colKey)"
+                  :columnConfigs="config as ICollumnHeaderValue<T>"
+                  :is-last-colmn="i == (headerConfigs || []).length - 1"
+                  :class="{ 'sticky left-10 z-10 backdrop-blur-sm': checkStickyField(colKey) }"
+                  @change="
+                    (width) => {
+                      handleColumnWidthResize(colKey, width);
+                    }
+                  "
+                  @sort="
+                    (sortOrder) =>
+                      handleSorting(
+                        colKey,
+                        sortOrder,
+                        (config as ICollumnHeaderValue<T>)?.sort?.sortType as ISortType,
+                      )
+                  "
+                />
               </template>
-            </tr>
-          </template>
-        </tbody>
-      </table>
-    </ScrollableWrapper>
 
-    <!-- Data fetching loader -->
-    <div class="flex items-center justify-between rounded-b-lg bg-blue-400/90 py-2 pr-2.5 pl-1.5">
-      <span class="rounded-sm px-3 py-0.5 text-[11px] font-bold text-white">SVI AEC</span>
-      <SmartLoader :is-loading="isLoading" />
-      <span class="text-[11px] text-white">Smart Table 1.0.0</span>
+              <!--! Row Action -->
+              <th
+                :style="{ width: `80px` }"
+                class="sticky right-0 z-10 bg-blue-400 last:border-r-0"
+              >
+                <div class="flex items-center justify-center gap-1">
+                  <IconOption class="mt-1 size-3.5! text-gray-100" filled />
+                  <span class="text-xs text-white">Options</span>
+                </div>
+              </th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <template v-if="!recordsData?.length">
+              <tr>
+                <td :colspan="Object.keys(columnsConfig)?.length + 1">
+                  <div class="flex flex-col items-center justify-center bg-blue-50 py-8">
+                    <IconNotFoundData class="size-12! text-blue-400" filled />
+                    <h5 class="text-sm font-medium">Data not found</h5>
+                    <p class="text-xs">Try to refetch your data again!</p>
+                  </div>
+                </td>
+              </tr>
+            </template>
+            <template v-else>
+              <tr
+                v-for="(row, i) in recordsData"
+                :key="i"
+                class="border-b border-b-white/70 duration-200 ease-linear last:border-none even:bg-blue-200 hover:bg-blue-400"
+                :class="[
+                  {
+                    'bg-blue-500 even:bg-blue-500': recordIds.has(
+                      extractRowDataProperty(row, 'id') as number,
+                    ),
+                  },
+                ]"
+              >
+                <!--!select individual record  -->
+                <td
+                  class="borde-r sticky left-0 z-10! border-r-white bg-blue-50 text-sm last:border-none"
+                >
+                  <div class="relative flex items-center justify-center">
+                    <SmartCheckBox
+                      :is-checked="recordIds.has(extractRowDataProperty(row, 'id') as number)"
+                      :disabled="isLoading"
+                      @change="
+                        (checked) =>
+                          handleSelectIndividual(
+                            checked,
+                            (row as Record<string, any>)['id'] as number,
+                          )
+                      "
+                    />
+                  </div>
+                </td>
+
+                <!--! If you want other field to left sticky instead, just change the value of (j) which respect to the field index  -->
+                <template
+                  v-for="([colKey, valueData], j) in Object.entries(row)"
+                  :key="`${i}_${j}`"
+                >
+                  <td
+                    v-if="displayFields.includes(String(colKey))"
+                    class="border-r border-r-white/70 bg-blue-50/70 text-sm last:border-none"
+                    :class="[
+                      'px-5 py-1.5',
+                      {
+                        'sticky left-10 z-10 bg-blue-100! px-8 text-center font-medium':
+                          checkStickyField(colKey),
+                      },
+                      headerConfigs[i]?.class,
+                    ]"
+                  >
+                    <!-- Column Data -->
+                    <template v-if="extractColumnConfig(colKey)?.selfRender">
+                      <slot :col-field="colKey" :col-value="String(valueData)" />
+                    </template>
+                    <template v-else>
+                      <div class="flex items-center gap-2">
+                        <CopyClipboard
+                          v-if="!!extractColumnConfig(colKey)?.copied"
+                          :text="String(valueData)"
+                        />
+                        <span
+                          class="line-clamp-1 text-gray-700"
+                          :class="extractColumnConfig(colKey)?.textClass"
+                          >{{ valueData }}</span
+                        >
+                      </div>
+                    </template>
+                  </td>
+                </template>
+
+                <!-- Actions -->
+                <td class="sticky right-0 z-10 border-b-0 bg-blue-100 font-medium">
+                  <div class="flex items-center">
+                    <div class="flex h-10 w-1/2 items-center justify-center gap-1">
+                      <button
+                        @click.stop="
+                          () => {
+                            const id = row?.['id'] as unknown as number;
+                            handleEdit(id);
+                          }
+                        "
+                        class="cursor-pointer rounded-[5px] bg-white p-1"
+                      >
+                        <IconEdit class="size-3.5! text-blue-400" filled />
+                      </button>
+                    </div>
+                    <div class="h-10 w-px bg-white/60" />
+                    <div role="button" class="flex h-10 w-1/2 items-center justify-center gap-1">
+                      <button
+                        @click.stop="
+                          () => {
+                            const id = row?.['id'] as unknown as number;
+                            handleDelete(id);
+                          }
+                        "
+                        class="cursor-pointer rounded-[5px] bg-blue-400 p-1"
+                      >
+                        <IconDelete class="size-3.5! text-white" filled />
+                      </button>
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </ScrollableWrapper>
+
+      <!-- Data fetching loader -->
+      <div class="flex items-center justify-between rounded-b-lg bg-blue-400/90 py-2 pr-2.5 pl-1.5">
+        <span class="rounded-sm px-3 py-0.5 text-[11px] font-medium text-white"
+          >Copyright ©{{ new Date().getFullYear() }}</span
+        >
+        <SmartLoader :is-loading="isLoading" />
+        <span class="text-[11px] text-white">Smart Table 1.0.0</span>
+      </div>
     </div>
-  </div>
+  </ClientOnly>
 </template>

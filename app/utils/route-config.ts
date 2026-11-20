@@ -35,6 +35,10 @@ export const ROUTE = {
   ADMIN: '/admin',
   AUTH: '/auth',
 
+  $auth: function (path: '/login') {
+    return `${this.ADMIN}${path}`;
+  },
+
   $dashboard: function (path: ROUTE_DASHBOARD_TYPE) {
     return `${this.ADMIN}${path}`;
   },
@@ -52,8 +56,8 @@ export const ROUTE = {
     return `${this.ADMIN}${path}`;
   },
 
-  $settings: function (path: ROUTE_SETTINGS_TYPE) {
-    return `${this.ADMIN}${path}`;
+  $settings: function (path: ROUTE_SETTINGS_TYPE, params?: string) {
+    return `${this.ADMIN}${path}${params ? '/'.concat(params) : ''}`;
   },
 } as const;
 

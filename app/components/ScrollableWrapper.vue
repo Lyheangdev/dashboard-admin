@@ -1,4 +1,10 @@
 <script setup lang="ts">
+interface Props {
+  isLoading?: boolean;
+}
+
+defineProps<Props>();
+
 const scrollableContainerRef = useTemplateRef('table-scrollable-container');
 
 const trackerState = reactive({
@@ -70,7 +76,10 @@ onMounted(() => {
     <div
       ref="table-scrollable-container"
       class="scrollbar-thumb-primary relative cursor-auto scrollbar-none overflow-x-auto select-none"
-      :class="{ 'cursor-grab!': trackerState.isScrollable }"
+      :class="{
+        'cursor-grab!': trackerState.isScrollable && !isLoading,
+        'cursor-not-allowed! overflow-x-hidden!': isLoading,
+      }"
       @pointerdown.stop="handlePointerDown"
       @pointermove.stop="handlePointerMove"
       @pointerup.stop="handlePointerReleave"

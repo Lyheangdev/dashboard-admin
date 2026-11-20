@@ -4,3 +4,6 @@
 export { useActiveMenuPath } from './menu/useActiveMenu';
 export { useCollapseMenu } from './menu/useMenuCollapse';
 export { useSystemMenu } from './menu/useSystemMenu';
+
+export { useUserCreateForm } from './form/user/useUserCreateForm';
+export { useUserUpdateForm } from './form/user/useUserUpdateForm';

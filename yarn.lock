@@ -1770,6 +1770,18 @@
   resolved "https://registry.yarnpkg.com/@vue/shared/-/shared-3.5.45.tgz#7cf2a22b13b2f9d0fd01cd45fb6e7c8a41fa22b8"
   integrity sha512-ue9fgHmVNPlP7iW3+cxoBX/Cnlw53dHlVSw0JKGY6z1lObg8pHoj928M2nzG4/yVsMZ3NaRZ2s2z61uC16NDwQ==
 
+"@yusufceng1z/ding-vue@^0.0.6":
+  version "0.0.6"
+  resolved "https://registry.yarnpkg.com/@yusufceng1z/ding-vue/-/ding-vue-0.0.6.tgz#cf426d903583822e9558d5a8f6af4d8a44ef44c3"
+  integrity sha512-YgrVYjH/l4SqabbsUXSq7LGus8dWVOexrkCT6l4GMyOYtLo1FtwhaUzyfORWPc46cSgOsWI9VOCvP/uIYIuizA==
+  dependencies:
+    "@yusufceng1z/ding" "0.0.6"
+
+"@yusufceng1z/ding@0.0.6":
+  version "0.0.6"
+  resolved "https://registry.yarnpkg.com/@yusufceng1z/ding/-/ding-0.0.6.tgz#3198f45916e1599fd96966e814500c794952ee33"
+  integrity sha512-+lyjKToND4adhXO/oDmwabZQRp32wiEbm9gfZGdSi2E+0UmWmYfVRDEkEQkM1UjCOk6X3p+V3tZp6QcSYv2ftw==
+
 abbrev@^3.0.0:
   version "3.0.1"
   resolved "https://registry.yarnpkg.com/abbrev/-/abbrev-3.0.1.tgz#8ac8b3b5024d31464fe2a5feeea9f4536bf44025"

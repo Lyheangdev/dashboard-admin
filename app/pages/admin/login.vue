@@ -10,6 +10,7 @@ import IconCheck from '~~/public/icons/double-check.svg';
 import { useField, useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
 import * as z from 'zod';
+
 import type { IAuthUser } from '~/shared/types/type.user';
 
 definePageMeta({
@@ -59,47 +60,55 @@ const onSubmit = handleSubmit(async (formData) => {
   formState.error = false;
   formState.msg = '';
 
-  try {
-    const response = await $fetch<IApiSingleResponse<IAuthUser>>(
-      `${runtimeConfig.public.apiBase}/auth/login`,
-      {
-        method: 'POST',
-        body: { email: formData.email, password: formData.password },
-        credentials: 'include',
-      },
-    );
-
-    if (!response?.status) throw new Error('Someting went wrong with client side, check env!');
-
-    setUser({
-      id: response?.data?.id,
-      email: response?.data?.email,
-      bio: response?.data?.bio,
-      full_name: response?.data?.full_name,
-      code: response?.data?.code,
-      profile_url: response?.data?.profile_url,
-      isBanned: response?.data?.isBanned,
-      status: response?.data?.status,
-      role: response?.data?.role,
-      permissions: response?.data?.permissions,
-      views: response?.data?.views,
-      resources: response?.data?.resources,
-      created_at: response?.data?.created_at,
-    });
-
-    await navigateTo('/admin');
-  } catch (err) {
-    formState.error = true;
-    const { type, msg } = responseErrorExtrator(err);
-    if (type === 'error') formState.errorType = 'error';
-    else if (type === 'ban') formState.errorType = 'ban';
-    formState.msg = msg;
-  } finally {
-    formState.loading = false;
-  }
+  writeAsyncWrapper({
+    manualHandleErrorCatch: true,
+    beginBloackHandler: () => {
+      formState.loading = true;
+      formState.error = false;
+      formState.msg = '';
+      return true;
+    },
+    tryBlockHandler: async () => {
+      const response = await $fetch<IApiSingleResponse<IAuthUser>>(
+        `${runtimeConfig.public.apiBase}/auth/login`,
+        {
+          method: 'POST',
+          body: { email: formData.email, password: formData.password },
+          credentials: 'include',
+        },
+      );
+      if (!response?.status) throw new Error('Someting went wrong with client side, check env!');
+      setUser({
+        id: response?.data?.id,
+        email: response?.data?.email,
+        bio: response?.data?.bio,
+        full_name: response?.data?.full_name,
+        code: response?.data?.code,
+        profile_url: response?.data?.profile_url,
+        isBanned: response?.data?.isBanned,
+        status: response?.data?.status,
+        role: response?.data?.role,
+        permissions: response?.data?.permissions,
+        views: response?.data?.views,
+        resources: response?.data?.resources,
+        created_at: response?.data?.created_at,
+      });
+      await navigateTo('/admin');
+    },
+    catchBlockHandler: (err) => {
+      formState.error = true;
+      const { type, msg } = responseErrorExtrator(err);
+      if (type === 'error') formState.errorType = 'error';
+      else if (type === 'ban') formState.errorType = 'ban';
+      formState.msg = msg;
+    },
+    finallyBlockHandler: () => {
+      formState.loading = false;
+    },
+  });
 });
 
-// Toggle eye check
+//--- Toggle eye check
 const hanldeTogglePassword = () => {
   eyeCheck.value = !eyeCheck.value;
 };

@@ -3,6 +3,13 @@
 @theme {
   --font-ibm: 'IBM Plex Sans', sans-serif;
   --color-primary: #f3f3f3;
+
+  --animate-spin: spin-override-animate 400ms linear infinite;
+  @keyframes spin-override-animate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 }
 
 body {
@@ -27,6 +34,17 @@ body {
   transform: translateY(-8px);
 }
 
+.fade-enter-active,
+.fade-leave-active {
+  transition: all 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
 @keyframes toast-progress {
   from {
     width: 100%;
@@ -34,4 +52,14 @@ body {
   to {
     width: 0%;
   }
+}
+
+.tst-viewport {
+  --tst-radius: 12px;
+  --tst-bg: #fff;
+  --tst-fg: #404040;
+  --tst-success: #03b800;
+  --tst-error: #c2410c;
+  --tst-warning: #b45309;
+  --tst-info: #1d4ed8;
 }

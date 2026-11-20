@@ -1,3 +1,5 @@
+import { capitalize } from 'vue';
+
 export const formatNumber = (value: number) => {
   return new Intl.NumberFormat('en-US').format(value);
 };
@@ -15,7 +17,6 @@ export const debounce = <T extends (...args: any[]) => void>(fn: T, delay = 300)
   };
 };
 
-
 //--- Used with table
 export function defineColumnFields<const T extends readonly string[]>(fields: T) {
   return fields;
@@ -27,4 +28,16 @@ export const isInteractiveElement = (target: EventTarget | null) => {
   return !!target.closest(
     'button, input, textarea, select, a, [role="button"], [contenteditable="true"]',
   );
+};
+
+//--- Build column display
+export const buildColumnsDisplay = (cols: string[]) => {
+  return cols.map((colKey) => ({
+    label: colKey
+      .split('_')
+      .map((v) => capitalize(v))
+      .join(' '),
+    ckey: colKey,
+    show: colKey == 'id' ? false : true,
+  }));
 };

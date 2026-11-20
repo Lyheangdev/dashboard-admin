@@ -66,7 +66,7 @@ const accesshistory = [
     <Transition name="slide-right" mode="out-in">
       <div
         v-if="isHistoryCollapse"
-        class="fixed top-0 right-0 bottom-0 h-screen max-h-screen max-w-52 min-w-52 bg-white py-3.5 shadow-[-5px_0px_10px_0px_rgba(0,0,0,0.1)]"
+        class="fixed top-0 right-0 bottom-0 z-50 h-screen max-h-screen max-w-52 min-w-52 bg-white py-3.5 shadow-[-5px_0px_10px_0px_rgba(0,0,0,0.1)]"
       >
         <div class="pb-2.5">
           <div class="relative flex items-center gap-2 px-3">

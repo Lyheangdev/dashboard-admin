@@ -1,4 +1,4 @@
-import type { EMenu, EPermission, EResource } from './authorities';
+import type { EMenu, EPermission, EResource } from './authorities.enum';
 
 //*--- Check if exact one menu matched
 export const checkExactOneMenuExist = (menus: string[], menuCondition: EMenu) => {

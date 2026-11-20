@@ -1,5 +1,7 @@
 <script setup lang="ts">
 interface InputText {
+  type?: 'text' | 'password' | 'number' | 'email';
+  name: string;
   placeholder?: string;
   disabled?: boolean;
   inputClass?: string;
@@ -24,13 +26,15 @@ const hasTrailing = !!slot?.trailing;
     <slot name="leading"></slot>
     <div v-if="hasLeading" class="h-[70%] w-px bg-gray-300/70" />
     <input
+      :type="type || 'text'"
       v-model="model"
+      :name="name"
       :disabled="disabled"
       :placeholder="placeholder"
       :minlength="minlength"
       :maxlength="maxlength"
       :tabindex="tabindex"
-      class="mb-0.5 h-full grow rounded-xs placeholder:capitalize border-none text-sm leading-[100%]! text-gray-700 placeholder:text-sm placeholder:leading-[100%]! placeholder:text-gray-400 focus:border-none focus:ring-0 focus:outline-0 disabled:cursor-not-allowed!"
+      class="mb-0.5 h-full grow rounded-xs border-none text-sm leading-[100%]! text-gray-700 placeholder:text-sm placeholder:leading-[100%]! placeholder:text-gray-400 placeholder:capitalize focus:border-none focus:ring-0 focus:outline-0 disabled:cursor-not-allowed!"
       :class="[{ 'ml-1': hasLeading, 'mr-1': hasTrailing }, inputClass]"
     />
     <div v-if="hasTrailing" class="h-[70%] w-px bg-gray-300/70" />

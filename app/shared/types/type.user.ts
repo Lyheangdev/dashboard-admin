@@ -19,6 +19,20 @@ export interface IAuthUser {
   updated_at: string;
 }
 
+export interface IUser {
+  id: number;
+  first_name?: string | null;
+  last_name?: string | null;
+  email?: string;
+  bio?: string | null;
+  role?: { role?: string } | null;
+  code?: string | null;
+  status?: number;
+  isBanned: boolean;
+  created_at?: string;
+  created_by?: string;
+}
+
 export interface IUserStore {
   id?: number;
   full_name?: string;

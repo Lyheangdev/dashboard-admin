@@ -1,5 +1,6 @@
 <script setup lang="ts">
 interface InputTextArea {
+  name: string;
   placeholder?: string;
   disabled?: boolean;
   inputClass?: string;
@@ -16,6 +17,7 @@ const model = defineModel<string>();
 <template>
   <textarea
     v-model="model"
+    :name="name"
     :placeholder="placeholder"
     :rows="row"
     :disabled="disabled"

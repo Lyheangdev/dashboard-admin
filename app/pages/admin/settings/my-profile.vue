@@ -18,7 +18,10 @@ const runtimeConfig = useRuntimeConfig();
 </script>
 
 <template>
-  <PageLayoutContainer page-label="My Profile" container-class="bg-transparent! p-0! gap-3!">
+  <PageLayoutContainer
+    page-label="My Profile"
+    container-class="bg-transparent! p-0! flex flex-col gap-3!"
+  >
     <div class="flex flex-col gap-3 rounded-2xl border border-gray-200/80 bg-white pt-4 pb-6">
       <div class="flex items-end gap-4 px-6 pt-2 pb-1">
         <IconUserAccount

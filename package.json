@@ -3,11 +3,16 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "nuxt:upgrade": "npx nuxt upgrade",
+    "nuxt:clean": "npx nuxt cleanup",
     "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "launch": "node .output/server/index.mjs",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check"
   },
   "dependencies": {
     "@headlessui/vue": "1.7.23",
@@ -17,6 +22,7 @@
     "@pinia/nuxt": "1.0.3",
     "@tailwindcss/vite": "4.3.5",
     "@vee-validate/zod": "4.15.1",
+    "@yusufceng1z/ding-vue": "^0.0.6",
     "dayjs": "1.11.23",
     "highcharts": "13.1.1",
     "highcharts-vue": "2.0.2",
