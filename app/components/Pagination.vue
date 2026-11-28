@@ -122,6 +122,7 @@ const handleManualPageChange = () => {
         <span class="text-xs text-gray-500">Next</span>
       </div>
     </div>
+    <div class="h-5 w-px bg-gray-200/70" />
     <Popover class="relative">
       <PopoverButton class="border-0 ring-0 outline-0">
         <div class="flex cursor-pointer items-center gap-1.5 rounded-lg py-2">

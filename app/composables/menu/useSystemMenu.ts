@@ -7,7 +7,6 @@ import {
   checkExactOneMenuExist,
   checkExactOnePermissionExist,
   checkExactOneResourceExist,
-  checkSomePermissionExist,
   checkSomeResourceExist,
 } from '~/shared/utils/authorities-helper';
 import { EMenu, EPermission, EResource, ERole } from '~/shared/utils/authorities.enum';
@@ -248,13 +247,13 @@ export const useSystemMenu = () => {
                 ),
               },
               {
-                key: 'config-role-and-permission-key',
-                label: 'Config Roles & Permissions',
-                href: ROUTE.$settings('/settings/config-role-permission'),
-                isAuthorized: checkSomePermissionExist(auth.user?.permissions || [], [
-                  EPermission.PERMISSION_READ,
-                  EPermission.ROLE_READ,
-                ]), //! @isPermissionEnableFor
+                key: 'config-menu-key',
+                label: 'Manage Menu',
+                href: ROUTE.$settings('/settings/menus'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.VIEW_READ,
+                ), //! @isPermissionEnableFor
               },
             ],
           },
@@ -264,6 +263,7 @@ export const useSystemMenu = () => {
             isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [
               EResource.USER,
               EResource.SYSTEM_ACCESS,
+              EResource.USER_ACCESS,
             ]), //! @isResourceEnableFor
             subitems: [
               {
@@ -277,11 +277,11 @@ export const useSystemMenu = () => {
               },
               {
                 key: 'manage-user-access-key',
-                label: 'Manage User Access',
-                href: ROUTE.$settings('/settings/link-access'),
+                label: 'Manage Users Access',
+                href: ROUTE.$settings('/settings/user-accessibility'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
-                  EPermission.USER_READ,
+                  EPermission.USER_ACCESS_READ,
                 ), //! @isPermissionEnableFor
               },
             ],
@@ -296,7 +296,7 @@ export const useSystemMenu = () => {
                 label: 'My Profile',
                 href: ROUTE.$settings('/settings/my-profile'),
                 isAuthorized: checkExactOnePermissionExist(
-                  auth.user?.resources || [],
+                  auth.user?.permissions || [],
                   EPermission.ACCOUNT_READ,
                 ), //! @isPermissionEnableFor
               },
@@ -308,6 +308,10 @@ export const useSystemMenu = () => {
             isAuthorized: auth.user?.role === ERole.SUPERADMIN, //! @isResourceEnableFor
             subitems: [
               {
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.SSE_READ,
+                ), //! @isPermissionEnableFor
                 key: 'configure-sse-key',
                 label: 'Configure SSE',
                 href: '/sse',

@@ -13,7 +13,7 @@ withDefaults(
 </script>
 
 <template>
-  <div class="relative flex flex-col gap-1.5">
+  <div class="relative flex flex-col h-fit gap-1.5">
     <div class="flex items-center gap-1.5">
       <div class="flex items-center gap-1">
         <small class="ml-0.5 font-medium text-gray-600" :class="[labelClass]">{{ label }}</small>

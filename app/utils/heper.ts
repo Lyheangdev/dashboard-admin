@@ -31,13 +31,14 @@ export const isInteractiveElement = (target: EventTarget | null) => {
 };
 
 //--- Build column display
-export const buildColumnsDisplay = (cols: string[]) => {
+export const buildColumnsDisplay = (cols: string[], options?: { exclude_id: boolean }) => {
+  const { exclude_id = true } = options || {};
   return cols.map((colKey) => ({
     label: colKey
       .split('_')
       .map((v) => capitalize(v))
       .join(' '),
     ckey: colKey,
-    show: colKey == 'id' ? false : true,
+    show: colKey == 'id' && exclude_id ? false : true,
   }));
 };

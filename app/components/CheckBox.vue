@@ -26,18 +26,20 @@ watchEffect(() => {
 </script>
 
 <template>
-  <div class="relative size-5">
-    <input
-      type="checkbox"
-      :checked="checked"
-      @change="handleChange"
-      class="z-10! size-5 cursor-pointer appearance-none rounded-[5px] border border-blue-300"
-      :class="[checked ? 'border-0! border-none! bg-blue-400' : 'bg-white']"
-    />
-    <IconCheck
-      v-if="checked"
-      class="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-0! mt-0.5 ml-0.5 size-4! text-white select-none"
-      filled
-    />
-  </div>
+  <ClientOnly>
+    <div class="relative size-5">
+      <input
+        type="checkbox"
+        :checked="checked"
+        @change="handleChange"
+        class="z-10! size-5 cursor-pointer appearance-none rounded-[5px] border border-blue-300"
+        :class="[checked ? 'border-0! border-none! bg-blue-400' : 'bg-white']"
+      />
+      <IconCheck
+        v-if="checked"
+        class="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-0! mt-0.5 ml-0.5 size-4! text-white select-none"
+        filled
+      />
+    </div>
+  </ClientOnly>
 </template>

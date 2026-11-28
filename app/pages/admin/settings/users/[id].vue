@@ -3,9 +3,11 @@ import IconEdit from '~~/public/icons/animate-edit.svg';
 import IconSave from '~~/public/icons/save.svg';
 import IconLoader from '~~/public/icons/loader.svg';
 
-import type { IUser } from '~/shared/types/type.user';
+import type { IUser } from '~/shared/types/api.interface';
 import { EUSER_STATUS } from '~/shared/utils/user.enum';
 import { capitalize } from 'vue';
+import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
+import { EPermission } from '~/shared/utils/authorities.enum';
 
 useHead({
   title: 'Create User',
@@ -17,6 +19,7 @@ definePageMeta({
 
 const route = useRoute();
 const router = useRouter();
+const auth = useAuthStore();
 
 const { $url } = useApiUrlBuilder();
 
@@ -58,7 +61,7 @@ const {
 
 const onSubmit = handleSubmit(async (formdata) => {
   writeAsyncWrapper({
-    beginBloackHandler: () => {
+    beginBlockHandler: () => {
       formState.allowDirtyNavigation = true;
       if (!isDirtyForm.value) {
         formState.editable = false;
@@ -210,6 +213,12 @@ const unsaveChanged = () => {
               </BaseFieldSet>
 
               <BaseFieldSet
+                v-if="
+                  checkExactOnePermissionExist(
+                    auth.user?.permissions || [],
+                    EPermission.USER_UPDATE_STATUS,
+                  )
+                "
                 label="Activation Mode?"
                 class="col-span-1"
                 :required="false"
@@ -226,6 +235,9 @@ const unsaveChanged = () => {
               </BaseFieldSet>
 
               <BaseFieldSet
+                v-if="
+                  checkExactOnePermissionExist(auth.user?.permissions || [], EPermission.USER_BAN)
+                "
                 label="Ban accessiblity?"
                 class="col-span-1"
                 :required="false"

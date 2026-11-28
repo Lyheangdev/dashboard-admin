@@ -8,13 +8,13 @@ export const showToast = (opts: {
   description?: string;
   duration?: number;
 }) => {
-  const { message, type, description } = opts;
+  const { message, type, description, duration } = opts;
 
   switch (type) {
     case 'error':
       toast.error(message, {
         description: description,
-        duration: 3000,
+        duration: duration ?? 3000,
         action: {
           label: 'Undo',
           onClick: () => ({ type: 'error', title: 'Restored' }),
@@ -25,7 +25,7 @@ export const showToast = (opts: {
     case 'info':
       toast.info(message, {
         description: description,
-        duration: 3000,
+        duration: duration ?? 3000,
         action: {
           label: 'Undo',
           onClick: () => ({ type: 'info', title: 'Restored' }),
@@ -36,7 +36,7 @@ export const showToast = (opts: {
     case 'warning':
       toast.warning(message, {
         description: description,
-        duration: 3000,
+        duration: duration ?? 3000,
         action: {
           label: 'Undo',
           onClick: () => ({ type: 'warning', title: 'Restored' }),
@@ -48,7 +48,7 @@ export const showToast = (opts: {
     default:
       toast.success(message, {
         description: description,
-        duration: 3000,
+        duration: duration ?? 3000,
         action: {
           label: 'Undo',
           onClick: () => ({ type: 'success', title: 'Restored' }),

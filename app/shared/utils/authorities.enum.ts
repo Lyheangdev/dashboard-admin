@@ -24,6 +24,7 @@ export enum EResource {
   DASHBOARD = 'DASHBOARD',
   LOGIN = 'LOGIN',
   USER = 'USER',
+  USER_ACCESS = 'USER_ACCESS',
   ROLE = 'ROLE',
   PERMISSION = 'PERMISSION',
   SYSTEM_ACCESS = 'SYSTEM_ACCESS',
@@ -63,6 +64,12 @@ export enum EPermission {
   USER_BAN = `${EResource.USER}:${EAction.BAN}`,
   USER_UNBAN = `${EResource.USER}:${EAction.UNBAN}`,
   USER_UPDATE_STATUS = `${EResource.USER}:${EAction.UPDATE_STATUS}`,
+
+  // USER ACCESS
+  USER_ACCESS_READ = `${EResource.USER_ACCESS}:${EAction.READ}`,
+  USER_ACCESS_WRITE = `${EResource.USER_ACCESS}:${EAction.WRITE}`,
+  USER_ACCESS_UPDATE = `${EResource.USER_ACCESS}:${EAction.UPDATE}`,
+  USER_ACCESS_DELETE = `${EResource.USER_ACCESS}:${EAction.DELETE}`,
 
   // ROLE
   ROLE_READ = `${EResource.ROLE}:${EAction.READ}`,

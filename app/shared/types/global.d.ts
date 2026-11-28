@@ -3,7 +3,7 @@ import type { InjectionKey, Ref } from 'vue';
 declare global {
   export interface ISelectValue {
     label: string;
-    value: string;
+    value: any;
     disabled?: boolean;
   }
 

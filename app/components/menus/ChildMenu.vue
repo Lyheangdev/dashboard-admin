@@ -34,7 +34,6 @@ const isCollapse = inject(COLLAPSE_KEY);
             <Transition :key="sm.key" name="fade" mode="out-in" appear>
               <div>
                 <p
-                  v-if="sm?.label"
                   class="relative border-l-2 border-l-blue-100 pl-3 text-sm font-semibold text-gray-600"
                   :class="[
                     'after:content-[] after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-5 after:origin-left after:translate-x-[-1.3px] after:rotate-[53.13deg] after:rounded-l-xs after:bg-blue-100',
@@ -44,24 +43,28 @@ const isCollapse = inject(COLLAPSE_KEY);
                 </p>
 
                 <div :key="menu?.key" class="mt-3.5 ml-3 flex w-fit flex-col">
-                  <div
-                    v-for="(sm, i) in sm?.subitems || []"
-                    :key="sm?.key"
-                    class="group/submenu relative py-1.5 pl-4 before:absolute before:top-0 before:bottom-0 before:left-0 before:w-0.5 before:bg-blue-100 before:content-[''] hover:before:bg-blue-400! hover:before:transition-colors hover:before:duration-500"
-                    :class="[
-                      { 'font-medium before:bg-blue-500!': sm?.href == $route.path },
-                      { 'before:rounded-tr-xs': i === 0 },
-                    ]"
-                  >
-                    <NuxtLink
-                      v-if="sm?.label"
-                      :to="sm?.href"
-                      class="ease cursor-pointer text-sm text-gray-500 transition-colors duration-300 group-hover/submenu:text-blue-500"
-                      :class="[{ 'text-blue-500!': sm?.href == $route.path }]"
+                  <template v-for="(ssm, i) in sm?.subitems" :key="ssm?.key">
+                    <div
+                      v-if="Boolean(ssm?.isAuthorized)"
+                      class="group/submenu relative py-1.5 pl-4 before:absolute before:top-0 before:bottom-0 before:left-0 before:w-0.5 before:bg-blue-100 before:content-[''] hover:before:bg-blue-400! hover:before:transition-colors hover:before:duration-500"
+                      :class="[
+                        {
+                          'font-medium before:bg-blue-500!': $route.path.startsWith(
+                            ssm?.href || '',
+                          ),
+                          'before:rounded-tr-xs': i === 0,
+                        },
+                      ]"
                     >
-                      {{ sm?.label }}
-                    </NuxtLink>
-                  </div>
+                      <NuxtLink
+                        :to="ssm?.href"
+                        class="ease cursor-pointer text-sm text-gray-500 transition-colors duration-300 group-hover/submenu:text-blue-500"
+                        :class="[{ 'text-blue-500!': $route.path.startsWith(ssm?.href || '') }]"
+                      >
+                        {{ ssm?.label }}
+                      </NuxtLink>
+                    </div>
+                  </template>
                 </div>
               </div>
             </Transition>
@@ -69,6 +72,7 @@ const isCollapse = inject(COLLAPSE_KEY);
         </template>
       </div>
 
+      <!-- Logout section -->
       <div class="absolute right-0 bottom-0 left-0">
         <div
           class="flex items-center gap-1.5 bg-blue-300/50 bg-linear-to-r from-blue-400 px-2 py-2.5"

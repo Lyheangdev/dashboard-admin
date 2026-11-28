@@ -1,6 +1,6 @@
 interface IAsyncWrapper {
   manualHandleErrorCatch?: boolean;
-  beginBloackHandler?: () => any;
+  beginBlockHandler?: () => any;
   tryBlockHandler: () => Promise<void>;
   catchBlockHandler?: (err: unknown) => void;
   finallyBlockHandler?: () => void;
@@ -16,8 +16,8 @@ export const writeAsyncWrapper = async ({
 }: IAsyncWrapper) => {
   const auth = useAuthStore();
 
-  if (options?.beginBloackHandler) {
-    const cb = options.beginBloackHandler();
+  if (options?.beginBlockHandler) {
+    const cb = options.beginBlockHandler();
     if (!Boolean(cb)) return;
   }
 

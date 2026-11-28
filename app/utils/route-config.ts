@@ -1,8 +1,12 @@
 type ROUTE_SETTINGS_TYPE =
   | '/settings'
+  | '/settings/menus'
   | '/settings/roles'
+  | '/settings/roles/create'
   | '/settings/permissions'
   | '/settings/users'
+  | '/settings/user-accessibility'
+  | '/settings/user-accessibility/create'
   | '/settings/users/create'
   | '/settings/link-access'
   | '/settings/config-role-permission'

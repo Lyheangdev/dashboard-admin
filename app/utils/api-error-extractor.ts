@@ -27,6 +27,12 @@ export const responseErrorExtrator = (errorObjet: unknown): IErrorExtractorType 
       case '403':
         return { type: 'ban', code: errCode, msg: errMsg };
 
+      case '500':
+      case '502':
+      case '503':
+      case '504':
+        return { type: 'error', code: errCode, msg: errMsg };
+
       default:
         return {
           type: 'error',
@@ -66,6 +72,12 @@ export const responseNuxtErrorExtrator = (
 
     case '403':
       return { type: 'ban', code: errCode, msg: errMsg };
+
+    case '500':
+    case '502':
+    case '503':
+    case '504':
+      return { type: 'error', code: errCode, msg: errMsg };
 
     default:
       return {

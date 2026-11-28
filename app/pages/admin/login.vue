@@ -11,7 +11,7 @@ import { useField, useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
 import * as z from 'zod';
 
-import type { IAuthUser } from '~/shared/types/type.user';
+import type { IAuthUser } from '~/shared/types/api.interface';
 
 definePageMeta({
   layout: 'default',
@@ -62,7 +62,7 @@ const onSubmit = handleSubmit(async (formData) => {
 
   writeAsyncWrapper({
     manualHandleErrorCatch: true,
-    beginBloackHandler: () => {
+    beginBlockHandler: () => {
       formState.loading = true;
       formState.error = false;
       formState.msg = '';

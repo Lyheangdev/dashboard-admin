@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { IAuthUser } from '~/shared/types/type.user';
+import type { IAuthUser } from '~/shared/types/api.interface';
 import IconEarthLogo from '~~/public/icons/globe-logo.svg';
 import IconLogout from '~~/public/icons/logout.svg';
 import IconLoader from '~~/public/icons/loader.svg';
@@ -10,7 +10,7 @@ defineEmits<{
 }>();
 
 const runtimeConfig = useRuntimeConfig();
-const { clearnAuth } = useAuthStore();
+const { clearnAuth, clearSseStatus } = useAuthStore();
 
 const isLoading = ref(false);
 const openModal = ref(false);
@@ -24,6 +24,7 @@ const handleLogout = async () => {
         { credentials: 'include' },
       );
       if (!response?.status) throw new Error('Backend Error!');
+      clearSseStatus();
       clearnAuth();
       await navigateTo(ROUTE.$auth('/login'), { replace: true });
       console.info('run in logout ....');
@@ -43,7 +44,7 @@ const handleLogout = async () => {
     subtitle="Are you sure you want to logout?"
     hide-close-button
   >
-    <div class="flex items-center gap-1.5 py-1.5">
+    <div class="flex items-center gap-1.5 px-5 py-1.5">
       <button
         @click.stop="openModal = false"
         class="max-w-1/2 shrink-0 grow cursor-pointer rounded-lg bg-blue-400 py-2 text-sm text-white"

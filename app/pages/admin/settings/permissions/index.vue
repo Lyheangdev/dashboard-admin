@@ -1,12 +1,21 @@
 <script setup lang="ts">
+import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
 import { EPermission } from '~/shared/utils/authorities.enum';
+
+useHead({
+  title: 'Manager Permissions',
+});
 
 definePageMeta({
   layout: 'admin',
   middleware: [
     function () {
       const auth = useAuthStore();
-      if (!auth.user?.permissions?.includes(EPermission.PERMISSION_READ)) {
+      const isAllow = checkExactOnePermissionExist(
+        auth.user?.permissions || [],
+        EPermission.PERMISSION_READ,
+      );
+      if (!isAllow) {
         return showError({
           statusCode: 403,
           statusMessage: 'Access Denied',
@@ -19,7 +28,7 @@ definePageMeta({
 </script>
 
 <template>
-  <PageLayoutContainer page-label="Manage Permission">
-    <!-- <PermissionPageTable /> -->
+  <PageLayoutContainer page-label="Manage Permissions" container-class="p-0!">
+    <PermissionTable />
   </PageLayoutContainer>
 </template>

@@ -2,7 +2,7 @@ import { useField, useForm } from 'vee-validate';
 import { toTypedSchema } from '@vee-validate/zod';
 import * as z from 'zod';
 import { EUSER_ACCESSIBILITY, EUSER_STATUS } from '~/shared/utils/user.enum';
-import type { IUser } from '~/shared/types/type.user';
+import type { IUser } from '~/shared/types/api.interface';
 
 export const useUserUpdateForm = (user: Ref<IUser | undefined>, status: Ref<string>) => {
   const updateUserSchema = toTypedSchema(

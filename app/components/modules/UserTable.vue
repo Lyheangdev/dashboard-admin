@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import type { IUser } from '~/shared/types/type.user';
+import type { IUser } from '~/shared/types/api.interface';
 
 import IconPlus from '~~/public/icons/plus.svg';
 import { EUSER_STATUS } from '~/shared/utils/user.enum';
+import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
+import { EPermission } from '~/shared/utils/authorities.enum';
 
 const columnFields = defineColumnFields([
   'id',
@@ -40,6 +42,7 @@ const {
 
 const isBanned = ref<boolean | undefined>(undefined);
 const status = ref<number | undefined>(undefined);
+const auth = useAuthStore();
 
 const { $url } = useApiUrlBuilder();
 
@@ -120,13 +123,14 @@ const triggerMultipleDeleteModal = () => {
  */
 const handleDeleteOnlyOneRecord = async () => {
   writeAsyncWrapper({
-    beginBloackHandler: () => {
+    beginBlockHandler: () => {
       updateLoading(true);
       if (toValue(recordId)) return true;
       showToast({
         type: 'warning',
         message: 'Missing record id, unable to proceed delete operation.',
       });
+      updateLoading(false);
       return false;
     },
     tryBlockHandler: async () => {
@@ -153,13 +157,14 @@ const handleDeleteOnlyOneRecord = async () => {
  */
 const handleDeleteMultipleRecords = async () => {
   writeAsyncWrapper({
-    beginBloackHandler: () => {
+    beginBlockHandler: () => {
       updateLoading(true);
       if (toValue(recordIds)?.length) return true;
       showToast({
         type: 'warning',
         message: 'Missing record ids, unable to proceed delete operation.',
       });
+      updateLoading(false);
       return false;
     },
     tryBlockHandler: async () => {
@@ -214,6 +219,9 @@ const handleDeleteRecord = async () => {
         <div class="flex items-center gap-2">
           <Transition name="fade" mode="out-in">
             <DeleteIconButton
+              v-if="
+                checkExactOnePermissionExist(auth.user?.permissions || [], EPermission.USER_DELETE)
+              "
               :is-loading="isLoading"
               :is-open="!!recordIds?.length"
               @click="triggerMultipleDeleteModal"
@@ -283,6 +291,12 @@ const handleDeleteRecord = async () => {
           :sticky-field="'email'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
+          :is-allow-deletion="
+            checkExactOnePermissionExist(auth.user?.permissions || [], EPermission.USER_DELETE)
+          "
+          :is-allow-modification="
+            checkExactOnePermissionExist(auth.user?.permissions || [], EPermission.USER_UPDATE)
+          "
           :columns-config="{
             id: {
               key: 'id',
@@ -305,7 +319,7 @@ const handleDeleteRecord = async () => {
               key: 'status',
               label: 'Activation Mode',
               type: String,
-              width: 150,
+              width: 160,
               selfRender: true,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
@@ -386,7 +400,7 @@ const handleDeleteRecord = async () => {
           <template #default="{ colField, colValue }">
             <div
               v-if="colField == 'status'"
-              class="flex w-fit items-center gap-1.5 rounded-lg px-1.5 py-1.5"
+              class="flex w-fit items-center gap-1.5 rounded-lg px-1.5"
             >
               <div
                 class="relative size-4 rounded-full bg-green-400/20"
@@ -406,7 +420,7 @@ const handleDeleteRecord = async () => {
 
             <div
               v-if="colField == 'isBanned'"
-              class="flex w-fit items-center gap-2.5 rounded-lg px-3 py-1.5"
+              class="flex w-fit items-center gap-2.5 rounded-lg px-3"
             >
               <div
                 class="size-1.5 rounded-full bg-red-300"

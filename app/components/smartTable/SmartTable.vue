@@ -7,6 +7,7 @@ import IconOption from '~~/public/icons/options.svg';
 import dayjs from 'dayjs';
 
 interface Props {
+  hideOptions?: boolean;
   isLoading?: boolean;
   columnFileds: T;
   columnsConfig: K;
@@ -16,6 +17,8 @@ interface Props {
   defaultSortType?: ISortType;
   stickyField?: string;
   columnsData: ICollumnData<K>[];
+  isAllowDeletion?: boolean;
+  isAllowModification?: boolean;
 }
 
 const emiter = defineEmits<{
@@ -30,7 +33,12 @@ interface ISorting {
   type: ISortType;
 }
 
-const props = withDefaults(defineProps<Props>(), { isLoading: false });
+const props = withDefaults(defineProps<Props>(), {
+  isLoading: false,
+  hideOptions: false,
+  isAllowDeletion: true,
+  isAllowModification: true,
+});
 const recordIds = ref<Set<number>>(new Set());
 const sorting = reactive<ISorting>({
   key: `${props.defaultSortField}`,
@@ -237,6 +245,7 @@ const handleDelete = (id: number | null) => {
 
               <!--! Row Action -->
               <th
+                v-if="!hideOptions && (isAllowDeletion || isAllowModification)"
                 :style="{ width: `80px` }"
                 class="sticky right-0 z-10 bg-blue-400 last:border-r-0"
               >
@@ -301,7 +310,7 @@ const handleDelete = (id: number | null) => {
                     v-if="displayFields.includes(String(colKey))"
                     class="border-r border-r-white/70 bg-blue-50/70 text-sm last:border-none"
                     :class="[
-                      'px-5 py-1.5',
+                      'px-5 py-2.5',
                       {
                         'sticky left-10 z-10 bg-blue-100! px-8 text-center font-medium':
                           checkStickyField(colKey),
@@ -330,9 +339,15 @@ const handleDelete = (id: number | null) => {
                 </template>
 
                 <!-- Actions -->
-                <td class="sticky right-0 z-10 border-b-0 bg-blue-100 font-medium">
+                <td
+                  v-if="!hideOptions && (isAllowDeletion || isAllowModification)"
+                  class="sticky right-0 z-10 border-b-0 bg-blue-100 font-medium"
+                >
                   <div class="flex items-center">
-                    <div class="flex h-10 w-1/2 items-center justify-center gap-1">
+                    <div
+                      v-if="Boolean(isAllowModification)"
+                      class="flex h-7 w-1/2 grow items-center justify-center gap-1"
+                    >
                       <button
                         @click.stop="
                           () => {
@@ -345,8 +360,12 @@ const handleDelete = (id: number | null) => {
                         <IconEdit class="size-3.5! text-blue-400" filled />
                       </button>
                     </div>
-                    <div class="h-10 w-px bg-white/60" />
-                    <div role="button" class="flex h-10 w-1/2 items-center justify-center gap-1">
+                    <div v-if="Boolean(isAllowDeletion)" class="h-7 w-px bg-white/60" />
+                    <div
+                      v-if="Boolean(isAllowDeletion)"
+                      role="button"
+                      class="flex h-7 w-1/2 grow items-center justify-center gap-1"
+                    >
                       <button
                         @click.stop="
                           () => {

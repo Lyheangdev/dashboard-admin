@@ -82,7 +82,7 @@ const closeModal = () => {
 
               <div class="mt-2.5 h-px w-full bg-gray-200/60" />
 
-              <div class="px-5 pt-3 pb-4">
+              <div class="pt-3 pb-4">
                 <slot />
               </div>
             </DialogPanel>

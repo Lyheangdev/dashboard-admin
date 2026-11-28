@@ -42,7 +42,7 @@ useUnsavedChanges(
     @update:model-value="$emit('showModal', !openModal)"
     hide-close-button
   >
-    <div class="flex items-center gap-1.5 py-1.5">
+    <div class="flex items-center gap-1.5 px-5 py-1.5">
       <button
         @click.stop="$emit('unsaveChanged')"
         class="max-w-1/2 shrink-0 grow cursor-pointer rounded-lg bg-blue-400 py-2 text-sm text-white"

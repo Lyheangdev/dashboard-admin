@@ -7,6 +7,8 @@ interface Props {
   isSingleDelete: boolean;
   dimissBtnLabel?: string;
   confirmBtnLabel?: string;
+  title?: string;
+  subtitle?: string;
 }
 withDefaults(defineProps<Props>(), {
   dimissBtnLabel: 'Dismiss',
@@ -26,15 +28,18 @@ const model = defineModel<boolean>({ required: true });
     v-model="model"
     hide-close-button
     header-class="pt-6"
-    :title="!!isSingleDelete ? 'Delete Record!' : 'Delete Records'"
-    :subtitle="`This action will permanently delete your ${!!isSingleDelete ? 'record' : 'records'}?`"
+    :title="title || (!!isSingleDelete ? 'Delete Record!' : 'Delete Records')"
+    :subtitle="
+      subtitle ||
+      `This action will permanently delete your ${!!isSingleDelete ? 'record' : 'records'}?`
+    "
   >
     <template #icon-title>
       <div class="flex size-11 items-center justify-center rounded-full bg-red-50">
         <IconExclaim class="size-9! text-red-600" filled />
       </div>
     </template>
-    <div class="flex items-center gap-1.5 py-1.5">
+    <div class="flex items-center gap-1.5 py-1.5 px-5">
       <button
         @click.stop="$emit('dismiss')"
         class="grow cursor-pointer rounded-lg bg-blue-400 py-2 text-sm text-white"

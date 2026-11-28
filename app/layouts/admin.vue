@@ -41,7 +41,6 @@ const accesshistory = [
     >
       <ParentMenu :active-menu-key="activeMenuPath || ''" :menu="menu" @click="handleMenuClick" />
       <ChildMenu :menu="activeMenu" />
-
       <button
         class="ease absolute top-0 right-0 z-30 translate-3/5 cursor-pointer transition-transform duration-150"
         :class="[{ 'rotate-180': isSubmenuCollapse }]"

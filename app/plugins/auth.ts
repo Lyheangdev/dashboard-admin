@@ -1,4 +1,4 @@
-import type { IAuthUser } from '~/shared/types/type.user';
+import type { IAuthUser } from '~/shared/types/api.interface';
 //! This plugin run on server once when the application initialize at the first time, and run in client when hydration
 export default defineNuxtPlugin(async () => {
   const runtimeConfig = useRuntimeConfig();
@@ -32,7 +32,6 @@ export default defineNuxtPlugin(async () => {
         created_at: response?.data?.created_at,
       });
     } catch (err) {
-      console.info('xxx......');
       const { code } = responseErrorExtrator(err);
       if (code == '401' || code == '403') {
         clearnAuth;
