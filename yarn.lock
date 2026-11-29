@@ -1847,7 +1847,7 @@
   resolved "https://registry.yarnpkg.com/@vue/shared/-/shared-3.5.46.tgz#9b96550648bbfe370b79d8d1a9b8a0624cd1f3a0"
   integrity sha512-P1WePbdzHrcIciWtmY2Im9EFhdakd3rZxYqvalOa3SfoxtF35Q8Uhmj1tKn6bWP4utcOpN8ao6BoJUItq0Uf+g==
 
-"@yusufceng1z/ding-vue@^0.0.9":
+"@yusufceng1z/ding-vue@0.0.9":
   version "0.0.9"
   resolved "https://registry.yarnpkg.com/@yusufceng1z/ding-vue/-/ding-vue-0.0.9.tgz#a1ad5ec2b0ba38d008ffbf6e91ac8025f88c5230"
   integrity sha512-hlF/58LBgtarZ+OUyNrY73cOdI8Zpn8I9zHJ1snXLCiN63ND8h9+1m9H7D34s5H2d+MUroKtkLiSo4mL1Cragg==

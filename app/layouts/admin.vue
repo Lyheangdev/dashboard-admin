@@ -56,11 +56,11 @@ const accesshistory = [
       </button>
     </div>
 
-    <div
-      class="relative flex max-h-screen grow scrollbar-none flex-col overflow-y-auto scroll-smooth"
+    <main
+      class="relative flex max-h-screen flex-1 scrollbar-none flex-col overflow-y-auto scroll-smooth"
     >
       <slot />
-    </div>
+    </main>
 
     <Transition name="slide-right" mode="out-in">
       <div

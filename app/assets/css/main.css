@@ -14,6 +14,8 @@
 
 body {
   font-family: var(--font-ibm);
+  max-height: 100%;
+  overflow: hidden;
 }
 
 /* !Global page transition */

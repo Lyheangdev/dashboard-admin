@@ -133,51 +133,53 @@ const handleReloadEntirePage = () => {
 </script>
 
 <template>
-  <NavigationPending />
-  <Modal
-    v-model="isGobalModalOpen"
-    :title="info.title"
-    :subtitle="info.subtitle"
-    hide-close-button
-    prevent-auto-close
-  >
-    <template #icon-title>
-      <div class="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-100/60">
-        <IconCircleInfo class="size-9! text-blue-400" filled />
-      </div>
-    </template>
-    <div class="flex flex-col">
-      <div class="mt-2 flex flex-col gap-2 px-5">
-        <p class="text-sm font-medium">Good morning!</p>
-        <p class="text-sm text-gray-500">
-          <span class="text-blue-500">{{ info.email }}</span>, I would like to inform you that your
-          account has been updated for the following condition.
-        </p>
-      </div>
-
-      <div class="mx-5 mt-4 flex items-center gap-8 rounded-lg bg-gray-100/70 px-4 py-2.5 text-sm">
-        <div class="flex items-center gap-2.5">
-          <span class="font-medium">Old Role:</span><span>{{ info.oldRole }}</span>
-        </div>
-        <IconRight class="size-4!" filled />
-        <div class="flex items-center gap-2.5">
-          <span class="font-medium">New Role:</span><span>{{ info.newRole }}</span>
-        </div>
-      </div>
-
-      <div class="mt-2 flex flex-col gap-2.5 py-1.5">
-        <div class="mt-2.5 h-px w-full bg-gray-200/60" />
-        <button
-          @click.stop="handleReloadEntirePage"
-          class="mx-5 grow cursor-pointer rounded-lg bg-blue-400 py-2 text-sm text-white"
-        >
-          Confirm and see the change
-        </button>
-      </div>
-    </div>
-  </Modal>
-  <Toaster position="top-right" theme="system" nonce="nonce" />
   <NuxtLayout>
+    <NavigationPending />
+    <Modal
+      v-model="isGobalModalOpen"
+      :title="info.title"
+      :subtitle="info.subtitle"
+      hide-close-button
+      prevent-auto-close
+    >
+      <template #icon-title>
+        <div class="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-100/60">
+          <IconCircleInfo class="size-9! text-blue-400" filled />
+        </div>
+      </template>
+      <div class="flex flex-col">
+        <div class="mt-2 flex flex-col gap-2 px-5">
+          <p class="text-sm font-medium">Good morning!</p>
+          <p class="text-sm text-gray-500">
+            <span class="text-blue-500">{{ info.email }}</span>, I would like to inform you that
+            your account has been updated for the following condition.
+          </p>
+        </div>
+
+        <div
+          class="mx-5 mt-4 flex items-center gap-8 rounded-lg bg-gray-100/70 px-4 py-2.5 text-sm"
+        >
+          <div class="flex items-center gap-2.5">
+            <span class="font-medium">Old Role:</span><span>{{ info.oldRole }}</span>
+          </div>
+          <IconRight class="size-4!" filled />
+          <div class="flex items-center gap-2.5">
+            <span class="font-medium">New Role:</span><span>{{ info.newRole }}</span>
+          </div>
+        </div>
+
+        <div class="mt-2 flex flex-col gap-2.5 py-1.5">
+          <div class="mt-2.5 h-px w-full bg-gray-200/60" />
+          <button
+            @click.stop="handleReloadEntirePage"
+            class="mx-5 grow cursor-pointer rounded-lg bg-blue-400 py-2 text-sm text-white"
+          >
+            Confirm and see the change
+          </button>
+        </div>
+      </div>
+    </Modal>
+    <Toaster position="top-right" theme="system" nonce="nonce" />
     <NuxtPage />
   </NuxtLayout>
 </template>
