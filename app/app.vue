@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Toaster, toast } from '@yusufceng1z/ding-vue';
 import IconCircleInfo from '~~/public/icons/form/circle-warning.svg';
-import IconRight from '~~/public/icons/arrow-right.svg';
+import { SubscribeKey } from './shared/utils/subscribe-key.enum';
 
 toast.configure({
   position: 'bottom-right',
@@ -25,8 +25,7 @@ type SSEData<T> = {
 interface IUnLinnkUser {
   code?: string | null;
   email: string;
-  old_role: string | null;
-  new_role: string | null;
+  message: string | null;
 }
 const auth = useAuthStore();
 const isGobalModalOpen = ref(false);
@@ -35,8 +34,7 @@ const info = reactive({
   title: 'Action Required',
   subtitle: 'Important updates have been made to your account.',
   email: '',
-  oldRole: '',
-  newRole: '',
+  message: '',
 });
 
 let eventSource: EventSource | null = null;
@@ -55,15 +53,19 @@ const initializeSseConnection = () => {
   eventSource.onmessage = (event: MessageEvent) => {
     try {
       const streamResponse = JSON.parse(event.data) as unknown as SSEData<unknown>;
-      if (streamResponse.type == 'UNLINK_USER') {
+      if (
+        [
+          SubscribeKey.USER_DELETE_ROLE.toString(),
+          SubscribeKey.USER_UPDATE_ROLE.toString(),
+        ].includes(streamResponse.type)
+      ) {
         const streamPayload = streamResponse.message as unknown as IUnLinnkUser;
         if (!(streamPayload.email == auth.user?.email)) return;
         isGobalModalOpen.value = true;
         info.title = 'Action Required';
         info.subtitle = 'Important updates have been made to your account.';
-        info.email = streamPayload.email ?? 'Unknow';
-        info.oldRole = streamPayload.old_role ?? 'Unknow';
-        info.newRole = streamPayload.new_role ?? 'Unknow';
+        info.email = streamPayload.email ?? 'Unknown';
+        info.message = streamPayload.message ?? 'Unknown';
       }
     } catch {
       auth.updateSseStatus({
@@ -147,25 +149,15 @@ const handleReloadEntirePage = () => {
           <IconCircleInfo class="size-9! text-blue-400" filled />
         </div>
       </template>
+
       <div class="flex flex-col">
         <div class="mt-2 flex flex-col gap-2 px-5">
           <p class="text-sm font-medium">Good morning!</p>
           <p class="text-sm text-gray-500">
-            <span class="text-blue-500">{{ info.email }}</span>, I would like to inform you that
-            your account has been updated for the following condition.
+            <span>It' good to see you, </span>
+            <span class="text-blue-500">{{ info.email }}</span>
           </p>
-        </div>
-
-        <div
-          class="mx-5 mt-4 flex items-center gap-8 rounded-lg bg-gray-100/70 px-4 py-2.5 text-sm"
-        >
-          <div class="flex items-center gap-2.5">
-            <span class="font-medium">Old Role:</span><span>{{ info.oldRole }}</span>
-          </div>
-          <IconRight class="size-4!" filled />
-          <div class="flex items-center gap-2.5">
-            <span class="font-medium">New Role:</span><span>{{ info.newRole }}</span>
-          </div>
+          <p class="text-sm text-gray-600 mt-2"><span class="font-medium">Important Notice: </span>{{ info.message }}</p>
         </div>
 
         <div class="mt-2 flex flex-col gap-2.5 py-1.5">

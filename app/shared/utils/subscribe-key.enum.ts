@@ -1,0 +1,4 @@
+export enum SubscribeKey {
+  USER_UPDATE_ROLE = 'USER_UPDATE_ROLE',
+  USER_DELETE_ROLE = 'USER_DELETE_ROLE',
+}

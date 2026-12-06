@@ -66,7 +66,7 @@ export const useSystemMenu = () => {
           {
             key: 'section-tracking-input-key',
             label: 'Production Reports',
-            isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [EResource.YIELD]), //! @isResourceEnableFor
+            isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [EResource.OUTPUT]), //! @isResourceEnableFor
             subitems: [
               {
                 key: 'insert-yield-smt-key',
@@ -140,12 +140,12 @@ export const useSystemMenu = () => {
                 ), //! @isPermissionEnableFor
               },
               {
-                key: 'manage-project-lines-key',
-                label: 'Manage Project Lines',
-                href: ROUTE.$resources('/resources/project-line'),
+                key: 'manag-line-process-key',
+                label: 'Manage Line Process',
+                href: ROUTE.$resources('/resources/line-process'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
-                  EPermission.PROJECT_LINE_READ,
+                  EPermission.LINE_PROCESS_READ,
                 ), //! @isPermissionEnableFor
               },
               {
@@ -173,6 +173,33 @@ export const useSystemMenu = () => {
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
                   EPermission.LINE_OWNER_READ,
+                ), //! @isPermissionEnableFor
+              },
+              {
+                key: 'manage-downtime-info-key',
+                label: 'Manage Downtime Info',
+                href: ROUTE.$resources('/resources/downtime-info'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.DOWNTIME_INFO_READ,
+                ), //! @isPermissionEnableFor
+              },
+              {
+                key: 'manage-defection-info-key',
+                label: 'Manage Defection Info',
+                href: ROUTE.$resources('/resources/defection-info'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.DEFECTION_INFO_READ,
+                ), //! @isPermissionEnableFor
+              },
+              {
+                key: 'manage-location-key',
+                label: 'Manage Location Info',
+                href: ROUTE.$resources('/resources/location'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.LOCATION_READ,
                 ), //! @isPermissionEnableFor
               },
             ],

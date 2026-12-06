@@ -89,3 +89,60 @@ export interface IRoleMenusPermissions extends IRole {
   views: Array<IMenu>;
   permissions: Array<IPermission>;
 }
+
+// --- Api Customer
+export interface ICustomer {
+  id: number;
+  name: string | null;
+  description: string | null;
+}
+
+// --- Api Process
+export interface IProcess {
+  id: number;
+  process: string | null;
+  note: string | null;
+}
+
+// --- Api Project
+export interface IProject {
+  id: number;
+  customer_id: number;
+  name: string | null;
+  unit_per_hour: number;
+  note: string | null;
+}
+
+// --- Api Line
+export interface ILine {
+  id: number;
+  name: string | null;
+  note: string | null;
+}
+
+// --- Api Line Process
+export interface ILineProcess {
+  id: number;
+  process: IProcess | null;
+  line: ILine | null;
+  status: number | null;
+  remark: string | null;
+}
+
+// --- Api Workorder
+export interface IWorkorder {
+  id: number;
+  project_id: number;
+  code: string | null;
+  status: number | null;
+  note: string | null;
+}
+
+// --- Api Workorder
+export interface IJoborder {
+  id: number;
+  workorder_id: number;
+  code: string | null;
+  status: number | null;
+  note: string | null;
+}

@@ -39,7 +39,11 @@ export enum EResource {
   LINE = 'LINE',
   LINE_OWNER = 'LINE_OWNER',
   PROCESS = 'PROCESS',
-  YIELD = 'YIELD',
+  OUTPUT = 'OUTPUT',
+  DOWNTIME_INFO = 'DOWNTIME_INFO',
+  DEFECTION_INFO = 'DEFECTION_INFO',
+  LOCATION = 'LOCATION',
+  LINE_PROCESS = 'LINE_PROCESS',
 }
 
 export enum EAction {
@@ -142,10 +146,10 @@ export enum EPermission {
   PROCESS_DELETE = `${EResource.PROCESS}:${EAction.DELETE}`,
 
   // YIELD
-  YIELD_READ = `${EResource.YIELD}:${EAction.READ}`,
-  YIELD_WRITE = `${EResource.YIELD}:${EAction.WRITE}`,
-  YIELD_UPDATE = `${EResource.YIELD}:${EAction.UPDATE}`,
-  YIELD_DELETE = `${EResource.YIELD}:${EAction.DELETE}`,
+  YIELD_READ = `${EResource.OUTPUT}:${EAction.READ}`,
+  YIELD_WRITE = `${EResource.OUTPUT}:${EAction.WRITE}`,
+  YIELD_UPDATE = `${EResource.OUTPUT}:${EAction.UPDATE}`,
+  YIELD_DELETE = `${EResource.OUTPUT}:${EAction.DELETE}`,
 
   // LINE OWNER
   LINE_OWNER_READ = `${EResource.LINE_OWNER}:${EAction.READ}`,
@@ -170,4 +174,24 @@ export enum EPermission {
   SSE_WRITE = `${EResource.SSE}:${EAction.WRITE}`,
   SSE_UPDATE = `${EResource.SSE}:${EAction.UPDATE}`,
   SSE_DELETE = `${EResource.SSE}:${EAction.DELETE}`,
+
+  DOWNTIME_INFO_READ = `${EResource.DOWNTIME_INFO}:${EAction.READ}`,
+  DOWNTIME_INFO_WRITE = `${EResource.DOWNTIME_INFO}:${EAction.WRITE}`,
+  DOWNTIME_INFO_UPDATE = `${EResource.DOWNTIME_INFO}:${EAction.UPDATE}`,
+  DOWNTIME_INFO_DELETE = `${EResource.DOWNTIME_INFO}:${EAction.DELETE}`,
+
+  DEFECTION_INFO_READ = `${EResource.DEFECTION_INFO}:${EAction.READ}`,
+  DEFECTION_INFO_WRITE = `${EResource.DEFECTION_INFO}:${EAction.WRITE}`,
+  DEFECTION_INFO_UPDATE = `${EResource.DEFECTION_INFO}:${EAction.UPDATE}`,
+  DEFECTION_INFO_DELETE = `${EResource.DEFECTION_INFO}:${EAction.DELETE}`,
+
+  LOCATION_READ = `${EResource.LOCATION}:${EAction.READ}`,
+  LOCATION_WRITE = `${EResource.LOCATION}:${EAction.WRITE}`,
+  LOCATION_UPDATE = `${EResource.LOCATION}:${EAction.UPDATE}`,
+  LOCATION_DELETE = `${EResource.LOCATION}:${EAction.DELETE}`,
+
+  LINE_PROCESS_READ = `${EResource.LINE_PROCESS}:${EAction.READ}`,
+  LINE_PROCESS_WRITE = `${EResource.LINE_PROCESS}:${EAction.WRITE}`,
+  LINE_PROCESS_UPDATE = `${EResource.LINE_PROCESS}:${EAction.UPDATE}`,
+  LINE_PROCESS_DELETE = `${EResource.LINE_PROCESS}:${EAction.DELETE}`,
 }

@@ -1,0 +1,41 @@
+import { useField, useForm } from 'vee-validate';
+import { toTypedSchema } from '@vee-validate/zod';
+import * as z from 'zod';
+
+export const useCreateLineForm = () => {
+  const userLineSchema = toTypedSchema(
+    z.object({
+      name: z.string().min(1, { error: 'Please input line name' }),
+      note: z.string().min(1, { error: 'Please input note' }),
+    }),
+  );
+
+  const {
+    handleSubmit,
+    errors,
+    resetForm,
+    meta: formMeta,
+  } = useForm({
+    validationSchema: userLineSchema,
+    initialValues: {
+      name: '',
+      note: '',
+    },
+  });
+
+  const { value: name, meta: nameMeta } = useField<string>('name');
+  const { value: note, meta: noteMeta } = useField<string>('note');
+
+  return {
+    handleSubmit,
+    errors,
+    name,
+    note,
+    isValidForm: computed(() => formMeta.value.valid),
+    isValidName: computed(() => nameMeta.valid),
+    isValidNote: computed(() => noteMeta.valid),
+    clearForm: () => {
+      resetForm();
+    },
+  };
+};

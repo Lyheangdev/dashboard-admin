@@ -11,7 +11,7 @@ interface InputText {
 }
 
 defineProps<InputText>();
-const model = defineModel<string>();
+const model = defineModel<string | number>();
 const slot = useSlots();
 
 const hasLeading = !!slot?.leading;

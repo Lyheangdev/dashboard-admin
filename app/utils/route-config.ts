@@ -32,7 +32,15 @@ type ROUTE_RESOURCES_TYPE =
   | '/resources/joborder'
   | '/resources/joborder/create'
   | '/resources/process'
-  | '/resources/process/create';
+  | '/resources/process/create'
+  | '/resources/line-process'
+  | '/resources/line-process/create'
+  | '/resources/downtime-info'
+  | '/resources/downtime-info/create'
+  | '/resources/defection-info'
+  | '/resources/defection-info/create'
+  | '/resources/location'
+  | '/resources/location/create';
 
 export const ROUTE = {
   HOME: '/',
@@ -56,8 +64,8 @@ export const ROUTE = {
     return `${this.ADMIN}${path}`;
   },
 
-  $resources: function (path: ROUTE_RESOURCES_TYPE) {
-    return `${this.ADMIN}${path}`;
+  $resources: function (path: ROUTE_RESOURCES_TYPE, params?: string) {
+    return `${this.ADMIN}${path}${params ? '/'.concat(params) : ''}`;
   },
 
   $settings: function (path: ROUTE_SETTINGS_TYPE, params?: string) {
