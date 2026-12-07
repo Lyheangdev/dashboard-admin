@@ -146,3 +146,38 @@ export interface IJoborder {
   status: number | null;
   note: string | null;
 }
+
+// --- Api Downtime Info
+export interface IDowntimeInfo {
+  id: number;
+  code: string | null;
+  symptom: string | null;
+  remark: string | null;
+}
+
+// --- Api Defection Info
+export interface IDefectionInfo {
+  id: number;
+  mode: string | null;
+  note: string | null;
+}
+
+// --- Api Location
+export interface ILocation {
+  id: number;
+  location: string | null;
+  remark: string | null;
+}
+
+// --- Api Line Owner
+export interface ILineOwner {
+  id: number;
+  owner: IUser | null;
+  line: {
+    line_id: number | null;
+    process_id: number | null;
+    line_name: string | null;
+    process_name: string | null;
+  };
+  remark: string | null;
+}
