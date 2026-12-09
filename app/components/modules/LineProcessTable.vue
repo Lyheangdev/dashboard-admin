@@ -2,6 +2,7 @@
 import type { ILineProcess } from '~/shared/types/api.interface';
 import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
 import { EPermission } from '~/shared/utils/authorities.enum';
+import { getLineStatus } from '~/shared/utils/prod-status-helper';
 import IconPlus from '~~/public/icons/plus.svg';
 
 const columnFields = defineColumnFields(['id', 'line_name', 'process_name', 'status', 'remark']);
@@ -43,8 +44,8 @@ const tranformList = computed(() => {
     id: p?.id,
     line_name: p?.line?.name || '',
     process_name: p?.process?.process || '',
-    status: p?.status == 1 ? 'Running' : p?.status == 2 ? 'Stopped' : 'Cut Off',
-    remark: p?.remark || '',
+    status: getLineStatus(`${p?.status}`),
+    remark: p?.remark || 'N/A',
   }));
   return {
     data: transformResponse,
@@ -266,7 +267,7 @@ const handleDeleteRecord = async () => {
               key: 'line_name',
               label: 'Line Name',
               type: String,
-              width: 250,
+              width: 180,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
@@ -274,7 +275,7 @@ const handleDeleteRecord = async () => {
               key: 'process_name',
               label: 'Process Name',
               type: String,
-              width: 250,
+              width: 180,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },
@@ -282,7 +283,7 @@ const handleDeleteRecord = async () => {
               key: 'status',
               label: 'Line Status',
               type: String,
-              width: 250,
+              width: 180,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 useHead({
-  title: 'Yield Input',
+  title: 'Manage Hourly Output',
 });
 
 definePageMeta({
@@ -9,7 +9,7 @@ definePageMeta({
 </script>
 
 <template>
-  <PageLayoutContainer page-label="Yield Input">
-    <p>Yield Input Page</p>
+  <PageLayoutContainer page-label="Manage Hourly Output" container-class="p-0!">
+    <OutputTable />
   </PageLayoutContainer>
 </template>

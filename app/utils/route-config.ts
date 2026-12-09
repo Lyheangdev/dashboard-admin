@@ -13,7 +13,7 @@ type ROUTE_SETTINGS_TYPE =
   | '/settings/my-profile';
 
 type ROUTE_DASHBOARD_TYPE = '/dashboard' | '/dashboard/summary';
-type ROUTE_YIELD_TYPE = '/yield' | '/yield/input';
+type ROUTE_YIELD_TYPE = '/yield' | '/yield/hourly-output' | '/yield/hourly-output/create';
 type ROUTE_LOG_TYPE = '/log' | '/log/operation-log' | '/log/error-log';
 type ROUTE_RESOURCES_TYPE =
   | '/resources'
@@ -55,9 +55,8 @@ export const ROUTE = {
     return `${this.ADMIN}${path}`;
   },
 
-  $yield: function (path: ROUTE_YIELD_TYPE, param?: string) {
-    const buildPath = param ? `${this.ADMIN}${path}/${param}` : `${this.ADMIN}${path}`;
-    return `${buildPath}`;
+  $yield: function (path: ROUTE_YIELD_TYPE, params?: string) {
+    return `${this.ADMIN}${path}${params ? '/'.concat(params) : ''}`;
   },
 
   $log: function (path: ROUTE_LOG_TYPE) {

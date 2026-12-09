@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useCreateJoborderForm } from '~/composables/form/user/useCreateJoborderForm';
-import type { IProject, IWorkorder } from '~/shared/types/api.interface';
+import type { IWorkorder } from '~/shared/types/api.interface';
 import IconBinding from '~~/public/icons/connect.svg';
 
 useHead({
@@ -21,13 +21,13 @@ const {
   clearForm,
   workorder_id,
   code,
-  status,
+  qty,
   note,
   errors,
   isValidForm,
   isValidCode,
   isValidWorkorder,
-  isValidStatus,
+  isValidQty,
   isValidNote,
 } = useCreateJoborderForm();
 
@@ -41,13 +41,6 @@ const workorders = computed(() => {
   return (response || []).map((x) => ({ label: x?.code || '', value: `${x?.id}` }));
 });
 
-const statuses = computed(() => {
-  return [
-    { label: 'Running', value: '1' },
-    { label: 'Stopped', value: '2' },
-  ];
-});
-
 const onSubmit = handleSubmit(async (formdata) => {
   writeAsyncWrapper({
     tryBlockHandler: async () => {
@@ -57,7 +50,7 @@ const onSubmit = handleSubmit(async (formdata) => {
         body: {
           workorder_id: parseInt(formdata.workorder_id),
           code: formdata.code || '',
-          status: parseInt(formdata.status),
+          qty: formdata.qty,
           note: formdata.note || '',
         },
         credentials: 'include',
@@ -104,22 +97,23 @@ const onSubmit = handleSubmit(async (formdata) => {
               <BaseFieldErrorMessage :msg="errors?.workorder_id" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Status" required class="col-span-1">
-              <BaseSelect
-                v-model="status"
-                name="status"
-                placeholder="Choose Status"
-                :values="statuses"
+            <BaseFieldSet label="Quantity" class="col-span-1" required>
+              <BaseInput
+                type="number"
+                v-model="qty"
+                :disabled="isLoading"
+                name="qty"
+                placeholder="Please input quantity ..."
               />
-              <BaseFieldErrorMessage :msg="errors?.status" />
+              <BaseFieldErrorMessage :msg="errors?.qty" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Joborder Code" class="col-span-2" required>
+            <BaseFieldSet label="Joborder Code" class="col-span-2" show-as-optional>
               <BaseInput
                 v-model="code"
                 :disabled="isLoading"
                 name="code"
-                placeholder="Please input joborder ƒname ..."
+                placeholder="Please input joborder name ..."
               />
               <BaseFieldErrorMessage :msg="errors?.code" />
             </BaseFieldSet>
@@ -141,7 +135,7 @@ const onSubmit = handleSubmit(async (formdata) => {
             <RealtimieValidation
               :fields="[
                 { label: 'Workorder', isValid: isValidWorkorder },
-                { label: 'Status', isValid: isValidStatus },
+                { label: 'Quantity', isValid: isValidQty },
                 { label: 'Code', isValid: isValidCode },
                 { label: 'Key Note', isValid: isValidNote },
               ]"

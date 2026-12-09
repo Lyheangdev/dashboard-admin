@@ -8,6 +8,8 @@ interface InputText {
   minlength?: number;
   maxlength?: number;
   tabindex?: number;
+  min?: number;
+  max?: number;
 }
 
 defineProps<InputText>();
@@ -29,6 +31,8 @@ const hasTrailing = !!slot?.trailing;
       :type="type || 'text'"
       v-model="model"
       :name="name"
+      :min="min"
+      :max="max"
       :disabled="disabled"
       :placeholder="placeholder"
       :minlength="minlength"

@@ -136,6 +136,8 @@ export interface IWorkorder {
   code: string | null;
   status: number | null;
   note: string | null;
+  project: IProject | null;
+  joborder: IJoborder | null;
 }
 
 // --- Api Workorder
@@ -143,8 +145,9 @@ export interface IJoborder {
   id: number;
   workorder_id: number;
   code: string | null;
-  status: number | null;
+  qty: number | null;
   note: string | null;
+  workorder: IWorkorder | null;
 }
 
 // --- Api Downtime Info
@@ -169,15 +172,55 @@ export interface ILocation {
   remark: string | null;
 }
 
+interface ILineProcessFlat {
+  line_id: number | null;
+  process_id: number | null;
+  line_name: string | null;
+  process_name: string | null;
+}
+
 // --- Api Line Owner
 export interface ILineOwner {
   id: number;
   owner: IUser | null;
-  line: {
-    line_id: number | null;
-    process_id: number | null;
-    line_name: string | null;
-    process_name: string | null;
-  };
+  line: ILineProcessFlat | null;
   remark: string | null;
+}
+
+// --- Api Output
+export interface IOutput {
+  id: number;
+  process: IProcess | null;
+  workorder: IWorkorder | null;
+  joborder: IJoborder | null;
+  project: IProject | null;
+  downtime_info_id: IDowntimeInfo | null;
+  defection_info_id: IDefectionInfo | null;
+  location_id: number | null;
+  line_process: ILineProcessFlat | null;
+  shift: number | null;
+  cycle_time: number | null;
+  operation_ratio: number | null;
+  output_yield: number | null;
+  output_actual: number | null;
+  downtime_minutes: number | null;
+  defect_qty: number | null;
+  status: number | null;
+  publish_date: string | null;
+  remark: string | null;
+  start_datetime: string | null;
+  end_datetime: string | null;
+  created_at: string | null;
+}
+
+// --- Api General Config
+export interface IGeneralConfig {
+  processes: IProcess[] | null;
+  projects: IProject[] | null;
+  joborders: IJoborder[] | null;
+  workorders: IWorkorder[] | null;
+  locations: ILocation[] | null;
+  line_processes: ILineProcessFlat[] | null;
+  defection_infos: IDefectionInfo[] | null;
+  downtime_infos: IDowntimeInfo[] | null;
 }

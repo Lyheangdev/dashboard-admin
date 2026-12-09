@@ -9,8 +9,8 @@ export const useUpdateJoborderForm = () => {
   const joborderSchema = toTypedSchema(
     z.object({
       workorder_id: z.string().min(1, { error: 'Please select workorder' }),
-      code: z.string().min(1, { error: 'Please input code' }),
-      status: z.string().min(1, { error: 'Please select status' }),
+      code: z.string().optional(),
+      qty: z.number({ error: 'Please input quantity' }),
       note: z.string().optional(),
     }),
   );
@@ -30,14 +30,13 @@ export const useUpdateJoborderForm = () => {
     initialValues: {
       workorder_id: '',
       code: '',
-      status: '',
       note: '',
     },
   });
 
   const { value: workorder_id, meta: workorderMeta } = useField<string>('workorder_id');
   const { value: code, meta: codeMeta } = useField<string>('code');
-  const { value: status, meta: statusMeta } = useField<number>('status');
+  const { value: qty, meta: qtyMeta } = useField<number>('qty');
   const { value: note, meta: noteMeta } = useField<string>('note');
 
   watch(
@@ -48,7 +47,7 @@ export const useUpdateJoborderForm = () => {
           values: {
             workorder_id: `${joborder.value?.data?.workorder_id}` || '',
             code: `${joborder.value?.data?.code}`,
-            status: `${joborder.value?.data.status}`,
+            qty: joborder.value?.data.qty || 0,
             note: `${joborder.value?.data?.note}`,
           },
         });
@@ -62,12 +61,12 @@ export const useUpdateJoborderForm = () => {
     errors,
     workorder_id,
     code,
-    status,
+    qty,
     note,
     isDirtyForm: computed(() => formMeta.value.dirty),
     isValidForm: computed(() => formMeta.value.valid),
     isValidWorkorder: computed(() => workorderMeta.valid),
-    isValidStatus: computed(() => statusMeta.valid),
+    isValidQty: computed(() => qtyMeta.valid),
     isValidCode: computed(() => codeMeta.valid),
     isValidNote: computed(() => noteMeta.valid),
     clearForm: () => {

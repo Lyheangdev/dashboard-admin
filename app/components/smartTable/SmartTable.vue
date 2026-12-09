@@ -329,7 +329,7 @@ const handleDelete = (id: number | null) => {
                           :text="String(valueData)"
                         />
                         <span
-                          class="line-clamp-1 text-gray-700"
+                          class="line-clamp-1 text-[13px] text-gray-700"
                           :class="extractColumnConfig(colKey)?.textClass"
                           >{{ valueData }}</span
                         >

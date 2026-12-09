@@ -4,6 +4,7 @@ import IconSave from '~~/public/icons/save.svg';
 import IconLoader from '~~/public/icons/loader.svg';
 import { useUpdateLineProcessForm } from '~/composables/form/user/updateLineProcessForm';
 import type { ILine, IProcess } from '~/shared/types/api.interface';
+import { lineStatusOptions } from '~/shared/utils/prod-status-helper';
 
 useHead({
   title: 'Update Line Process',
@@ -60,16 +61,7 @@ const processes = computed(() => {
   return (response || []).map((p) => ({ label: p?.process || '', value: `${p?.id}` }));
 });
 
-const statuses = computed(() => {
-  return [
-    { label: 'Running', value: '1' },
-    { label: 'Stopped', value: '2' },
-    { label: 'Cut Off', value: '3' },
-  ];
-});
-
 const onSubmit = handleSubmit(async (formdata) => {
-  console.log(formdata);
   writeAsyncWrapper({
     beginBlockHandler: () => {
       formState.allowDirtyNavigation = true;
@@ -195,7 +187,7 @@ const unsaveChanged = () => {
                   :disabled="formState.isLoading || !formState.editable"
                   name="status"
                   placeholder="Choose Status"
-                  :values="statuses"
+                  :values="lineStatusOptions"
                 />
                 <BaseFieldErrorMessage :msg="errors?.status" />
               </BaseFieldSet>

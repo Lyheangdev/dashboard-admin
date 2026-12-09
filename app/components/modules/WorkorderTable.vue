@@ -43,7 +43,7 @@ const tranformList = computed(() => {
     id: p?.id,
     code: p?.code || '',
     status: p?.status == 1 ? 'Running' : 'Stopped',
-    note: p?.note ?? 'N/A',
+    note: p?.note || 'N/A',
   }));
   return {
     data: transformResponse,

@@ -65,13 +65,13 @@ export const useSystemMenu = () => {
         submenu: [
           {
             key: 'section-tracking-input-key',
-            label: 'Production Reports',
+            label: 'Prod. Performance',
             isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [EResource.OUTPUT]), //! @isResourceEnableFor
             subitems: [
               {
-                key: 'insert-yield-smt-key',
-                label: 'Insert Yield (SMT)',
-                href: ROUTE.$yield('/yield/input'),
+                key: 'hourly-output-key',
+                label: 'Hourly Output',
+                href: ROUTE.$yield('/yield/hourly-output'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
                   EPermission.YIELD_READ,

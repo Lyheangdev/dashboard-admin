@@ -38,7 +38,7 @@ watch(
   <ClientOnly>
     <Listbox v-model="model" :name="name" :disabled="disabled">
       <ListboxButton
-        class="flex cursor-pointer items-center justify-between rounded-lg bg-gray-100 px-3.5 py-2 text-sm z-0!"
+        class="z-0! flex cursor-pointer items-center justify-between rounded-lg bg-gray-100 px-3.5 py-2 text-sm"
         :class="[{ 'cursor-not-allowed!': disabled }]"
         v-slot="{ open }"
       >
@@ -52,12 +52,18 @@ watch(
       </ListboxButton>
       <Transition name="fade" mode="out-in">
         <ListboxOptions
-          class="absolute top-full mt-1 flex max-h-92 w-full scrollbar-thin scrollbar-thumb-gray-200 flex-col gap-0.5 overflow-y-auto rounded-xl border border-gray-200/70 bg-white text-sm z-40!"
+          class="absolute top-full z-40! mt-1 flex max-h-92 w-full scrollbar-thumb-gray-200 flex-col gap-0.5 overflow-y-auto scrollbar-none rounded-xl border border-gray-200/70 bg-white text-sm drop-shadow-2xl"
         >
-          <div v-if="enableSearch" class="px-1.5 pt-1.5">
-            <GlobalLocalSearchInput v-model="search" inputClass="w-full! bg-gray-100/70!" />
+          <div v-if="enableSearch" class="sticky top-0 bg-white">
+            <div class="px-1.5 pt-1.5">
+              <GlobalLocalSearchInput
+                v-model="search"
+                inputClass="w-full min-w-fit bg-gray-100/70!"
+              />
+            </div>
+            <div class="z-20 mt-1.5 h-px w-full bg-gray-200/60" />
           </div>
-          <div v-if="enableSearch" class="mt-1.5 h-px w-full bg-gray-200/60" />
+
           <div v-if="values?.length" class="flex flex-col gap-0.5 p-2">
             <ListboxOption
               v-for="tvalue in [{ label: '', value: '', disabled: false }, ...(options || [])]"

@@ -12,6 +12,7 @@ type Data = {
 };
 
 interface Props {
+  isLoading?: boolean;
   defaultSelect?: any;
   defaultLable?: string;
   fieldDisplay?: string;
@@ -55,7 +56,10 @@ watch(
 
 <template>
   <Popover v-slot="{ close }" class="relative">
-    <PopoverButton class="border-0 ring-0 outline-0">
+    <PopoverButton
+      class="border-0 ring-0 outline-0"
+      :class="{ 'pointer-events-none! cursor-not-allowed!': Boolean(isLoading) }"
+    >
       <div
         class="bg-primary flex min-w-34 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 px-1.75 py-1.25"
       >

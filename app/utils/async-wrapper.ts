@@ -35,7 +35,7 @@ export const writeAsyncWrapper = async ({
       message: `[${type}]::${code}`,
       description: msg,
     });
-    if (code == '401' || code == '403') {
+    if (code == '401') {
       auth.clearnAuth();
       return navigateTo(ROUTE.$auth('/login'), { replace: true });
     }

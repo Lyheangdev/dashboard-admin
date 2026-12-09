@@ -29,14 +29,14 @@ const {
   clearForm,
   workorder_id,
   code,
-  status,
+  qty,
   note,
   errors,
   isDirtyForm,
   isValidCode,
   isValidNote,
   isValidWorkorder,
-  isValidStatus,
+  isValidQty,
 } = useUpdateJoborderForm();
 
 const { data: configWorkorders } = await useCustomFetch<IApiCollectionResponse<IWorkorder>>(
@@ -47,13 +47,6 @@ const { data: configWorkorders } = await useCustomFetch<IApiCollectionResponse<I
 const workorders = computed(() => {
   const response = toValue(configWorkorders)?.data;
   return (response || []).map((x) => ({ label: x?.code || '', value: `${x?.id}` }));
-});
-
-const statuses = computed(() => {
-  return [
-    { label: 'Running', value: '1' },
-    { label: 'Stopped', value: '2' },
-  ];
 });
 
 const onSubmit = handleSubmit(async (formdata) => {
@@ -75,7 +68,7 @@ const onSubmit = handleSubmit(async (formdata) => {
           body: {
             workorder_id: parseInt(formdata.workorder_id),
             code: formdata.code || '',
-            status: parseInt(formdata.status),
+            qty: formdata.qty || 0,
             note: formdata.note || '',
           },
           credentials: 'include',
@@ -162,15 +155,15 @@ const unsaveChanged = () => {
                 <BaseFieldErrorMessage :msg="errors?.workorder_id" />
               </BaseFieldSet>
 
-              <BaseFieldSet label="Status" required class="col-span-1">
-                <BaseSelect
-                  v-model="status"
+              <BaseFieldSet label="Quantity" class="col-span-1" required>
+                <BaseInput
+                  type="number"
+                  v-model="qty"
                   :disabled="formState.isLoading || !formState.editable"
-                  name="status"
-                  placeholder="Choose Status"
-                  :values="statuses"
+                  name="qty"
+                  placeholder="Please input quantity ..."
                 />
-                <BaseFieldErrorMessage :msg="errors?.status" />
+                <BaseFieldErrorMessage :msg="errors?.qty" />
               </BaseFieldSet>
 
               <BaseFieldSet label="Joborder Code" class="col-span-2" required>
@@ -178,7 +171,7 @@ const unsaveChanged = () => {
                   v-model="code"
                   :disabled="formState.isLoading || !formState.editable"
                   name="code"
-                  placeholder="Please input joborder ƒname ..."
+                  placeholder="Please input joborder name ..."
                 />
                 <BaseFieldErrorMessage :msg="errors?.code" />
               </BaseFieldSet>
@@ -200,7 +193,7 @@ const unsaveChanged = () => {
               <RealtimieValidation
                 :fields="[
                   { label: 'Workorder', isValid: isValidWorkorder },
-                  { label: 'Status', isValid: isValidStatus },
+                  { label: 'Quantity', isValid: isValidQty },
                   { label: 'Code', isValid: isValidCode },
                   { label: 'Key Note', isValid: isValidNote },
                 ]"

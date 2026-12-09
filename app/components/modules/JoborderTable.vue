@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { IWorkorder } from '~/shared/types/api.interface';
+import type { IJoborder } from '~/shared/types/api.interface';
 import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
 import { EPermission } from '~/shared/utils/authorities.enum';
 import IconPlus from '~~/public/icons/plus.svg';
 
-const columnFields = defineColumnFields(['id', 'code', 'status', 'note']);
+const columnFields = defineColumnFields(['id', 'workorder_code', 'qty', 'joborder_code', 'note']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const {
@@ -29,7 +29,7 @@ const {
   data: joborders,
   status: fetchingStatus,
   refresh,
-} = await useCustomFetch<IApiCollectionResponse<IWorkorder>>('/admin/joborders', {
+} = await useCustomFetch<IApiCollectionResponse<IJoborder>>('/admin/joborders', {
   key: 'joborders',
 });
 
@@ -41,9 +41,10 @@ const auth = useAuthStore();
 const tranformList = computed(() => {
   const transformResponse = (joborders.value?.data || []).map((p) => ({
     id: p?.id,
-    code: p?.code || '',
-    status: p?.status == 1 ? 'Running' : 'Stopped',
-    note: p?.note ?? 'N/A',
+    workorder_code: p?.workorder?.code || 'N/A',
+    qty: p?.qty || 0,
+    joborder_code: p?.code || 'N/A',
+    note: p?.note || 'N/A',
   }));
   return {
     data: transformResponse,
@@ -57,7 +58,8 @@ const joborderList = computed(() => {
 
   const filterResult = tranformList.value.data.filter(
     (p) =>
-      p.code?.toLowerCase()?.includes(keyword) || p.note?.toLocaleLowerCase().includes(keyword),
+      p.workorder_code?.toLowerCase()?.includes(keyword) ||
+      p.joborder_code?.toLocaleLowerCase().includes(keyword),
   );
   return { data: filterResult, meta: { total: filterResult?.length || 0 } };
 });
@@ -242,10 +244,10 @@ const handleDeleteRecord = async () => {
       <div class="px-3 pb-3">
         <SmartTable
           :is-loading="fetchingStatus === 'pending'"
-          :default-sort-field="'code'"
+          :default-sort-field="'workorder_code'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'workorder_code'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -257,18 +259,27 @@ const handleDeleteRecord = async () => {
               textHeaderClass: 'captalize text-white',
               heanderClass: 'px-8',
             },
-            code: {
-              key: 'code',
-              label: 'Joborder Code',
+            workorder_code: {
+              key: 'workorder_code',
+              label: 'Workorder Code',
               copied: true,
               type: String,
               width: 250,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
-            status: {
-              key: 'status',
-              label: 'Status',
+            qty: {
+              key: 'qty',
+              label: 'Quantity',
+              type: Number,
+              width: 250,
+              sort: { sortType: 'number' },
+              textHeaderClass: 'captalize text-white',
+            },
+            joborder_code: {
+              key: 'joborder_code',
+              label: 'Joborder Code',
+              copied: true,
               type: String,
               width: 250,
               sort: { sortType: 'string' },

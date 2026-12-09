@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useCreateLineProcessForm } from '~/composables/form/user/useCreateLineProcessForm';
 import type { ILine, IProcess } from '~/shared/types/api.interface';
+import { lineStatusOptions } from '~/shared/utils/prod-status-helper';
 import IconBinding from '~~/public/icons/connect.svg';
 
 useHead({
@@ -52,15 +53,8 @@ const processes = computed(() => {
   return (response || []).map((p) => ({ label: p?.process || '', value: `${p?.id}` }));
 });
 
-const statuses = computed(() => {
-  return [
-    { label: 'Running', value: '1' },
-    { label: 'Stopped', value: '2' },
-    { label: 'Cut Off', value: '3' },
-  ];
-});
-
 const onSubmit = handleSubmit(async (formdata) => {
+  console.log(formdata);
   writeAsyncWrapper({
     tryBlockHandler: async () => {
       isLoading.value = true;
@@ -131,7 +125,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 v-model="status"
                 name="status"
                 placeholder="Choose Status"
-                :values="statuses"
+                :values="lineStatusOptions"
               />
               <BaseFieldErrorMessage :msg="errors?.status" />
             </BaseFieldSet>
