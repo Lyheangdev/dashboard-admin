@@ -147,7 +147,7 @@ const unsaveChanged = () => {
 
         <div class="relative rounded-b-2xl bg-white">
           <FormTitleIntro
-            title="Update Line Owner Form"
+            title="Line Owner Form"
             subtitle="Update some information of the line owner"
           />
 
@@ -160,6 +160,7 @@ const unsaveChanged = () => {
                   placeholder="Choose Line"
                   :disabled="formState.isLoading || !formState.editable"
                   :values="lines"
+                  enable-search
                 />
                 <BaseFieldErrorMessage :msg="errors?.line_process_id" />
               </BaseFieldSet>
@@ -171,6 +172,7 @@ const unsaveChanged = () => {
                   placeholder="Choose Owner"
                   :disabled="formState.isLoading || !formState.editable"
                   :values="owners"
+                  enable-search
                 />
                 <BaseFieldErrorMessage :msg="errors?.owner_id" />
               </BaseFieldSet>

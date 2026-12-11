@@ -1,10 +1,13 @@
 import type { IAuthUser } from '~/shared/types/api.interface';
+import { useSummaryStore } from '~/stores/useSummaryYield';
 //! This plugin run on server once when the application initialize at the first time, and run in client when hydration
 export default defineNuxtPlugin(async () => {
   const runtimeConfig = useRuntimeConfig();
   const requestFetch = useRequestFetch();
 
   const { setUser, isAuthenticated, clearnAuth } = useAuthStore();
+  const { clearStats } = useStatsStore();
+  const { clear } = useSummaryStore();
 
   //-- Acquire to check with backend if current user is literally expired
   if (import.meta.server && !isAuthenticated) {
@@ -34,7 +37,9 @@ export default defineNuxtPlugin(async () => {
     } catch (err) {
       const { code } = responseErrorExtrator(err);
       if (code == '401' || code == '403') {
-        clearnAuth;
+        clearnAuth();
+        clearStats();
+        clear();
       }
     }
   }

@@ -172,10 +172,11 @@ export interface ILocation {
   remark: string | null;
 }
 
-interface ILineProcessFlat {
+export interface ILineProcessFlat {
   line_id: number | null;
   process_id: number | null;
   line_name: string | null;
+  line_status: number | null;
   process_name: string | null;
 }
 
@@ -223,4 +224,43 @@ export interface IGeneralConfig {
   line_processes: ILineProcessFlat[] | null;
   defection_infos: IDefectionInfo[] | null;
   downtime_infos: IDowntimeInfo[] | null;
+}
+
+// --- Api General Stats
+export interface IGeneralStats {
+  total_projects?: number | null;
+  total_lines?: number | null;
+  total_workorders?: number | null;
+  total_joborders?: number | null;
+  total_processes?: number | null;
+  total_line_owners?: number | null;
+  total_customers?: number | null;
+}
+
+// --- Api lines outputs
+export interface ILinesOutputs {
+  line_processes: ILineProcessFlat[];
+  outputs: IOutput[];
+}
+
+export type ILineProcessOutputs = ILineProcessFlat[];
+export type IOuptus = IOutput[];
+
+// --- Api context client
+export interface ContextClient {
+  process_id: number | null;
+  line_process_id: number | null;
+}
+
+// --- Api summary yield
+export interface ISummaryYield {
+  process_id: number;
+  process_name: string;
+  shift: number;
+  overall_yield: string;
+}
+
+export interface ISummaryTotalYield {
+  day: ISummaryYield[] | null;
+  night: ISummaryYield[] | null;
 }

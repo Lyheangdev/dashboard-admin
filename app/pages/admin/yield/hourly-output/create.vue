@@ -128,6 +128,16 @@ const allConfigs = computed(() => {
   };
 });
 
+//--- selected line process
+const line_processes = computed(() => {
+  return (config.value?.data?.line_processes || [])
+    .filter((lp) => lp?.process_id == parseInt(processId.value))
+    .map((x) => ({
+      label: `${x?.process_name} ${x?.line_name}`,
+      value: `${x?.line_id}`,
+    }));
+});
+
 /**
  * @description: Generate start time and end time selection option
  */
@@ -327,7 +337,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 v-model="lineProcessId"
                 name="lineProcessId"
                 placeholder="Choose Line"
-                :values="allConfigs.lineProcesses"
+                :values="line_processes"
                 enable-search
               />
               <BaseFieldErrorMessage :msg="errors?.line_process_id" />

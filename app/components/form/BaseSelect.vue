@@ -52,7 +52,7 @@ watch(
       </ListboxButton>
       <Transition name="fade" mode="out-in">
         <ListboxOptions
-          class="absolute top-full z-40! mt-1 flex max-h-92 w-full scrollbar-thumb-gray-200 flex-col gap-0.5 overflow-y-auto scrollbar-none rounded-xl border border-gray-200/70 bg-white text-sm drop-shadow-2xl"
+          class="absolute top-full z-40! mt-1 flex max-h-92 w-full scrollbar-none scrollbar-thumb-gray-200 flex-col gap-0.5 overflow-y-auto rounded-xl border border-gray-200/70 bg-white text-sm drop-shadow-2xl"
         >
           <div v-if="enableSearch" class="sticky top-0 bg-white">
             <div class="px-1.5 pt-1.5">
@@ -94,7 +94,9 @@ watch(
             </ListboxOption>
           </div>
           <template v-else>
-            <ListboxOption class="text-center">No data</ListboxOption>
+            <ListboxOption class="text-center">
+              <p class="py-3">No data found</p>
+            </ListboxOption>
           </template>
         </ListboxOptions>
       </Transition>

@@ -81,7 +81,7 @@ const triggerSingleDeleteModal = (id: number | null) => {
  */
 const triggerNavigateToEditPage = (id: number | null) => {
   updateRecordId(id);
-  return navigateTo(ROUTE.$resources('/resources/line-process', id?.toString()));
+  return navigateTo(ROUTE.$resources('/resources/production-line', id?.toString()));
 };
 
 /**
@@ -223,7 +223,7 @@ const handleDeleteRecord = async () => {
           <FormVerticalSeparator />
 
           <Button
-            :href="ROUTE.$resources('/resources/line-process/create')"
+            :href="ROUTE.$resources('/resources/production-line/create')"
             label="Create Line Process"
           >
             <template #leading-icon>

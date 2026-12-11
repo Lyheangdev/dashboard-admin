@@ -109,7 +109,7 @@ const unsaveChanged = () => {
         </FormRequestHeader>
 
         <div class="relative rounded-b-2xl bg-white">
-          <FormTitleIntro title="Update Line Form" subtitle="Update some information of the line" />
+          <FormTitleIntro title="Line Form" subtitle="Update some information of the line" />
 
           <div class="grid grid-cols-14 rounded-t-md rounded-b-2xl">
             <div class="relative col-span-11 grid grid-cols-2 gap-3 pt-8 pr-4 pb-5 pl-5">

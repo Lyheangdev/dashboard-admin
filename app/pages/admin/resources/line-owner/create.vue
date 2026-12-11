@@ -92,10 +92,7 @@ const onSubmit = handleSubmit(async (formdata) => {
       </FormRequestHeader>
 
       <div class="relative rounded-b-2xl bg-white">
-        <FormTitleIntro
-          title="Create Line Owner Form"
-          subtitle="View and control your line owner"
-        />
+        <FormTitleIntro title="Line Owner Form" subtitle="View and control your line owner" />
 
         <div class="grid grid-cols-14 rounded-t-md rounded-b-2xl">
           <div class="relative col-span-11 grid grid-cols-2 gap-3 pt-8 pr-4 pb-5 pl-5">
@@ -105,6 +102,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 name="lineProcessId"
                 placeholder="Choose Line"
                 :values="lines"
+                enable-search
               />
               <BaseFieldErrorMessage :msg="errors?.line_process_id" />
             </BaseFieldSet>
@@ -115,6 +113,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 name="ownerId"
                 placeholder="Choose Owner"
                 :values="owners"
+                enable-search
               />
               <BaseFieldErrorMessage :msg="errors?.owner_id" />
             </BaseFieldSet>

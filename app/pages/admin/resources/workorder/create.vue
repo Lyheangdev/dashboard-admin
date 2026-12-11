@@ -90,7 +90,7 @@ const onSubmit = handleSubmit(async (formdata) => {
       </FormRequestHeader>
 
       <div class="relative rounded-b-2xl bg-white">
-        <FormTitleIntro title="Create Workorder Form" subtitle="View and control your workorder" />
+        <FormTitleIntro title="Workorder Form" subtitle="View and control your workorder" />
 
         <div class="grid grid-cols-14 rounded-t-md rounded-b-2xl">
           <div class="relative col-span-11 grid grid-cols-2 gap-3 pt-8 pr-4 pb-5 pl-5">
@@ -100,6 +100,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 name="line_id"
                 placeholder="Choose Project"
                 :values="projects"
+                enable-search
               />
               <BaseFieldErrorMessage :msg="errors?.project_id" />
             </BaseFieldSet>

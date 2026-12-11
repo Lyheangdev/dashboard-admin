@@ -2,7 +2,8 @@ import { ELINE_STATUS, EPROD_STATUS } from './prod-status.enum';
 
 export const prodStatusOptions = [
   { label: 'Running', value: EPROD_STATUS.RUNNING },
-  { label: 'Cut Off', value: EPROD_STATUS.CUT_OFF },
+  { label: 'Cut Off - Maintenance', value: EPROD_STATUS.CUT_OFF_MAINTENANCE },
+  { label: 'Cut Off - Downtime', value: EPROD_STATUS.CUT_OFF_DOWNTIME },
   { label: 'Close WO', value: EPROD_STATUS.CLOSE },
 ];
 
@@ -17,11 +18,13 @@ export const getProdStatus = (status: string) => {
   switch (status) {
     case EPROD_STATUS.RUNNING:
       return 'Running';
-    case EPROD_STATUS.CUT_OFF:
+
+    case EPROD_STATUS.CUT_OFF_MAINTENANCE:
+    case EPROD_STATUS.CUT_OFF_DOWNTIME:
       return 'Cut Off';
 
     default:
-    case ELINE_STATUS.STOPPED:
+    case EPROD_STATUS.CLOSE:
       return 'Closed';
   }
 };

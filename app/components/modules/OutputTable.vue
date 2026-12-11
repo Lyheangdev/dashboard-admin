@@ -32,7 +32,7 @@ const columnFields = defineColumnFields([
   'remark',
 ]);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_fields: ['created_at'] });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_fields: [''] });
 const displayFields = ref<string[]>([...columnFields]);
 
 const {

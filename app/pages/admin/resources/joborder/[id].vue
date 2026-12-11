@@ -138,7 +138,7 @@ const unsaveChanged = () => {
 
         <div class="relative rounded-b-2xl bg-white">
           <FormTitleIntro
-            title="Update Joborder Form"
+            title="Joborder Form"
             subtitle="Update some information of the joborder"
           />
 
@@ -151,6 +151,7 @@ const unsaveChanged = () => {
                   :disabled="formState.isLoading || !formState.editable"
                   placeholder="Choose Workorder"
                   :values="workorders"
+                  enable-search
                 />
                 <BaseFieldErrorMessage :msg="errors?.workorder_id" />
               </BaseFieldSet>

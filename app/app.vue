@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Toaster, toast } from '@yusufceng1z/ding-vue';
 import IconCircleInfo from '~~/public/icons/form/circle-warning.svg';
-import { SubscribeKey } from './shared/utils/subscribe-key.enum';
+import { useGlobalChannel } from './stores/useGlobalChannel';
 
 toast.configure({
   position: 'bottom-right',
@@ -10,35 +10,19 @@ toast.configure({
   sound: true,
   held: 'list',
   volume: 1,
-  springs: {
-    enter: { stiffness: 220, damping: 24, mass: 2 },
-  },
+  springs: { enter: { stiffness: 220, damping: 24, mass: 2 } },
   icons: { success: [] },
 });
 
-//-- Realtime SSE
-type SSEData<T> = {
-  type: string;
-  message: T;
-};
-
-interface IUnLinnkUser {
-  code?: string | null;
-  email: string;
-  message: string | null;
-}
 const auth = useAuthStore();
-const isGobalModalOpen = ref(false);
-
-const info = reactive({
-  title: 'Action Required',
-  subtitle: 'Important updates have been made to your account.',
-  email: '',
-  message: '',
-});
+const globalChannel = useGlobalChannel();
+const { sseEventHandler } = useSSEEventHandler();
 
 let eventSource: EventSource | null = null;
 
+/**
+ * @description: SSE initialization
+ */
 const initializeSseConnection = () => {
   eventSource = new EventSource('http://localhost:8000/api/v1/sse/stream');
   eventSource.onopen = () => {
@@ -49,24 +33,10 @@ const initializeSseConnection = () => {
       subtitle: 'Realtime connection is ready.',
     });
   };
-
   eventSource.onmessage = (event: MessageEvent) => {
     try {
-      const streamResponse = JSON.parse(event.data) as unknown as SSEData<unknown>;
-      if (
-        [
-          SubscribeKey.USER_DELETE_ROLE.toString(),
-          SubscribeKey.USER_UPDATE_ROLE.toString(),
-        ].includes(streamResponse.type)
-      ) {
-        const streamPayload = streamResponse.message as unknown as IUnLinnkUser;
-        if (!(streamPayload.email == auth.user?.email)) return;
-        isGobalModalOpen.value = true;
-        info.title = 'Action Required';
-        info.subtitle = 'Important updates have been made to your account.';
-        info.email = streamPayload.email ?? 'Unknown';
-        info.message = streamPayload.message ?? 'Unknown';
-      }
+      const streamResponse = JSON.parse(event.data);
+      sseEventHandler(streamResponse);
     } catch {
       auth.updateSseStatus({
         isConnected: false,
@@ -77,7 +47,10 @@ const initializeSseConnection = () => {
     }
   };
 
-  // EventSource automatically attempts reconnection.
+  /**
+   * @description: EventSource automatically attempts reconnection.
+   * @param error
+   */
   eventSource.onerror = (error) => {
     auth.updateSseStatus({
       isConnected: false,
@@ -89,7 +62,9 @@ const initializeSseConnection = () => {
   };
 };
 
-//-- Reinitialize connection
+/**
+ * @description: Reinitialize connection
+ */
 watch(
   () => auth.isAuthenticated,
   (isAuthenticate) => {
@@ -109,10 +84,6 @@ watch(
         message: 'SSE connection error, being try to reconnect to server.',
       });
     }
-
-    // if (isSseConnected) {
-    //   showToast({ type: 'info', message: 'Sse connection successful.' });
-    // }
   },
 );
 
@@ -129,7 +100,7 @@ onUnmounted(() => {
 const handleReloadEntirePage = () => {
   if (typeof window !== 'undefined') {
     window.location.reload();
-    isGobalModalOpen.value = false;
+    globalChannel.close();
   }
 };
 </script>
@@ -138,9 +109,9 @@ const handleReloadEntirePage = () => {
   <NuxtLayout>
     <NavigationPending />
     <Modal
-      v-model="isGobalModalOpen"
-      :title="info.title"
-      :subtitle="info.subtitle"
+      v-model="globalChannel.isOpen"
+      :title="globalChannel.title || ''"
+      :subtitle="globalChannel.description || ''"
       hide-close-button
       prevent-auto-close
     >
@@ -155,9 +126,11 @@ const handleReloadEntirePage = () => {
           <p class="text-sm font-medium">Good morning!</p>
           <p class="text-sm text-gray-500">
             <span>It' good to see you, </span>
-            <span class="text-blue-500">{{ info.email }}</span>
+            <span class="text-blue-500">{{ globalChannel?.email }}</span>
           </p>
-          <p class="text-sm text-gray-600 mt-2"><span class="font-medium">Important Notice: </span>{{ info.message }}</p>
+          <p class="mt-2 text-sm text-gray-600">
+            <span class="font-medium">Important Notice: </span>{{ globalChannel?.title }}
+          </p>
         </div>
 
         <div class="mt-2 flex flex-col gap-2.5 py-1.5">

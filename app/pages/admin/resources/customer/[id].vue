@@ -121,7 +121,7 @@ const unsaveChanged = () => {
 
         <div class="relative rounded-b-2xl bg-white">
           <FormTitleIntro
-            title="Update Customer Form"
+            title="Customer Form"
             subtitle="Update some information of the customer"
           />
 

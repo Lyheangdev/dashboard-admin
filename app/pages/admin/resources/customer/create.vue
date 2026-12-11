@@ -66,7 +66,7 @@ const onSubmit = handleSubmit(async (formdata) => {
       </FormRequestHeader>
 
       <div class="relative rounded-b-2xl bg-white">
-        <FormTitleIntro title="Create Customer Form" subtitle="View and control your customer" />
+        <FormTitleIntro title="Customer Form" subtitle="View and control your customer" />
 
         <div class="grid grid-cols-14 rounded-t-md rounded-b-2xl">
           <div class="relative col-span-11 grid grid-cols-2 gap-3 pt-8 pr-4 pb-5 pl-5">

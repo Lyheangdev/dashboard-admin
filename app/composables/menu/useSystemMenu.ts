@@ -142,7 +142,7 @@ export const useSystemMenu = () => {
               {
                 key: 'manag-line-process-key',
                 label: 'Manage Line Process',
-                href: ROUTE.$resources('/resources/line-process'),
+                href: ROUTE.$resources('/resources/production-line'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
                   EPermission.LINE_PROCESS_READ,

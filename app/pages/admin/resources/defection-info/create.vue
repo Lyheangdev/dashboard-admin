@@ -65,7 +65,7 @@ const onSubmit = handleSubmit(async (formdata) => {
 
       <div class="relative rounded-b-2xl bg-white">
         <FormTitleIntro
-          title="Create Defection Info Form"
+          title="Defection Info Form"
           subtitle="View and control your defection info"
         />
 

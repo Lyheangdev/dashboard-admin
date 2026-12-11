@@ -1,7 +1,8 @@
 export enum EPROD_STATUS {
   RUNNING = '1',
   CLOSE = '2',
-  CUT_OFF = '3',
+  CUT_OFF_MAINTENANCE = '3',
+  CUT_OFF_DOWNTIME = '4',
 }
 
 /**

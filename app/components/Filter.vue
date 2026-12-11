@@ -61,7 +61,7 @@ watch(
       :class="{ 'pointer-events-none! cursor-not-allowed!': Boolean(isLoading) }"
     >
       <div
-        class="bg-primary flex min-w-34 cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 px-1.75 py-1.25"
+        class="bg-primary flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 px-1.75 py-1.25"
       >
         <div class="flex size-6 items-center justify-center rounded-md bg-blue-400">
           <IconFilter class="mt-0.5 size-4! text-white" filled />

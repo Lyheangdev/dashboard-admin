@@ -5,6 +5,10 @@ dayjs.extend(relativeTime);
 
 export const getToday = () => dayjs().format('dddd, MMM DD, YYYY');
 
+export const getIsoDate = (): string => {
+  return dayjs().format('YYYY-MM-DD');
+};
+
 export const formatUtcDate = (date: string): string => {
   const d = dayjs(date);
   return d.format('YYYY-MM-DD');

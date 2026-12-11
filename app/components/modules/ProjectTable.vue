@@ -144,7 +144,7 @@ const handleDeleteMultipleRecords = async () => {
     tryBlockHandler: async () => {
       const res = await $fetch<IApiSingleResponse<null>>($url('/admin/projects'), {
         method: 'DELETE',
-        body: { customer_ids: recordIds.value },
+        body: { project_ids: recordIds.value },
         credentials: 'include',
       });
       if (!res?.status) throw new Error('Connection to backend failed!');

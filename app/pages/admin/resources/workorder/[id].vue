@@ -145,7 +145,7 @@ const unsaveChanged = () => {
 
         <div class="relative rounded-b-2xl bg-white">
           <FormTitleIntro
-            title="Update Workorder Form"
+            title="Workorder Form"
             subtitle="Update some information of the workorder"
           />
 
@@ -158,6 +158,7 @@ const unsaveChanged = () => {
                   name="line_id"
                   placeholder="Choose Project"
                   :values="projects"
+                  enable-search
                 />
                 <BaseFieldErrorMessage :msg="errors?.project_id" />
               </BaseFieldSet>

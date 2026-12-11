@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import IconRunning from '~~/public/icons/recycle.svg';
-import IconLine from '~~/public/icons/line.svg';
-import IconClock from '~~/public/icons/clock.svg';
-import IconClose from '~~/public/icons/machine-close.svg';
-import IconMaintenanceClock from '~~/public/icons/maintenance-clock.svg';
-import IconDowntime from '~~/public/icons/downtime.svg';
-import IconExternalLine from '~~/public/icons/external-link.svg';
+import { ELINE_STATUS } from '~/shared/utils/prod-status.enum';
+import IconChevronLeft from '~~/public/icons/chevron-left.svg';
+import IconChevronRight from '~~/public/icons/chevron-right.svg';
 
 useHead({
   title: 'Dashboard',
@@ -14,6 +10,64 @@ useHead({
 definePageMeta({
   layout: 'admin',
 });
+
+const store = useStatsStore();
+const linesOutputs = useLineStore();
+
+await callOnce('stats', async () => {
+  await store.fetchStats();
+});
+
+await callOnce(
+  'lines-outputs',
+  async () => {
+    await linesOutputs.fetchLineOutputs();
+  },
+  { mode: 'navigation' },
+);
+
+const sortedLines = computed(() => {
+  return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
+});
+
+const local_stats = computed(() => {
+  let runningTotal = 0;
+  let stoppedTotal = 0;
+  let downtimeTotal = 0;
+  let maintenanceTotal = 0;
+
+  (linesOutputs.lines || []).forEach((x) => {
+    if (`${x.line_status}` == ELINE_STATUS.RUNNING) {
+      runningTotal += 1;
+    } else if (`${x.line_status}` == ELINE_STATUS.DOWNTIME) {
+      downtimeTotal += 1;
+    } else if (`${x.line_status}` == ELINE_STATUS.MAINTENANCE) {
+      maintenanceTotal += 1;
+    } else if (`${x.line_status}` == ELINE_STATUS.STOPPED) {
+      stoppedTotal += 1;
+    }
+  });
+  return { runningTotal, stoppedTotal, downtimeTotal, maintenanceTotal };
+});
+
+const handleNavPrev = async () => {
+  const currentIndex = linesOutputs.processes?.findIndex(
+    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  );
+  const upcommingIndex = (currentIndex || 0) - 1;
+  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
+  await linesOutputs.fetchLineOutputs();
+};
+
+const handleNavNext = async () => {
+  const totalProcesses = (linesOutputs.processes || []).length || 0;
+  const currentIndex = linesOutputs.processes?.findIndex(
+    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  );
+  const upcommingIndex = (currentIndex || 0) + 1 < totalProcesses ? (currentIndex || 0) + 1 : 0;
+  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
+  await linesOutputs.fetchLineOutputs();
+};
 </script>
 
 <template>
@@ -23,77 +77,47 @@ definePageMeta({
       <div class="relative grid grid-cols-12 gap-4">
         <div class="relative col-span-8 mb-2">
           <div class="grid grid-cols-3 gap-2.5 min-[1537px]:grid-cols-4">
-            <div class="rounded-xl bg-blue-100/70 pt-4 pr-2.5 pb-2.5 pl-5">
-              <p class="text-sm font-medium text-blue-500">Overall Lines</p>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <h4 class="text-4xl font-bold text-blue-600">12</h4>
-              </div>
-              <div class="ml-auto flex w-fit items-center gap-1 rounded-lg bg-white px-3 py-1.5">
-                <p class="text-[10px] font-medium text-gray-700">See More</p>
-                <IconExternalLine class="size-3! text-blue-400" filled />
-              </div>
-            </div>
+            <HomeStats
+              label="Overall Lines"
+              :total="store.generalStats?.total_lines || 0"
+              :href="ROUTE.$resources('/resources/line')"
+            />
 
-            <div class="rounded-xl bg-blue-100/70 pt-4 pr-2.5 pb-2.5 pl-5">
-              <p class="text-sm font-medium text-blue-500">Overall Projects</p>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <h4 class="text-4xl font-bold text-blue-600">120</h4>
-              </div>
-              <div class="ml-auto flex w-fit items-center gap-1 rounded-lg bg-white px-3 py-1.5">
-                <p class="text-[10px] font-medium text-gray-700">See More</p>
-                <IconExternalLine class="size-3! text-blue-400" filled />
-              </div>
-            </div>
+            <HomeStats
+              label="Overall Projects"
+              :total="store.generalStats?.total_projects || 0"
+              :href="ROUTE.$resources('/resources/project')"
+            />
 
-            <div class="rounded-xl bg-blue-100/70 pt-4 pr-2.5 pb-2.5 pl-5">
-              <p class="text-sm font-medium text-blue-500">Overall Customers</p>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <h4 class="text-4xl font-bold text-blue-600">10</h4>
-              </div>
-              <div class="ml-auto flex w-fit items-center gap-1 rounded-lg bg-white px-3 py-1.5">
-                <p class="text-[10px] font-medium text-gray-700">See More</p>
-                <IconExternalLine class="size-3! text-blue-400" filled />
-              </div>
-            </div>
+            <HomeStats
+              label="Overall Customers"
+              :total="store.generalStats?.total_customers || 0"
+              :href="ROUTE.$resources('/resources/customer')"
+            />
 
-            <div class="rounded-xl bg-blue-100/70 pt-4 pr-2.5 pb-2.5 pl-5">
-              <p class="text-sm font-medium text-blue-500">Overall Line Owner</p>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <h4 class="text-4xl font-bold text-blue-600">26</h4>
-              </div>
-              <div class="ml-auto flex w-fit items-center gap-1 rounded-lg bg-white px-3 py-1.5">
-                <p class="text-[10px] font-medium text-gray-700">See More</p>
-                <IconExternalLine class="size-3! text-blue-400" filled />
-              </div>
-            </div>
+            <HomeStats
+              label="Overall Line Owner"
+              :total="store.generalStats?.total_line_owners || 0"
+              :href="ROUTE.$resources('/resources/line-owner')"
+            />
 
-            <div class="rounded-xl bg-blue-100/70 pt-4 pr-2.5 pb-2.5 pl-5">
-              <p class="text-sm font-medium text-blue-500">Overall Workorders</p>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <h4 class="text-4xl font-bold text-blue-600">126</h4>
-              </div>
-              <div class="ml-auto flex w-fit items-center gap-1 rounded-lg bg-white px-3 py-1.5">
-                <p class="text-[10px] font-medium text-gray-700">See More</p>
-                <IconExternalLine class="size-3! text-blue-400" filled />
-              </div>
-            </div>
+            <HomeStats
+              label="Overall Workorders"
+              :total="store.generalStats?.total_workorders || 0"
+              :href="ROUTE.$resources('/resources/workorder')"
+            />
 
-            <div class="rounded-xl bg-blue-100/70 pt-4 pr-2.5 pb-2.5 pl-5">
-              <p class="text-sm font-medium text-blue-500">Overall Processes</p>
-              <div class="mt-1.5 flex items-center gap-1.5">
-                <h4 class="text-4xl font-bold text-blue-600">8</h4>
-              </div>
-              <div class="ml-auto flex w-fit items-center gap-1 rounded-lg bg-white px-3 py-1.5">
-                <p class="text-[10px] font-medium text-gray-700">See More</p>
-                <IconExternalLine class="size-3! text-blue-400" filled />
-              </div>
-            </div>
+            <HomeStats
+              label="Overall Processes"
+              :total="store.generalStats?.total_processes || 0"
+              :href="ROUTE.$resources('/resources/process')"
+            />
           </div>
 
           <div class="relative mt-6">
             <div class="flex flex-col gap-0">
-              <h3 class="font-medium">All Area Detail</h3>
-              <p class="text-xs text-gray-600">Summary earch area line result</p>
+              <h3 class="font-medium">All Aream Yield Result %</h3>
+              <p class="text-xs text-gray-600">Summary earch area yield output result</p>
             </div>
 
             <div class="relative mt-4">
@@ -101,7 +125,7 @@ definePageMeta({
             </div>
           </div>
 
-          <div class="relative mt-6">
+          <!-- <div class="relative mt-6">
             <div class="flex flex-col gap-0">
               <h3 class="font-medium">Overall Yield Report</h3>
               <p class="text-xs text-gray-600">Summary all area to answer you</p>
@@ -110,7 +134,7 @@ definePageMeta({
             <div class="relative mt-4">
               <DonutChart />
             </div>
-          </div>
+          </div> -->
         </div>
         <section class="col-span-4 flex flex-col gap-4">
           <!-- active user -->
@@ -201,273 +225,93 @@ definePageMeta({
 
           <!-- line info -->
           <div class="h-fit rounded-xl border border-blue-100">
-            <div class="px-3 pt-3 pb-1.5">
-              <h3 class="font-semibold text-gray-700">Line Information</h3>
-              <p class="text-xs text-gray-500">Realtime line report</p>
+            <div class="flex items-center justify-between px-3">
+              <div class="pt-3 pb-1.5">
+                <h3 class="font-semibold text-gray-700">Line Information</h3>
+                <p class="text-xs text-gray-500">Realtime line monitoring</p>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button
+                  @click.stop="handleNavPrev"
+                  class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-1.5 transition-colors hover:bg-blue-400"
+                >
+                  <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
+                </button>
+                <span class="text-xs font-medium uppercase">{{
+                  linesOutputs?.activeProcess?.process
+                }}</span>
+                <button
+                  @click.stop="handleNavNext"
+                  class="bg-primary group/chevron-right cursor-pointer rounded-full p-1.5 transition-colors duration-300 hover:bg-blue-400"
+                >
+                  <IconChevronRight
+                    class="size-4! text-gray-700 group-hover/chevron-right:text-white!"
+                    filled
+                  />
+                </button>
+              </div>
             </div>
 
             <div class="h-px w-full bg-blue-50" />
 
             <div class="relative grid grid-cols-2 gap-1.5 px-2 py-2">
-              <div class="flex items-center justify-between rounded-lg bg-green-100 px-2 py-1.5">
+              <div
+                class="flex items-center justify-between rounded-lg bg-green-100 py-1.5 pr-4 pl-2"
+              >
                 <p class="w-fit rounded-md bg-green-500 px-2 py-1 text-[11px] text-white">
-                  Total closed
+                  Total Running
                 </p>
                 <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">10</span>
-                  <span class="ml-1 text-[10px] font-normal">Line</span>
+                  <span class="text-xl leading-[100%]">{{ local_stats.runningTotal }}</span>
                 </p>
               </div>
 
-              <div class="flex items-center justify-between rounded-lg bg-blue-100 px-2 py-1.5">
+              <div
+                class="flex items-center justify-between rounded-lg bg-blue-100 py-1.5 pr-4 pl-2"
+              >
                 <p class="w-fit rounded-md bg-blue-500 px-2 py-1 text-[11px] text-white">
-                  Total closed
+                  Total Stooped
                 </p>
                 <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">1</span>
-                  <span class="ml-1 text-[10px] font-normal">Line</span>
+                  <span class="text-xl leading-[100%]">{{ local_stats.stoppedTotal }}</span>
                 </p>
               </div>
 
-              <div class="flex items-center justify-between rounded-lg bg-amber-100 px-2 py-1.5">
+              <div
+                class="flex items-center justify-between rounded-lg bg-amber-100 py-1.5 pr-4 pl-2"
+              >
                 <p class="w-fit rounded-md bg-amber-500 px-2 py-1 text-[11px] text-white">
-                  Total maintain
+                  Total Maintain
                 </p>
                 <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">8</span>
-                  <span class="ml-1 text-[10px] font-normal">Line</span>
+                  <span class="text-xl leading-[100%]">{{ local_stats.maintenanceTotal }}</span>
                 </p>
               </div>
 
-              <div class="flex items-center justify-between rounded-lg bg-red-100 px-2 py-1.5">
+              <div class="flex items-center justify-between rounded-lg bg-red-100 py-1.5 pr-4 pl-2">
                 <p class="w-fit rounded-md bg-red-500 px-2 py-1 text-[11px] text-white">
-                  Total downtime
+                  Total Downtime
                 </p>
                 <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">0</span>
-                  <span class="ml-1 text-[10px] font-normal">Line</span>
+                  <span class="text-xl leading-[100%]">{{ local_stats.downtimeTotal }}</span>
                 </p>
               </div>
             </div>
 
             <div class="h-px w-full bg-blue-50" />
 
-            <div class="mt-2.5 flex flex-col gap-3.5 p-3">
-              <!-- 1 -->
-              <div class="relative">
-                <div
-                  class="relative rounded-xl bg-linear-to-r from-green-500 to-green-100 px-2 py-2"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div class="relative rounded-lg bg-white/20 p-2">
-                      <IconLine class="size-6! text-gray-100" filled />
-                    </div>
-                    <div>
-                      <p class="text-sm font-bold text-white">Line 1 | SMT</p>
-                      <p class="text-[11px] text-gray-50">
-                        <span class="font-bold">WO: </span>WKHKK7883748GH
-                      </p>
-                    </div>
-                  </div>
-                  <div
-                    class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1.5 rounded-lg bg-white px-2 py-1"
-                  >
-                    <IconRunning class="size-4! animate-spin text-green-500" filled />
-                    <span class="text-xs font-medium text-green-500">Running</span>
-                  </div>
-                </div>
-
-                <div
-                  class="mx-auto flex w-[90%] items-center justify-between rounded-b-lg bg-green-100 px-2 py-1.5"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div
-                      class="flex size-5.5 items-center justify-center rounded-full bg-green-500"
-                    >
-                      <IconClock class="mt-0.5 size-4! shrink-0 leading-[100%] text-white" filled />
-                    </div>
-                    <span class="text-[11px] font-semibold text-gray-700">Established at</span>
-                  </div>
-                  <p class="text-[10px] text-gray-700">2026-18-09 11:35:56</p>
-                </div>
-              </div>
-
-              <div class="relative">
-                <div
-                  class="relative rounded-xl bg-linear-to-r from-green-500 to-green-100 px-2 py-2"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div class="rounded-lg bg-white/20 p-2">
-                      <IconLine class="size-6! text-gray-100" filled />
-                    </div>
-                    <div>
-                      <p class="text-sm font-bold text-white">Line 1 | SMT</p>
-                      <p class="text-[11px] text-gray-50">
-                        <span class="font-bold">WO: </span>WKHKK7883748GH
-                      </p>
-                    </div>
-                  </div>
-                  <div
-                    class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1.5 rounded-lg bg-white px-2 py-1"
-                  >
-                    <IconRunning class="size-4! animate-spin text-green-500" filled />
-                    <span class="text-xs font-medium text-green-500">Running</span>
-                  </div>
-                </div>
-
-                <div
-                  class="mx-auto flex w-[90%] items-center justify-between rounded-b-lg bg-green-100 px-2 py-1.5"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div
-                      class="flex size-5.5 items-center justify-center rounded-full bg-green-500"
-                    >
-                      <IconClock class="mt-0.5 size-4! shrink-0 leading-[100%] text-white" filled />
-                    </div>
-                    <span class="text-[11px] font-semibold text-gray-700">Established at</span>
-                  </div>
-                  <p class="text-[10px] text-gray-700">2026-18-09 11:35:56</p>
-                </div>
-              </div>
-
-              <div class="relative">
-                <div class="relative rounded-xl bg-linear-to-r from-blue-500 to-blue-100 px-2 py-2">
-                  <div class="flex items-center gap-1.5">
-                    <div class="rounded-lg bg-white/20 p-2">
-                      <IconLine class="size-6! text-gray-100" filled />
-                    </div>
-                    <div>
-                      <p class="text-sm font-bold text-white">Line 3 | SMT</p>
-                      <p class="text-[11px] text-gray-50">
-                        <span class="font-bold">WO: </span>WKHKK7883748GH
-                      </p>
-                    </div>
-                  </div>
-                  <div
-                    class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1 rounded-lg bg-white px-2 py-1"
-                  >
-                    <IconClose class="size-4! text-blue-500" filled />
-                    <span class="text-xs font-medium text-blue-500">Close Up</span>
-                  </div>
-                </div>
-
-                <div
-                  class="mx-auto flex w-[90%] items-center justify-between rounded-b-lg bg-blue-100 px-2 py-1.5"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div class="flex size-5.5 items-center justify-center rounded-full bg-blue-500">
-                      <IconClock class="mt-0.5 size-4! shrink-0 leading-[100%] text-white" filled />
-                    </div>
-                    <span class="text-[11px] font-semibold text-gray-700">Close at</span>
-                  </div>
-                  <p class="text-[10px] text-gray-700">2026-18-09 11:35:56</p>
-                </div>
-              </div>
-
-              <div class="relative">
-                <div
-                  class="relative rounded-xl bg-linear-to-r from-amber-500 to-amber-100 px-2 py-2"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div class="rounded-lg bg-white/20 p-2">
-                      <IconLine class="size-6! text-gray-100" filled />
-                    </div>
-                    <div>
-                      <p class="text-sm font-bold text-white">Line 4 | SMT</p>
-                      <p class="text-[11px] text-gray-50">
-                        <span class="font-bold">WO: </span>WKHKK7883748GH
-                      </p>
-                    </div>
-                  </div>
-                  <div
-                    class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1 rounded-lg bg-white px-2 py-1"
-                  >
-                    <IconMaintenanceClock class="size-3.5! text-amber-500" filled />
-                    <span class="text-xs font-medium text-amber-500">Maintainence</span>
-                  </div>
-                </div>
-                <div
-                  class="mx-auto flex w-[90%] items-center justify-between rounded-b-lg bg-amber-100 px-2 py-1.5"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div
-                      class="flex size-5.5 items-center justify-center rounded-full bg-amber-500"
-                    >
-                      <IconClock class="mt-0.5 size-4! shrink-0 leading-[100%] text-white" filled />
-                    </div>
-                    <span class="text-[11px] font-semibold text-gray-700">Maintain at</span>
-                  </div>
-                  <p class="text-[10px] text-gray-700">2026-18-09 11:35:56</p>
-                </div>
-              </div>
-
-              <div class="relative">
-                <div class="relative rounded-xl bg-linear-to-r from-red-500 to-red-100 px-2 py-2">
-                  <div class="flex items-center gap-1.5">
-                    <div class="rounded-lg bg-white/20 p-2">
-                      <IconLine class="size-6! text-gray-100" filled />
-                    </div>
-                    <div>
-                      <p class="text-sm font-bold text-white">Line 5 | SMT</p>
-                      <p class="text-[11px] text-gray-50">
-                        <span class="font-bold">WO: </span>WKHKK7883748GH
-                      </p>
-                    </div>
-                  </div>
-
-                  <div
-                    class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1 rounded-lg bg-white px-2 py-1"
-                  >
-                    <IconDowntime class="size-4! text-red-500" filled />
-                    <span class="text-xs font-medium text-red-500">Downtime</span>
-                  </div>
-                </div>
-                <div
-                  class="mx-auto flex w-[90%] items-center justify-between rounded-b-lg bg-red-100 px-2 py-1.5"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div class="flex size-5.5 items-center justify-center rounded-full bg-red-500">
-                      <IconClock class="mt-0.5 size-4! shrink-0 leading-[100%] text-white" filled />
-                    </div>
-                    <span class="text-[11px] font-semibold text-gray-700">Terminated at</span>
-                  </div>
-                  <p class="text-[10px] text-gray-700">2026-18-09 11:35:56</p>
-                </div>
-              </div>
-
-              <div class="relative">
-                <div class="relative rounded-xl bg-linear-to-r from-red-500 to-red-100 px-2 py-2">
-                  <div class="flex items-center gap-1.5">
-                    <div class="rounded-lg bg-white/20 p-2">
-                      <IconLine class="size-6! text-gray-100" filled />
-                    </div>
-                    <div>
-                      <p class="text-sm font-bold text-white">Line 5 | SMT</p>
-                      <p class="text-[11px] text-gray-50">
-                        <span class="font-bold">WO: </span>WKHKK7883748GH
-                      </p>
-                    </div>
-                  </div>
-
-                  <div
-                    class="absolute top-1/2 right-2 flex -translate-y-1/2 items-center gap-1 rounded-lg bg-white px-2 py-1"
-                  >
-                    <IconDowntime class="size-4! text-red-500" filled />
-                    <span class="text-xs font-medium text-red-500">Downtime</span>
-                  </div>
-                </div>
-                <div
-                  class="mx-auto flex w-[90%] items-center justify-between rounded-b-lg bg-red-100 px-2 py-1.5"
-                >
-                  <div class="flex items-center gap-1.5">
-                    <div class="flex size-5.5 items-center justify-center rounded-full bg-red-500">
-                      <IconClock class="mt-0.5 size-4! shrink-0 leading-[100%] text-white" filled />
-                    </div>
-                    <span class="text-[11px] font-semibold text-gray-700">Terminated at</span>
-                  </div>
-                  <p class="text-[10px] text-gray-700">2026-18-09 11:35:56</p>
-                </div>
-              </div>
+            <div
+              class="relative mt-2.5 flex max-h-96 scrollbar-thin scrollbar-thumb-gray-300 flex-col gap-3.5 overflow-y-auto p-3"
+            >
+              <template v-for="line in sortedLines" :key="`${line.line_id}`">
+                <ClassicLine
+                  :line-process-id="line?.line_id"
+                  :status="`${line?.line_status}`"
+                  project-name="DIGI-9890"
+                  :line-name="`${line?.process_name} ${line?.line_name}`"
+                />
+              </template>
             </div>
           </div>
         </section>
