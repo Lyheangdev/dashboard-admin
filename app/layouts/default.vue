@@ -1,5 +1,5 @@
 <template>
-  <main class="flex flex-col h-screen">
+  <main class="flex h-screen flex-col">
     <slot />
   </main>
 </template>

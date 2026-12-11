@@ -17,6 +17,7 @@ toast.configure({
 const auth = useAuthStore();
 const globalChannel = useGlobalChannel();
 const { sseEventHandler } = useSSEEventHandler();
+const { $url } = useApiUrlBuilder();
 
 let eventSource: EventSource | null = null;
 
@@ -24,7 +25,7 @@ let eventSource: EventSource | null = null;
  * @description: SSE initialization
  */
 const initializeSseConnection = () => {
-  eventSource = new EventSource('http://localhost:8000/api/v1/sse/stream');
+  eventSource = new EventSource($url('/sse/stream'));
   eventSource.onopen = () => {
     auth.updateSseStatus({
       isConnected: true,

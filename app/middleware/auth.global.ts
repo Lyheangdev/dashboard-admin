@@ -2,7 +2,7 @@ export default defineNuxtRouteMiddleware((to, from) => {
   const { isAuthenticated } = useAuthStore();
 
   //-- prevent arbitrary navigation for unauthenticated user
-  if (!isAuthenticated && to.path !== '/admin/login') {
+  if (!isAuthenticated && to.path !== '/admin/login' && to.path != '/') {
     return navigateTo('/admin/login', { replace: true });
   }
 

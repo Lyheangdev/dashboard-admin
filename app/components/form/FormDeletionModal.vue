@@ -39,7 +39,7 @@ const model = defineModel<boolean>({ required: true });
         <IconExclaim class="size-9! text-red-600" filled />
       </div>
     </template>
-    <div class="flex items-center gap-1.5 py-1.5 px-5">
+    <div class="flex items-center gap-1.5 px-5 py-1.5">
       <button
         @click.stop="$emit('dismiss')"
         class="grow cursor-pointer rounded-lg bg-blue-400 py-2 text-sm text-white"
