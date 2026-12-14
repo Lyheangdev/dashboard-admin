@@ -53,7 +53,7 @@ const local_stats = computed(() => {
       downtimeTotal += 1;
     } else if (`${x.line_status}` == ELINE_STATUS.MAINTENANCE) {
       maintenanceTotal += 1;
-    } else if (`${x.line_status}` == ELINE_STATUS.STOPPED) {
+    } else if (`${x.line_status}` == ELINE_STATUS.UPTIME) {
       stoppedTotal += 1;
     }
   });

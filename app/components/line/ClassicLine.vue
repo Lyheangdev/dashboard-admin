@@ -2,6 +2,7 @@
 import IconRunning from '~~/public/icons/recycle.svg';
 import IconLine from '~~/public/icons/line.svg';
 import IconClock from '~~/public/icons/clock.svg';
+import IconUptime from '~~/public/icons/uptime.svg';
 import { getLineStatus } from '~/shared/utils/prod-status-helper';
 import { ELINE_STATUS } from '~/shared/utils/prod-status.enum';
 
@@ -27,8 +28,10 @@ const colors = computed(() => {
       return 'text-red-500';
     case ELINE_STATUS.MAINTENANCE:
       return 'text-amber-500';
-    default:
     case ELINE_STATUS.STOPPED:
+      return 'text-gray-500';
+    default:
+    case ELINE_STATUS.UPTIME:
       return 'text-blue-500';
   }
 });
@@ -41,9 +44,11 @@ const getIcon = (status: string) => {
       return IconDowntime;
     case ELINE_STATUS.MAINTENANCE:
       return IconMaintenanceClock;
-    default:
     case ELINE_STATUS.STOPPED:
       return IconClose;
+    default:
+    case ELINE_STATUS.UPTIME:
+      return IconUptime;
   }
 };
 
@@ -60,7 +65,8 @@ const output = computed(() => {
         'border-green-400': status == ELINE_STATUS.RUNNING,
         'border-amber-500': status == ELINE_STATUS.MAINTENANCE,
         'border-red-500': status == ELINE_STATUS.DOWNTIME,
-        'border-blue-500': status == ELINE_STATUS.STOPPED,
+        'border-blue-500': status == ELINE_STATUS.UPTIME,
+        'border-gray-500': status == ELINE_STATUS.STOPPED,
       },
     ]"
   >
@@ -78,7 +84,8 @@ const output = computed(() => {
                 'bg-green-500 outline-green-300': status == ELINE_STATUS.RUNNING,
                 'bg-amber-500 outline-amber-300': status == ELINE_STATUS.MAINTENANCE,
                 'bg-red-500 outline-red-300': status == ELINE_STATUS.DOWNTIME,
-                'bg-blue-500 outline-blue-300': status == ELINE_STATUS.STOPPED,
+                'bg-blue-500 outline-blue-300': status == ELINE_STATUS.UPTIME,
+                'bg-gray-500 outline-gray-300': status == ELINE_STATUS.STOPPED,
               },
             ]"
           />
@@ -113,7 +120,8 @@ const output = computed(() => {
               'bg-green-500': status == ELINE_STATUS.RUNNING,
               'bg-amber-500': status == ELINE_STATUS.MAINTENANCE,
               'bg-red-500': status == ELINE_STATUS.DOWNTIME,
-              'bg-blue-500': status == ELINE_STATUS.STOPPED,
+              'bg-blue-500': status == ELINE_STATUS.UPTIME,
+              'bg-gray-500': status == ELINE_STATUS.STOPPED,
             },
           ]"
         >
@@ -129,7 +137,8 @@ const output = computed(() => {
               'bg-green-500': status == ELINE_STATUS.RUNNING,
               'bg-amber-500': status == ELINE_STATUS.MAINTENANCE,
               'bg-red-500': status == ELINE_STATUS.DOWNTIME,
-              'bg-blue-500': status == ELINE_STATUS.STOPPED,
+              'bg-blue-500': status == ELINE_STATUS.UPTIME,
+              'bg-gray-500': status == ELINE_STATUS.STOPPED,
             },
           ]"
         >
@@ -147,7 +156,8 @@ const output = computed(() => {
             'from-green-500 to-green-100': status == ELINE_STATUS.RUNNING,
             'from-amber-500 to-amber-100': status == ELINE_STATUS.MAINTENANCE,
             'from-red-500 to-red-100': status == ELINE_STATUS.DOWNTIME,
-            'from-blue-500 to-blue-100': status == ELINE_STATUS.STOPPED,
+            'from-blue-500 to-blue-100': status == ELINE_STATUS.UPTIME,
+            'from-gray-500 to-gray-100': status == ELINE_STATUS.STOPPED,
           },
         ]"
       >
@@ -174,7 +184,8 @@ const output = computed(() => {
                 'animate-spin text-green-500': status == ELINE_STATUS.RUNNING,
                 'text-amber-500': status == ELINE_STATUS.MAINTENANCE,
                 'text-red-500': status == ELINE_STATUS.DOWNTIME,
-                'text-blue-500': status == ELINE_STATUS.STOPPED,
+                'text-blue-500': status == ELINE_STATUS.UPTIME,
+                'text-gray-500': status == ELINE_STATUS.STOPPED,
               },
             ]"
           />
@@ -186,7 +197,8 @@ const output = computed(() => {
                 'text-green-500': status == ELINE_STATUS.RUNNING,
                 'text-amber-500': status == ELINE_STATUS.MAINTENANCE,
                 'text-red-500': status == ELINE_STATUS.DOWNTIME,
-                'text-blue-500': status == ELINE_STATUS.STOPPED,
+                'text-blue-500': status == ELINE_STATUS.UPTIME,
+                'text-gray-500': status == ELINE_STATUS.STOPPED,
               },
             ]"
             >{{ getLineStatus(status) }}</span
@@ -201,7 +213,8 @@ const output = computed(() => {
             'bg-green-100': status == ELINE_STATUS.RUNNING,
             'bg-amber-100': status == ELINE_STATUS.MAINTENANCE,
             'bg-red-100': status == ELINE_STATUS.DOWNTIME,
-            'bg-blue-100': status == ELINE_STATUS.STOPPED,
+            'bg-blue-100': status == ELINE_STATUS.UPTIME,
+            'bg-gray-100': status == ELINE_STATUS.STOPPED,
           },
         ]"
       >
@@ -213,7 +226,8 @@ const output = computed(() => {
                 'bg-green-500': status == ELINE_STATUS.RUNNING,
                 'bg-amber-500': status == ELINE_STATUS.MAINTENANCE,
                 'bg-red-500': status == ELINE_STATUS.DOWNTIME,
-                'bg-blue-500': status == ELINE_STATUS.STOPPED,
+                'bg-blue-500': status == ELINE_STATUS.UPTIME,
+                'bg-gray-500': status == ELINE_STATUS.STOPPED,
               },
             ]"
           >

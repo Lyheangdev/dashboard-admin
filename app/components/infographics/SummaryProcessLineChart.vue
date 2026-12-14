@@ -7,6 +7,7 @@ const linesOutputs = useLineStore();
 const local_stats = computed(() => {
   let runningTotal = 0;
   let stoppedTotal = 0;
+  let uptimeTotal = 0;
   let downtimeTotal = 0;
   let maintenanceTotal = 0;
 
@@ -17,11 +18,13 @@ const local_stats = computed(() => {
       downtimeTotal += 1;
     } else if (`${x.line_status}` == ELINE_STATUS.MAINTENANCE) {
       maintenanceTotal += 1;
+    } else if (`${x.line_status}` == ELINE_STATUS.UPTIME) {
+      uptimeTotal += 1;
     } else if (`${x.line_status}` == ELINE_STATUS.STOPPED) {
-      stoppedTotal += 1;
+      uptimeTotal += 1;
     }
   });
-  return { runningTotal, stoppedTotal, downtimeTotal, maintenanceTotal };
+  return { runningTotal, stoppedTotal, uptimeTotal, downtimeTotal, maintenanceTotal };
 });
 
 const activeProcess = computed(() => linesOutputs.activeProcess?.process ?? 'N/A');
@@ -107,7 +110,7 @@ const chartOptions = computed<Options>(() => ({
     align: 'center',
     verticalAlign: 'bottom',
     floating: false,
-    itemDistance: 25,
+    itemDistance: 5,
     itemMarginTop: 10,
     itemMarginBottom: 10,
     margin: 0,
@@ -176,9 +179,10 @@ const chartOptions = computed<Options>(() => ({
       name: 'Production Status',
       data: [
         { name: 'In Running', y: local_stats?.value?.runningTotal || 0, color: '#22c55e' },
-        { name: 'Stopped', y: local_stats?.value?.stoppedTotal || 0, color: '#3b82f6' },
+        { name: 'Uptime', y: local_stats?.value?.uptimeTotal || 0, color: '#3b82f6' },
         { name: 'Maintenance', y: local_stats?.value?.maintenanceTotal || 0, color: '#f59e0b' },
         { name: 'Downtime', y: local_stats?.value?.downtimeTotal || 0, color: '#ef4444' },
+        { name: 'Stopped', y: local_stats?.value?.stoppedTotal || 0, color: '#a3a3a3' },
       ],
     },
   ],

@@ -8,8 +8,9 @@ export const prodStatusOptions = [
 ];
 
 export const lineStatusOptions = [
+  { label: 'Uptime', value: ELINE_STATUS.UPTIME },
   { label: 'Running', value: ELINE_STATUS.RUNNING },
-  { label: 'Stopped', value: ELINE_STATUS.STOPPED },
+  { label: 'Stopped', value: ELINE_STATUS.UPTIME },
   { label: 'Downtime', value: ELINE_STATUS.DOWNTIME },
   { label: 'Maintenance', value: ELINE_STATUS.MAINTENANCE },
 ];
@@ -39,8 +40,11 @@ export const getLineStatus = (status: string) => {
     case ELINE_STATUS.MAINTENANCE:
       return 'Maintenance';
 
-    default:
     case ELINE_STATUS.STOPPED:
       return 'Closed';
+
+    default:
+    case ELINE_STATUS.UPTIME:
+      return 'Uptime';
   }
 };

@@ -53,7 +53,7 @@ export const useSSEEventHandler = () => {
         }
         break;
 
-      case `${SubscribeKey.OUTPUTS}`:
+      case `${SubscribeKey.OUTPUTS_LINE_PROCESS}`:
         const payloadOutputs = streamStub?.message as IOuptus;
         const contextOutputs = streamStub?.optional as ContextClient;
         if (contextOutputs?.process_id == line?.activeProcess?.id) {
