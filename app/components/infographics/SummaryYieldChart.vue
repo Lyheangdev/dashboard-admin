@@ -10,6 +10,7 @@ const chartOptions = computed<Options>(() => ({
     type: 'bar',
     className: 'rounded-xl!',
     backgroundColor: 'transparent',
+    height: 380,
   },
 
   title: {

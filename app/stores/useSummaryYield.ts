@@ -1,4 +1,4 @@
-import type { ISummaryYield } from '~/shared/types/api.interface';
+import type { ISummaryTotalYield, ISummaryYield } from '~/shared/types/api.interface';
 
 interface ISummaryStore {
   isFetching: boolean;
@@ -35,6 +35,28 @@ export const useSummaryStore = defineStore('summary-yield', {
     clear() {
       this.summary_yield_day_shift = [];
       this.summary_yield_night_shift = [];
+    },
+    /**
+     * @description: Fetch summary yield
+     */
+    async fetchSummaryYields() {
+      const summaryYield = useSummaryStore();
+      const { $url } = useApiUrlBuilder();
+
+      try {
+        const response = await $fetch<IApiSingleResponse<ISummaryTotalYield>>(
+          `${$url('/admin/config/summary-yields')}`,
+          { credentials: 'include' },
+        );
+
+        if (!response?.status) throw new Error('Backend error!');
+
+        summaryYield.setSummaryDayShift(response?.data?.day);
+        summaryYield.setSummaryNightShift(response?.data?.night);
+      } catch (err) {
+        const { code } = responseErrorExtrator(err);
+        console.error(code);
+      }
     },
   },
 });

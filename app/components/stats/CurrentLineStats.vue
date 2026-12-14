@@ -27,19 +27,19 @@ withDefaults(defineProps<Props>(), {
     <div class="flex items-center justify-between">
       <div class="flex flex-col gap-2">
         <p
-          class="line-clamp-1 w-fit rounded-md px-2 py-1 text-[11px] text-white"
+          class="line-clamp-1 w-fit rounded-md px-2 py-1 text-xs font-medium"
           :class="[
             {
-              'bg-green-500': status == 'running',
-              'bg-red-500': status == 'downtime',
-              'bg-blue-500': status == 'stopped',
-              'bg-amber-500': status == 'maintenance',
+              'text-green-500': status == 'running',
+              'text-red-500': status == 'downtime',
+              'text-blue-500': status == 'stopped',
+              'text-amber-500': status == 'maintenance',
             },
           ]"
         >
           {{ label || 'Default' }}
         </p>
-        <p class="ml-2 text-start font-light text-gray-600">
+        <p class="ml-2 text-start font-medium text-gray-700">
           <span class="text-[22px] leading-[100%]">{{ Number(total || 0).toFixed(1) }}</span>
         </p>
       </div>

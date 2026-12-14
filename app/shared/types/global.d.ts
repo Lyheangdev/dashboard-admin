@@ -1,5 +1,11 @@
 import type { InjectionKey, Ref } from 'vue';
 
+declare module 'highcharts' {
+  interface Chart {
+    centerLabels?: Highcharts.SVGElement[];
+  }
+}
+
 declare global {
   export interface ISelectValue {
     label: string;

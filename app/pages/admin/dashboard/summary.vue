@@ -11,24 +11,34 @@ definePageMeta({
   layout: 'admin',
 });
 
-const store = useStatsStore();
+const stats = useStatsStore();
 const linesOutputs = useLineStore();
+const summary = useSummaryStore();
 
-await callOnce('stats', async () => {
-  await store.fetchStats();
+await callOnce('fetch-dashboard-stats', async () => {
+  /**
+   * @description: Fetch stats
+   */
+  await stats.fetchStats();
 });
 
-await callOnce(
-  'lines-outputs',
-  async () => {
-    await linesOutputs.fetchLineOutputs();
-  },
-  { mode: 'navigation' },
-);
-
-const sortedLines = computed(() => {
-  return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
+await callOnce('fetch-line-output', async () => {
+  /**
+   * @description: Fetch line output
+   */
+  await linesOutputs.fetchLineOutputs();
 });
+
+await callOnce('fetch-summary-yield', async () => {
+  /**
+   * @description: Fetch summary yield
+   */
+  await summary.fetchSummaryYields();
+});
+
+// const sortedLines = computed(() => {
+//   return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
+// });
 
 const local_stats = computed(() => {
   let runningTotal = 0;
@@ -79,62 +89,51 @@ const handleNavNext = async () => {
           <div class="grid grid-cols-3 gap-2.5 min-[1537px]:grid-cols-4">
             <HomeStats
               label="Overall Lines"
-              :total="store.generalStats?.total_lines || 0"
+              :total="stats.generalStats?.total_lines || 0"
               :href="ROUTE.$resources('/resources/line')"
             />
 
             <HomeStats
               label="Overall Projects"
-              :total="store.generalStats?.total_projects || 0"
+              :total="stats.generalStats?.total_projects || 0"
               :href="ROUTE.$resources('/resources/project')"
             />
 
             <HomeStats
               label="Overall Customers"
-              :total="store.generalStats?.total_customers || 0"
+              :total="stats.generalStats?.total_customers || 0"
               :href="ROUTE.$resources('/resources/customer')"
             />
 
             <HomeStats
               label="Overall Line Owner"
-              :total="store.generalStats?.total_line_owners || 0"
+              :total="stats.generalStats?.total_line_owners || 0"
               :href="ROUTE.$resources('/resources/line-owner')"
             />
 
             <HomeStats
               label="Overall Workorders"
-              :total="store.generalStats?.total_workorders || 0"
+              :total="stats.generalStats?.total_workorders || 0"
               :href="ROUTE.$resources('/resources/workorder')"
             />
 
             <HomeStats
               label="Overall Processes"
-              :total="store.generalStats?.total_processes || 0"
+              :total="stats.generalStats?.total_processes || 0"
               :href="ROUTE.$resources('/resources/process')"
             />
           </div>
 
           <div class="relative mt-6">
             <div class="flex flex-col gap-0">
-              <h3 class="font-medium">All Aream Yield Result %</h3>
+              <h3 class="font-medium">Today Yield Result %</h3>
               <p class="text-xs text-gray-600">Summary earch area yield output result</p>
             </div>
 
             <div class="relative mt-4">
-              <ColumnChart />
+              <HomeSummaryProcessLineChart />
             </div>
           </div>
-
-          <!-- <div class="relative mt-6">
-            <div class="flex flex-col gap-0">
-              <h3 class="font-medium">Overall Yield Report</h3>
-              <p class="text-xs text-gray-600">Summary all area to answer you</p>
-            </div>
-
-            <div class="relative mt-4">
-              <DonutChart />
-            </div>
-          </div> -->
         </div>
         <section class="col-span-4 flex flex-col gap-4">
           <!-- active user -->

@@ -12,6 +12,7 @@ import IconLine from '~~/public/icons/production-line.svg';
 import { shiftOptions } from '~/shared/utils/shift-helper';
 import { useLineStore } from '~/stores/useLineOutputStore';
 import { ClassicLine, SummaryYieldChart } from '#components';
+import StyleStats from '~/components/stats/StyleStats.vue';
 
 useHead({
   title: 'Realtime',
@@ -19,6 +20,28 @@ useHead({
 
 const stats = useStatsStore();
 const linesOutputs = useLineStore();
+const summary = useSummaryStore();
+
+await callOnce('fetch-dashboard-stats', async () => {
+  /**
+   * @description: Fetch stats
+   */
+  await stats.fetchStats();
+});
+
+await callOnce('fetch-line-output', async () => {
+  /**
+   * @description: Fetch line output
+   */
+  await linesOutputs.fetchLineOutputs();
+});
+
+await callOnce('fetch-summary-yield', async () => {
+  /**
+   * @description: Fetch summary yield
+   */
+  await summary.fetchSummaryYields();
+});
 
 const sortedLines = computed(() => {
   return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
@@ -55,7 +78,7 @@ const handleNavNext = async () => {
           <IconLogo class="mb-2! h-10.25! w-12.25!" filled />
           <div class="flex flex-col gap-0.5">
             <h2 class="text-lg leading-[100%] font-bold uppercase">Smart Dashboard</h2>
-            <p class="text-xs leading-[150%] text-black/60">Prod. performance monitoring 1.0</p>
+            <p class="text-xs leading-[150%] text-black/60">Prod. performance monitoring</p>
           </div>
         </div>
         <div class="h-6 w-px bg-gray-200/80" />
@@ -101,70 +124,101 @@ const handleNavNext = async () => {
         </div>
       </div>
     </div>
+
     <!-- General stats -->
-    <div class="relative mt-2 grid grid-cols-5 gap-4 px-4">
-      <div class="col-span-2 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
-        <p class="ml-2 text-sm font-medium text-gray-600">Summary Statistics</p>
+    <div class="relative mt-2 grid grid-cols-16 gap-4 px-4">
+      <div class="col-span-5 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
+        <div class="flex items-center gap-2.5 p-2">
+          <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
+          <div class="h-4 w-px bg-blue-200" />
+          <span class="font-semibold text-blue-400 capitalize">&#40; Overall &#41;</span>
+        </div>
         <div class="relative grid grid-cols-2 gap-2">
           <StyleStats
-            label="Total Workorder"
+            label="Workorders"
             :value="`${stats?.generalStats?.total_workorders?.toFixed(1)}`"
             tag="Daily productivity"
           >
-            <IconProductity class="z-20 size-12! text-blue-400" filled />
+            <IconProductity class="z-20 size-11! text-blue-400" filled />
           </StyleStats>
 
           <StyleStats
-            label="Total Lines"
+            label="Lines"
             :value="`${stats?.generalStats?.total_lines?.toFixed(1)}`"
             tag="Production Line"
           >
-            <IconLine class="z-20 size-13! text-blue-400" filled />
+            <IconLine class="z-20 size-12! text-blue-400" filled />
           </StyleStats>
 
           <StyleStats
-            label="Total Projects"
+            label="Projects"
             :value="`${stats?.generalStats?.total_projects?.toFixed(1)}`"
             tag="Production Planning"
           >
-            <IconProject class="z-20 size-12! text-blue-400" filled />
+            <IconProject class="z-20 size-11! text-blue-400" filled />
           </StyleStats>
 
           <StyleStats
-            label="Total Customers"
+            label="Customers"
             :value="`${stats?.generalStats?.total_customers?.toFixed(1)}`"
             tag="Product owners"
           >
-            <IconUsers class="z-20 size-12! text-blue-400" filled />
+            <IconUsers class="z-20 size-11! text-blue-400" filled />
           </StyleStats>
 
           <StyleStats
-            label="Total Processes"
+            label="Processes"
             :value="`${stats?.generalStats?.total_processes?.toFixed(1)}`"
             tag="Production Procedure"
           >
-            <IconProcess class="z-20 size-12! text-blue-400" filled />
+            <IconProcess class="z-20 size-11! text-blue-400" filled />
           </StyleStats>
 
           <StyleStats
-            label="Total Line Owner"
+            label="Line Owners"
             :value="`${stats?.generalStats?.total_line_owners?.toFixed(1)}`"
             tag="Production controller"
           >
-            <IconLineOwner class="z-20 size-13! text-blue-400" filled />
+            <IconLineOwner class="z-20 size-12! text-blue-400" filled />
           </StyleStats>
         </div>
       </div>
-      <div class="col-span-3 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
-        <p class="ml-2 text-sm font-medium text-gray-600">Overall Output Yield</p>
+
+      <div class="col-span-7 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
+        <div class="ml-2 flex items-center gap-2.5 p-2">
+          <p class="text-[15px] font-medium text-gray-600">Today Output Yield</p>
+          <div class="h-4 w-px bg-blue-200" />
+          <span class="font-semibold text-blue-400 capitalize"
+            >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+          >
+        </div>
         <div class="relative px-3 pt-1">
           <SummaryYieldChart />
+        </div>
+      </div>
+
+      <div class="col-span-4 flex flex-col gap-2 rounded-xl border border-white bg-gray-50">
+        <div class="ml-2 flex items-center gap-2.5 p-2">
+          <p class="text-[15px] font-medium text-gray-600">Today Line Report</p>
+          <div class="h-4 w-px bg-blue-200" />
+          <span class="font-semibold text-blue-400 capitalize"
+            >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+          >
+        </div>
+        <div class="relative">
+          <SummaryProcessLineChart />
         </div>
       </div>
     </div>
 
     <div class="mx-4 mt-4 rounded-xl border border-white bg-gray-50 p-2">
-      <p class="ml-2 text-sm font-medium text-gray-600">Today Production lines</p>
+      <div class="flex items-center gap-2.5 p-2">
+        <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
+        <div class="h-4 w-px bg-blue-200" />
+        <span class="font-semibold text-blue-400 capitalize"
+          >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+        >
+      </div>
       <div class="relative mt-2 grid grid-cols-4 gap-3">
         <template v-if="!!sortedLines?.length">
           <ClassicLine
@@ -172,7 +226,6 @@ const handleNavNext = async () => {
             :key="`${line.line_id}`"
             :line-process-id="line?.line_id"
             :status="`${line?.line_status}`"
-            project-name="DIGI-9890"
             :line-name="`${line?.process_name} ${line?.line_name}`"
           />
         </template>

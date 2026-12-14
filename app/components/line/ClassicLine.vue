@@ -66,7 +66,11 @@ const output = computed(() => {
   >
     <div class="flex items-center justify-between px-2 pt-3 pb-2">
       <div class="flex items-center gap-1.5 text-sm">
-        <MiniCircleProgressBar :percent="75" :size="24" :color="colors">
+        <MiniCircleProgressBar
+          :percent="parseFloat(output?.output_yield as never) || 0"
+          :size="24"
+          :color="colors"
+        >
           <div
             class="absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full outline outline-offset-2"
             :class="[
