@@ -15,7 +15,9 @@ defineProps<Props>();
   <div class="rounded-xl bg-blue-100/70 pt-4 pr-2.5 pb-2.5 pl-5">
     <p class="text-sm font-medium text-blue-500">{{ label || 'Default' }}</p>
     <div class="mt-1.5 flex items-center gap-1.5">
-      <h4 class="text-4xl font-bold text-blue-600">{{ total || 0 }}</h4>
+      <h4 class="text-4xl font-bold text-blue-600">
+        {{ (total || 0).toFixed(1) || Number(0).toFixed(1) }}
+      </h4>
     </div>
     <NuxtLink
       :to="href || '#'"

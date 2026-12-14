@@ -46,6 +46,7 @@ export const ROUTE = {
   HOME: '/',
   ADMIN: '/admin',
   AUTH: '/auth',
+  DASHBOARD: '/smart-dashboard',
 
   $auth: function (path: '/login') {
     return `${this.ADMIN}${path}`;

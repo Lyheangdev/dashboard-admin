@@ -256,62 +256,29 @@ const handleNavNext = async () => {
             <div class="h-px w-full bg-blue-50" />
 
             <div class="relative grid grid-cols-2 gap-1.5 px-2 py-2">
-              <div
-                class="flex items-center justify-between rounded-lg bg-green-100 py-1.5 pr-4 pl-2"
-              >
-                <p class="w-fit rounded-md bg-green-500 px-2 py-1 text-[11px] text-white">
-                  Total Running
-                </p>
-                <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">{{ local_stats.runningTotal }}</span>
-                </p>
-              </div>
+              <CurrentLineStats
+                label="Total running"
+                :total="local_stats.runningTotal"
+                status="running"
+              />
 
-              <div
-                class="flex items-center justify-between rounded-lg bg-blue-100 py-1.5 pr-4 pl-2"
-              >
-                <p class="w-fit rounded-md bg-blue-500 px-2 py-1 text-[11px] text-white">
-                  Total Stooped
-                </p>
-                <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">{{ local_stats.stoppedTotal }}</span>
-                </p>
-              </div>
+              <CurrentLineStats
+                label="Total stopped"
+                :total="local_stats.stoppedTotal"
+                status="stopped"
+              />
 
-              <div
-                class="flex items-center justify-between rounded-lg bg-amber-100 py-1.5 pr-4 pl-2"
-              >
-                <p class="w-fit rounded-md bg-amber-500 px-2 py-1 text-[11px] text-white">
-                  Total Maintain
-                </p>
-                <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">{{ local_stats.maintenanceTotal }}</span>
-                </p>
-              </div>
+              <CurrentLineStats
+                label="Total maintain"
+                :total="local_stats.maintenanceTotal"
+                status="maintenance"
+              />
 
-              <div class="flex items-center justify-between rounded-lg bg-red-100 py-1.5 pr-4 pl-2">
-                <p class="w-fit rounded-md bg-red-500 px-2 py-1 text-[11px] text-white">
-                  Total Downtime
-                </p>
-                <p class="text-center font-bold text-gray-600">
-                  <span class="text-xl leading-[100%]">{{ local_stats.downtimeTotal }}</span>
-                </p>
-              </div>
-            </div>
-
-            <div class="h-px w-full bg-blue-50" />
-
-            <div
-              class="relative mt-2.5 flex max-h-96 scrollbar-thin scrollbar-thumb-gray-300 flex-col gap-3.5 overflow-y-auto p-3"
-            >
-              <template v-for="line in sortedLines" :key="`${line.line_id}`">
-                <ClassicLine
-                  :line-process-id="line?.line_id"
-                  :status="`${line?.line_status}`"
-                  project-name="DIGI-9890"
-                  :line-name="`${line?.process_name} ${line?.line_name}`"
-                />
-              </template>
+              <CurrentLineStats
+                label="Total Downtime"
+                :total="local_stats.downtimeTotal"
+                status="downtime"
+              />
             </div>
           </div>
         </section>

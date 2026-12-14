@@ -8,8 +8,11 @@ export default defineNuxtPlugin(async () => {
 
   const line = useLineStore();
   const summaryYield = useSummaryStore();
+  const stats = useStatsStore();
 
-  //-- Acquire processes config
+  /**
+   * @description: Fetch all process and set one process as active
+   */
   if (import.meta.server) {
     try {
       const response = await requestFetch<IApiSingleResponse<IProcess[]>>(
@@ -25,10 +28,13 @@ export default defineNuxtPlugin(async () => {
         line.setActiveProcess(process);
       }
     } catch (err) {
-      //   const { code } = responseErrorExtrator(err);
+      const { code } = responseErrorExtrator(err);
+      console.error(code);
     }
 
-    // -- Acquire summary yield
+    /**
+     * @description: Fetch summary yield
+     */
     try {
       const response = await requestFetch<IApiSingleResponse<ISummaryTotalYield>>(
         `${runtimeConfig.public.apiBase}/admin/config/summary-yields`,
@@ -39,6 +45,19 @@ export default defineNuxtPlugin(async () => {
 
       summaryYield.setSummaryDayShift(response?.data?.day);
       summaryYield.setSummaryNightShift(response?.data?.night);
-    } catch (err) {}
+    } catch (err) {
+      const { code } = responseErrorExtrator(err);
+      console.error(code);
+    }
+
+    /**
+     * @description: Fetch stats
+     */
+    await stats.fetchStats();
+
+    /**
+     * @description: Fetch line output
+     */
+    await line.fetchLineOutputs();
   }
 });

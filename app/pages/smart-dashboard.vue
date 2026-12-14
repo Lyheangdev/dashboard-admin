@@ -1,0 +1,190 @@
+<script setup lang="ts">
+import IconLogo from '~~/public/icons/logo.svg';
+import IconChevronLeft from '~~/public/icons/chevron-left.svg';
+import IconChevronRight from '~~/public/icons/chevron-right.svg';
+import IconProductity from '~~/public/icons/productivity.svg';
+import IconProject from '~~/public/icons/project.svg';
+import IconUsers from '~~/public/icons/users.svg';
+import IconProcess from '~~/public/icons/process.svg';
+import IconLineOwner from '~~/public/icons/line-owner.svg';
+import IconLine from '~~/public/icons/production-line.svg';
+
+import { shiftOptions } from '~/shared/utils/shift-helper';
+import { useLineStore } from '~/stores/useLineOutputStore';
+import { ClassicLine, SummaryYieldChart } from '#components';
+
+useHead({
+  title: 'Realtime',
+});
+
+const stats = useStatsStore();
+const linesOutputs = useLineStore();
+
+const sortedLines = computed(() => {
+  return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
+});
+
+const handleNavPrev = async () => {
+  const currentIndex = linesOutputs.processes?.findIndex(
+    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  );
+  const upcommingIndex = (currentIndex || 0) - 1;
+  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
+  await linesOutputs.fetchLineOutputs();
+};
+
+const handleNavNext = async () => {
+  const totalProcesses = (linesOutputs.processes || []).length || 0;
+  const currentIndex = linesOutputs.processes?.findIndex(
+    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  );
+  const upcommingIndex = (currentIndex || 0) + 1 < totalProcesses ? (currentIndex || 0) + 1 : 0;
+  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
+  await linesOutputs.fetchLineOutputs();
+};
+</script>
+
+<template>
+  <div class="bg-primary relative h-screen w-screen scrollbar-thin overflow-y-auto">
+    <!-- Header -->
+    <div
+      class="flex items-center justify-between border-b border-b-gray-200 bg-white bg-linear-180 px-4 py-0.5"
+    >
+      <div class="flex items-center gap-2.5">
+        <div class="flex items-center gap-4 pt-2 pb-1">
+          <IconLogo class="mb-2! h-10.25! w-12.25!" filled />
+          <div class="flex flex-col gap-0.5">
+            <h2 class="text-lg leading-[100%] font-bold uppercase">Smart Dashboard</h2>
+            <p class="text-xs leading-[150%] text-black/60">Prod. performance monitoring 1.0</p>
+          </div>
+        </div>
+        <div class="h-6 w-px bg-gray-200/80" />
+        <DigitalClock />
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5 rounded-lg bg-black/5 px-3 py-2">
+          <div class="flex size-2.5 items-center justify-center rounded-full bg-green-500">
+            <div class="size-2.5 animate-ping rounded-full bg-green-400" />
+          </div>
+          <span class="text-xs">Connected <span class="font-bold">SSE</span> </span>
+        </div>
+        <div class="h-4 w-px bg-gray-200/80" />
+        <Filter
+          :is-loading="false"
+          field-display="Shift"
+          default-lable="Shift"
+          :items="shiftOptions"
+          @select=""
+        />
+        <FilterDate placeholder="Date" />
+        <div class="h-4 w-px bg-gray-200/80" />
+        <div class="flex items-center gap-1.5">
+          <button
+            @click.stop="handleNavPrev"
+            class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
+          >
+            <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
+          </button>
+          <span class="text-sm font-semibold uppercase">{{
+            linesOutputs?.activeProcess?.process
+          }}</span>
+          <button
+            @click.stop="handleNavNext"
+            class="bg-primary group/chevron-right cursor-pointer rounded-full p-2 transition-colors duration-300 hover:bg-blue-400"
+          >
+            <IconChevronRight
+              class="size-4! text-gray-700 group-hover/chevron-right:text-white!"
+              filled
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- General stats -->
+    <div class="relative mt-2 grid grid-cols-5 gap-4 px-4">
+      <div class="col-span-2 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
+        <p class="ml-2 text-sm font-medium text-gray-600">Summary Statistics</p>
+        <div class="relative grid grid-cols-2 gap-2">
+          <StyleStats
+            label="Total Workorder"
+            :value="`${stats?.generalStats?.total_workorders?.toFixed(1)}`"
+            tag="Daily productivity"
+          >
+            <IconProductity class="z-20 size-12! text-blue-400" filled />
+          </StyleStats>
+
+          <StyleStats
+            label="Total Lines"
+            :value="`${stats?.generalStats?.total_lines?.toFixed(1)}`"
+            tag="Production Line"
+          >
+            <IconLine class="z-20 size-13! text-blue-400" filled />
+          </StyleStats>
+
+          <StyleStats
+            label="Total Projects"
+            :value="`${stats?.generalStats?.total_projects?.toFixed(1)}`"
+            tag="Production Planning"
+          >
+            <IconProject class="z-20 size-12! text-blue-400" filled />
+          </StyleStats>
+
+          <StyleStats
+            label="Total Customers"
+            :value="`${stats?.generalStats?.total_customers?.toFixed(1)}`"
+            tag="Product owners"
+          >
+            <IconUsers class="z-20 size-12! text-blue-400" filled />
+          </StyleStats>
+
+          <StyleStats
+            label="Total Processes"
+            :value="`${stats?.generalStats?.total_processes?.toFixed(1)}`"
+            tag="Production Procedure"
+          >
+            <IconProcess class="z-20 size-12! text-blue-400" filled />
+          </StyleStats>
+
+          <StyleStats
+            label="Total Line Owner"
+            :value="`${stats?.generalStats?.total_line_owners?.toFixed(1)}`"
+            tag="Production controller"
+          >
+            <IconLineOwner class="z-20 size-13! text-blue-400" filled />
+          </StyleStats>
+        </div>
+      </div>
+      <div class="col-span-3 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
+        <p class="ml-2 text-sm font-medium text-gray-600">Overall Output Yield</p>
+        <div class="relative px-3 pt-1">
+          <SummaryYieldChart />
+        </div>
+      </div>
+    </div>
+
+    <div class="mx-4 mt-4 rounded-xl border border-white bg-gray-50 p-2">
+      <p class="ml-2 text-sm font-medium text-gray-600">Today Production lines</p>
+      <div class="relative mt-2 grid grid-cols-4 gap-3">
+        <template v-if="!!sortedLines?.length">
+          <ClassicLine
+            v-for="line in sortedLines"
+            :key="`${line.line_id}`"
+            :line-process-id="line?.line_id"
+            :status="`${line?.line_status}`"
+            project-name="DIGI-9890"
+            :line-name="`${line?.process_name} ${line?.line_name}`"
+          />
+        </template>
+        <template v-else>
+          <div class="col-span-4 grid grid-cols-4 gap-3">
+            <EmpyLine class="py-16" />
+            <EmpyLine class="py-16" />
+            <EmpyLine class="py-16" />
+            <EmpyLine class="py-16" />
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</template>
