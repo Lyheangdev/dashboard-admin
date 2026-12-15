@@ -14,7 +14,7 @@
         r="40"
         fill="none"
         stroke="currentColor"
-        stroke-width="6"
+        stroke-width="5"
         class="text-black/8"
       />
 
@@ -25,7 +25,7 @@
         r="45"
         fill="none"
         stroke="currentColor"
-        stroke-width="12"
+        stroke-width="10"
         stroke-linecap="round"
         class="origin-center -rotate-90 transition-[stroke-dashoffset] duration-700 ease-out"
         :class="color"

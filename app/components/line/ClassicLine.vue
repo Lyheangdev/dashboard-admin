@@ -70,25 +70,16 @@ const output = computed(() => {
       },
     ]"
   >
-    <div class="flex items-center justify-between px-2 pt-3 pb-2">
+    <div class="flex items-center justify-between px-2 pt-1 pb-2">
       <div class="flex items-center gap-1.5 text-sm">
         <MiniCircleProgressBar
           :percent="parseFloat(output?.output_yield as never) || 0"
-          :size="24"
+          :size="50"
           :color="colors"
         >
-          <div
-            class="absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full outline outline-offset-2"
-            :class="[
-              {
-                'bg-green-500 outline-green-300': status == ELINE_STATUS.RUNNING,
-                'bg-amber-500 outline-amber-300': status == ELINE_STATUS.MAINTENANCE,
-                'bg-red-500 outline-red-300': status == ELINE_STATUS.DOWNTIME,
-                'bg-blue-500 outline-blue-300': status == ELINE_STATUS.UPTIME,
-                'bg-gray-500 outline-gray-300': status == ELINE_STATUS.STOPPED,
-              },
-            ]"
-          />
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+            <span class="text-[10px] text-gray-500">Yield</span>
+          </div>
         </MiniCircleProgressBar>
         <p class="text-base font-medium text-gray-600">
           {{ output ? output?.output_yield : Number(0).toFixed(1) }}%
@@ -168,7 +159,7 @@ const output = computed(() => {
           <div>
             <p class="text-sm font-bold text-white">{{ lineName }}</p>
             <p class="text-[11px] text-gray-50">
-              <span class="font-bold">Run JO: </span>{{ output ? output?.joborder?.qty : 'N/A' }}
+              <span class="font-bold">JO: </span>{{ output ? output?.joborder?.qty : 'N/A' }}
             </p>
           </div>
         </div>

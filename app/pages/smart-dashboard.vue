@@ -9,6 +9,9 @@ import IconProcess from '~~/public/icons/process.svg';
 import IconLineOwner from '~~/public/icons/line-owner.svg';
 import IconLine from '~~/public/icons/production-line.svg';
 
+import IconWorkShift from '~~/public/icons/work-shift.svg';
+import IconCalendar from '~~/public/icons/calendar.svg';
+
 import { shiftOptions } from '~/shared/utils/shift-helper';
 import { useLineStore } from '~/stores/useLineOutputStore';
 import { ClassicLine, SummaryYieldChart } from '#components';
@@ -118,10 +121,18 @@ onBeforeUnmount(() => {
           default-lable="Shift"
           :items="shiftOptions"
           @select=""
-        />
-        <FilterDate placeholder="Date" />
+        >
+          <template #icon>
+            <IconWorkShift class="size-4! text-white" filled />
+          </template>
+        </Filter>
+        <FilterDate placeholder="Date">
+          <template #icon>
+            <IconCalendar class="size-4! text-white" filled />
+          </template>
+        </FilterDate>
         <div class="h-4 w-px bg-gray-200/80" />
-        <div class="flex items-center gap-1.5">
+        <div class="flex min-w-36 items-center justify-between gap-1.5">
           <button
             @click.stop="handleNavPrev"
             class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"

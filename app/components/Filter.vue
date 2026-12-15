@@ -53,6 +53,9 @@ watch(
   },
   { immediate: true },
 );
+
+const slot = useSlots();
+const isIconSlot = !!slot?.icon;
 </script>
 
 <template>
@@ -65,7 +68,10 @@ watch(
         class="bg-primary flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 px-1.75 py-1.25"
       >
         <div class="flex size-6 items-center justify-center rounded-md bg-blue-400">
-          <IconFilter class="mt-0.5 size-4! text-white" filled />
+          <template v-if="isIconSlot">
+            <slot name="icon"></slot>
+          </template>
+          <IconFilter v-else class="mt-0.5 size-4! text-white" filled />
         </div>
         <div class="flex grow items-center justify-between gap-1.5">
           <span class="text-[13px] font-medium text-gray-600">{{
