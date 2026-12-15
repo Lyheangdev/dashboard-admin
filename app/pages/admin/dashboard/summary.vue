@@ -14,6 +14,8 @@ definePageMeta({
 const stats = useStatsStore();
 const linesOutputs = useLineStore();
 const summary = useSummaryStore();
+const { onMessage } = useBroadcastChannel('default-process');
+const defaultProcess = useLocalStorage('default-process', -1);
 
 await callOnce('fetch-dashboard-stats-home', async () => {
   /**
@@ -94,7 +96,23 @@ const scheduleIntervalAnimation = () => {
 };
 
 onMounted(() => {
-  scheduleIntervalAnimation();
+  /**
+   * @description: This initialize the active process, -1 mean no default fixed process to stick on the screen
+   */
+  if (defaultProcess.value && defaultProcess.value == -1) {
+    scheduleIntervalAnimation();
+  }
+
+  /**
+   * @description: This run only run message get send by others component, event publish from Dashboard setting
+   */
+  onMessage((data) => {
+    if (data != -1) {
+      window.clearInterval(autoSlideInterval);
+    } else if (data == -1) {
+      scheduleIntervalAnimation();
+    }
+  });
 });
 
 onBeforeUnmount(() => {

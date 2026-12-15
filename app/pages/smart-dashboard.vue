@@ -24,6 +24,8 @@ useHead({
 const stats = useStatsStore();
 const linesOutputs = useLineStore();
 const summary = useSummaryStore();
+const { onMessage } = useBroadcastChannel('default-process');
+const defaultProcess = useLocalStorage('default-process', -1);
 
 await callOnce('fetch-dashboard-stats', async () => {
   /**
@@ -81,7 +83,23 @@ const scheduleIntervalAnimation = () => {
 };
 
 onMounted(() => {
-  scheduleIntervalAnimation();
+  /**
+   * @description: This initialize the active process, -1 mean no default fixed process to stick on the screen
+   */
+  if (defaultProcess.value && defaultProcess.value == -1) {
+    scheduleIntervalAnimation();
+  }
+
+  /**
+   * @description: This run only run message get send by others component, event publish from Dashboard setting
+   */
+  onMessage((data) => {
+    if (data != -1) {
+      window.clearInterval(autoSlideInterval);
+    } else if (data == -1) {
+      scheduleIntervalAnimation();
+    }
+  });
 });
 
 onBeforeUnmount(() => {
@@ -107,6 +125,27 @@ onBeforeUnmount(() => {
         <DigitalClock />
       </div>
 
+      <div class="flex items-center justify-between gap-1.5">
+        <button
+          @click.stop="handleNavPrev"
+          class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
+        >
+          <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
+        </button>
+        <span class="line-clamp-1 min-w-34 text-center text-sm font-semibold uppercase">{{
+          linesOutputs?.activeProcess?.process
+        }}</span>
+        <button
+          @click.stop="handleNavNext"
+          class="bg-primary group/chevron-right cursor-pointer rounded-full p-2 transition-colors duration-300 hover:bg-blue-400"
+        >
+          <IconChevronRight
+            class="size-4! text-gray-700 group-hover/chevron-right:text-white!"
+            filled
+          />
+        </button>
+      </div>
+
       <div class="flex items-center gap-2">
         <div class="flex items-center gap-2.5 rounded-lg bg-black/5 px-3 py-2">
           <div class="flex size-2.5 items-center justify-center rounded-full bg-green-500">
@@ -118,7 +157,7 @@ onBeforeUnmount(() => {
         <Filter
           :is-loading="false"
           field-display="Shift"
-          default-lable="Shift"
+          default-lable="Filter Shift"
           :items="shiftOptions"
           @select=""
         >
@@ -126,32 +165,13 @@ onBeforeUnmount(() => {
             <IconWorkShift class="size-4! text-white" filled />
           </template>
         </Filter>
-        <FilterDate placeholder="Date">
+        <FilterDate placeholder="Filter Date">
           <template #icon>
             <IconCalendar class="size-4! text-white" filled />
           </template>
         </FilterDate>
         <div class="h-4 w-px bg-gray-200/80" />
-        <div class="flex min-w-36 items-center justify-between gap-1.5">
-          <button
-            @click.stop="handleNavPrev"
-            class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
-          >
-            <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
-          </button>
-          <span class="text-sm font-semibold uppercase">{{
-            linesOutputs?.activeProcess?.process
-          }}</span>
-          <button
-            @click.stop="handleNavNext"
-            class="bg-primary group/chevron-right cursor-pointer rounded-full p-2 transition-colors duration-300 hover:bg-blue-400"
-          >
-            <IconChevronRight
-              class="size-4! text-gray-700 group-hover/chevron-right:text-white!"
-              filled
-            />
-          </button>
-        </div>
+        <DashboardSetting />
       </div>
     </div>
 
