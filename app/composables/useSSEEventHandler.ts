@@ -10,6 +10,7 @@ import type {
   ISSESystemAccess,
   ISystemContext,
 } from '~/shared/types/sse.interface';
+import { EPROD_STATUS } from '~/shared/utils/prod-status.enum';
 import { SubscribeKey } from '~/shared/utils/subscribe-key.enum';
 
 export const useSSEEventHandler = () => {
@@ -57,7 +58,9 @@ export const useSSEEventHandler = () => {
         const payloadOutputs = streamStub?.message as IOuptus;
         const contextOutputs = streamStub?.optional as ContextClient;
         if (contextOutputs?.process_id == line?.activeProcess?.id) {
-          line.setOutputs(payloadOutputs);
+          line.setOutputs(
+            (payloadOutputs || [])?.filter((out) => `${out.status}` != EPROD_STATUS.CLOSE),
+          );
         }
         break;
 

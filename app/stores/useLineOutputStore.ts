@@ -7,6 +7,7 @@ import type {
   IOutput,
   IProcess,
 } from '~/shared/types/api.interface';
+import { EPROD_STATUS } from '~/shared/utils/prod-status.enum';
 
 interface ILines {
   isFetchingGeneralStats: boolean;
@@ -52,6 +53,8 @@ export const useLineStore = defineStore('lines-outputs', {
 
       if (!process_id) return;
 
+      this.outputs = new Map();
+
       try {
         const response = await $fetch<IApiSingleResponse<ILinesOutputs>>(
           $url(`/admin/config/lines-outputs?process_id=${process_id}&today=${today}`),
@@ -62,7 +65,9 @@ export const useLineStore = defineStore('lines-outputs', {
         this.lines = data.line_processes || [];
 
         this.outputs = new Map(
-          (data.outputs || []).map((output) => [String(output?.line_process?.line_id), output]),
+          (data.outputs || [])
+            ?.filter((output) => `${output.status}` != EPROD_STATUS.CLOSE)
+            .map((output) => [String(output?.line_process?.line_id), output]),
         );
       } catch (e) {
         console.error(e);
