@@ -65,6 +65,25 @@ const handleNavNext = async () => {
   linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
   await linesOutputs.fetchLineOutputs();
 };
+
+// --- Autoslide
+let autoSlideInterval: ReturnType<typeof setInterval> | undefined = undefined;
+const animationInterval = 1000 * 15; //--- run every 15s
+
+const scheduleIntervalAnimation = () => {
+  if (typeof window === 'undefined') return;
+  autoSlideInterval = window.setInterval(() => {
+    handleNavNext();
+  }, animationInterval);
+};
+
+onMounted(() => {
+  scheduleIntervalAnimation();
+});
+
+onBeforeUnmount(() => {
+  window.clearInterval(autoSlideInterval);
+});
 </script>
 
 <template>
@@ -219,25 +238,30 @@ const handleNavNext = async () => {
           >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
         >
       </div>
-      <div class="relative mt-2 grid grid-cols-4 gap-3">
-        <template v-if="!!sortedLines?.length">
-          <ClassicLine
-            v-for="line in sortedLines"
-            :key="`${line.line_id}`"
-            :line-process-id="line?.line_id"
-            :status="`${line?.line_status}`"
-            :line-name="`${line?.process_name} ${line?.line_name}`"
-          />
-        </template>
-        <template v-else>
-          <div class="col-span-4 grid grid-cols-4 gap-3">
-            <EmpyLine class="py-16" />
-            <EmpyLine class="py-16" />
-            <EmpyLine class="py-16" />
-            <EmpyLine class="py-16" />
-          </div>
-        </template>
-      </div>
+      <Transition name="fade" mode="out-in">
+        <div
+          :key="`${linesOutputs.activeProcess?.process}`"
+          class="relative mt-2 grid grid-cols-4 gap-3"
+        >
+          <template v-if="!!sortedLines?.length">
+            <ClassicLine
+              v-for="line in sortedLines"
+              :key="`${line.line_id}`"
+              :line-process-id="line?.line_id"
+              :status="`${line?.line_status}`"
+              :line-name="`${line?.process_name} ${line?.line_name}`"
+            />
+          </template>
+          <template v-else>
+            <div class="col-span-4 grid grid-cols-4 gap-3">
+              <EmpyLine class="py-16" />
+              <EmpyLine class="py-16" />
+              <EmpyLine class="py-16" />
+              <EmpyLine class="py-16" />
+            </div>
+          </template>
+        </div>
+      </Transition>
     </div>
   </div>
 </template>
