@@ -327,7 +327,7 @@ onMounted(() => {
       <div class="flex items-center justify-between px-3 pt-3">
         <GlobalSearchInput
           :is-loading="fetchingStatus === 'pending'"
-          placeholder="Search by (workorder | joborder) ..."
+          placeholder="Search by workorder ..."
           @search="updateSearchKeyword"
         />
         <div class="flex items-center gap-2">
@@ -341,15 +341,6 @@ onMounted(() => {
               @click="triggerMultipleDeleteModal"
             />
           </Transition>
-          <Pagination
-            :is-loading="fetchingStatus == 'pending'"
-            :page="page"
-            :page-size="pageSize"
-            :total="outputList.meta?.total || 0"
-            @page-change="(pValue) => (page = pValue)"
-            @page-size-change="(psValue) => (pageSize = psValue)"
-          />
-          <FormVerticalSeparator />
           <Button :href="ROUTE.$yield('/yield/hourly-output/create')" label="Insert Output">
             <template #leading-icon>
               <IconPlus class="size-4!" filled />
@@ -369,13 +360,23 @@ onMounted(() => {
 
       <div class="mt-2 mb-2 h-px w-full bg-gray-200/40" />
 
-      <FormFilterContainer class="mb-2.5">
+      <FormFilterContainer class="mb-2.5 justify-end! px-0">
         <template #start-position>
-          <FromTableSectionTitle
-            class="pl-1"
-            title="Output List"
-            subtitle="Control Hourly Output"
-          />
+          <div class="flex items-center justify-between">
+            <FromTableSectionTitle
+              class="pl-1"
+              title="Output List"
+              subtitle="Control Hourly Output"
+            />
+            <Pagination
+              :is-loading="fetchingStatus == 'pending'"
+              :page="page"
+              :page-size="pageSize"
+              :total="outputList.meta?.total || 0"
+              @page-change="(pValue) => (page = pValue)"
+              @page-size-change="(psValue) => (pageSize = psValue)"
+            />
+          </div>
         </template>
         <template #end-position>
           <Filter

@@ -28,7 +28,7 @@ const isCollapse = inject(COLLAPSE_KEY);
       </div>
       <div class="bg-primary mx-auto h-px w-5/6" />
 
-      <div class="px-4 py-2">
+      <div class="relative scrollbar-thin scrollbar-thumb-gray-200 overflow-y-auto px-4 pt-2 pb-24">
         <template v-for="sm in menu?.submenu || []" :key="sm.key">
           <div v-if="Boolean(sm?.isAuthorized)" class="py-3">
             <Transition :key="sm.key" name="fade" mode="out-in" appear>

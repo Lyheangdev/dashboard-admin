@@ -181,7 +181,7 @@ onBeforeUnmount(() => {
         <div class="flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
           <div class="h-4 w-px bg-blue-200" />
-          <span class="font-semibold text-blue-400 capitalize">&#40; General &#41;</span>
+          <span class="font-semibold text-blue-400 capitalize">General</span>
         </div>
         <div class="relative grid grid-cols-2 gap-2">
           <StyleStats
@@ -239,7 +239,7 @@ onBeforeUnmount(() => {
           <p class="text-[15px] font-medium text-gray-600">Today Output Yield</p>
           <div class="h-4 w-px bg-blue-200" />
           <span class="font-semibold text-blue-400 capitalize"
-            >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+            >{{ linesOutputs?.activeProcess?.process }}</span
           >
         </div>
         <div class="relative px-3 pt-1">
@@ -252,7 +252,7 @@ onBeforeUnmount(() => {
           <p class="text-[15px] font-medium text-gray-600">Today Line Report</p>
           <div class="h-4 w-px bg-blue-200" />
           <span class="font-semibold text-blue-400 capitalize"
-            >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+            >{{ linesOutputs?.activeProcess?.process }}</span
           >
         </div>
         <div class="relative">
@@ -266,7 +266,7 @@ onBeforeUnmount(() => {
         <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
         <div class="h-4 w-px bg-blue-200" />
         <span class="font-semibold text-blue-400 capitalize"
-          >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+          >{{ linesOutputs?.activeProcess?.process }}</span
         >
       </div>
       <Transition name="fade" mode="out-in">

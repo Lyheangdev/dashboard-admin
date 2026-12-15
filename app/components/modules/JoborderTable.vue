@@ -183,16 +183,12 @@ const handleDeleteRecord = async () => {
     />
 
     <div>
-      <div class="flex items-center justify-between pt-3 pr-3 pb-1 pl-1">
-        <FormFilterContainer>
-          <template #start-position>
-            <FromTableSectionTitle
-              class="py-0"
-              title="Joborder List"
-              subtitle="View ours joborders"
-            />
-          </template>
-        </FormFilterContainer>
+      <div class="flex items-center justify-between px-3 pt-3">
+        <GlobalLocalSearchInput
+          v-model="searchKeyword"
+          :is-loading="false"
+          placeholder="Search by ( code | note ) ..."
+        />
 
         <div class="flex items-center gap-2">
           <Transition name="fade" mode="out-in">
@@ -212,12 +208,6 @@ const handleDeleteRecord = async () => {
           <div class="text-sm text-gray-600">
             <span class="font-medium">Total</span> {{ joborderList?.meta?.total }}
           </div>
-          <FormVerticalSeparator />
-          <GlobalLocalSearchInput
-            v-model="searchKeyword"
-            :is-loading="false"
-            placeholder="Search by ( code | note ) ..."
-          />
 
           <FormVerticalSeparator />
 
@@ -240,6 +230,16 @@ const handleDeleteRecord = async () => {
       </div>
 
       <div class="mt-2 mb-2 h-px w-full bg-gray-200/40" />
+
+      <FormFilterContainer>
+        <template #start-position>
+          <FromTableSectionTitle
+            class="py-0"
+            title="Joborder List"
+            subtitle="View ours joborders"
+          />
+        </template>
+      </FormFilterContainer>
 
       <div class="px-3 pb-3">
         <SmartTable

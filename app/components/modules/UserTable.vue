@@ -227,15 +227,6 @@ const handleDeleteRecord = async () => {
               @click="triggerMultipleDeleteModal"
             />
           </Transition>
-          <Pagination
-            :is-loading="fetchingStatus == 'pending'"
-            :page="page"
-            :page-size="pageSize"
-            :total="userList.meta?.total || 0"
-            @page-change="(pValue) => (page = pValue)"
-            @page-size-change="(psValue) => (pageSize = psValue)"
-          />
-          <FormVerticalSeparator />
           <Button :href="ROUTE.$settings('/settings/users/create')" label="Create User">
             <template #leading-icon>
               <IconPlus class="size-4!" filled />
@@ -257,7 +248,22 @@ const handleDeleteRecord = async () => {
 
       <FormFilterContainer class="mb-2.5">
         <template #start-position>
-          <FromTableSectionTitle class="pl-1" title="User List" subtitle="Control system access" />
+          <div class="flex items-center justify-between">
+            <FromTableSectionTitle
+              class="pl-1"
+              title="User List"
+              subtitle="Control system access"
+            />
+
+            <Pagination
+              :is-loading="fetchingStatus == 'pending'"
+              :page="page"
+              :page-size="pageSize"
+              :total="userList.meta?.total || 0"
+              @page-change="(pValue) => (page = pValue)"
+              @page-size-change="(psValue) => (pageSize = psValue)"
+            />
+          </div>
         </template>
         <template #end-position>
           <Filter

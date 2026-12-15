@@ -129,10 +129,11 @@ const handleDeleteRecord = async () => {
 
     <div>
       <div class="flex items-center justify-between px-3 pt-3">
-        <FromTableSectionTitle
-          class="pl-1"
-          title="System Role List"
-          subtitle="Control system role"
+        <GlobalLocalSearchInput
+          v-model="searchKeyword"
+          :is-loading="isLoading"
+          placeholder="Search by system role ..."
+          input-class="min-w-60!"
         />
 
         <div class="flex items-center gap-2">
@@ -146,13 +147,7 @@ const handleDeleteRecord = async () => {
           <div class="text-sm text-gray-600">
             <span class="font-medium">Total</span> {{ roleList?.meta?.total }}
           </div>
-          <FormVerticalSeparator />
-          <GlobalLocalSearchInput
-            v-model="searchKeyword"
-            :is-loading="isLoading"
-            placeholder="Search by system role ..."
-            input-class="min-w-60!"
-          />
+
           <FormVerticalSeparator />
           <Button :href="ROUTE.$settings('/settings/roles/create')" label="Create Role">
             <template #leading-icon>
@@ -172,6 +167,16 @@ const handleDeleteRecord = async () => {
       </div>
 
       <div class="mt-2 mb-2 h-px w-full bg-gray-200/40" />
+
+      <FormFilterContainer>
+        <template #start-position>
+          <FromTableSectionTitle
+            class="pl-1"
+            title="System Role List"
+            subtitle="Control system role"
+          />
+        </template>
+      </FormFilterContainer>
 
       <div class="px-3 pb-3">
         <SmartTable
