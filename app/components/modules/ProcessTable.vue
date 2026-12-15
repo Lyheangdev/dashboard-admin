@@ -6,7 +6,7 @@ import IconPlus from '~~/public/icons/plus.svg';
 
 const columnFields = defineColumnFields(['id', 'process', 'note']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const {
@@ -241,10 +241,10 @@ const handleDeleteRecord = async () => {
       <div class="px-3 pb-3">
         <SmartTable
           :is-loading="fetchingStatus === 'pending'"
-          :default-sort-field="'name'"
+          :default-sort-field="'process'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'process'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -260,7 +260,8 @@ const handleDeleteRecord = async () => {
               key: 'process',
               label: 'Process Name',
               type: String,
-              width: 250,
+              width: 220,
+              copied: true,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
@@ -268,7 +269,8 @@ const handleDeleteRecord = async () => {
               key: 'note',
               label: 'Key Note',
               type: String,
-              width: 230,
+              width: 330,
+              copied: true,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },

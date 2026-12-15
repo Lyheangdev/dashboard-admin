@@ -17,6 +17,7 @@ interface Props {
   defaultLable?: string;
   fieldDisplay?: string;
   items: Data[];
+  popupClass?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -84,6 +85,7 @@ watch(
     <PopoverPanel v-slot="{ close }" class="absolute top-full right-0 z-40 mt-0.75">
       <div
         class="relative min-w-36 rounded-lg border border-gray-200 bg-white py-1 shadow-[0px_0px_24px_0px_rgba(0,0,0,0.1)]"
+        :class="popupClass"
       >
         <div class="mt-1.5 flex items-center justify-between px-2">
           <p class="text-xs font-medium text-gray-600">{{ props?.fieldDisplay }}</p>

@@ -4,7 +4,7 @@ import IconConnect from '~~/public/icons/connect.svg';
 
 const columnFields = defineColumnFields(['id', 'fullname', 'email', 'role']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const {
@@ -178,7 +178,7 @@ const handleDeleteRecord = async () => {
           :default-sort-field="'resource'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'fullname'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{

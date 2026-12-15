@@ -3,7 +3,7 @@ import type { IMenu } from '~/shared/types/api.interface';
 
 const columnFields = defineColumnFields(['id', 'menu', 'miscellaneous', 'note']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const { searchKeyword } = useListQueryCommonState();
@@ -88,7 +88,7 @@ const menuList = computed(() => {
           :default-sort-field="'menu'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'menu'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -104,7 +104,7 @@ const menuList = computed(() => {
               key: 'menu',
               label: 'Menu',
               type: String,
-              width: 250,
+              width: 200,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
@@ -112,7 +112,7 @@ const menuList = computed(() => {
               key: 'miscellaneous',
               label: 'Miscellaneous',
               type: String,
-              width: 230,
+              width: 250,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },
@@ -120,7 +120,7 @@ const menuList = computed(() => {
               key: 'note',
               label: 'Note',
               type: String,
-              width: 250,
+              width: 255,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },

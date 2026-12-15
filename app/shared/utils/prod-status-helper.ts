@@ -45,6 +45,6 @@ export const getLineStatus = (status: string) => {
 
     default:
     case ELINE_STATUS.UPTIME:
-      return 'Uptime';
+      return 'Ready to Run';
   }
 };

@@ -7,7 +7,7 @@ import IconPlus from '~~/public/icons/plus.svg';
 
 const columnFields = defineColumnFields(['id', 'line_name', 'process_name', 'status', 'remark']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const {
@@ -248,10 +248,10 @@ const handleDeleteRecord = async () => {
       <div class="px-3 pb-3">
         <SmartTable
           :is-loading="fetchingStatus === 'pending'"
-          :default-sort-field="'name'"
+          :default-sort-field="'process_name'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'line_name'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -267,7 +267,8 @@ const handleDeleteRecord = async () => {
               key: 'line_name',
               label: 'Line Name',
               type: String,
-              width: 180,
+              width: 150,
+              copied: true,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
@@ -276,6 +277,7 @@ const handleDeleteRecord = async () => {
               label: 'Process Name',
               type: String,
               width: 180,
+              copied: true,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },
@@ -291,7 +293,7 @@ const handleDeleteRecord = async () => {
               key: 'remark',
               label: 'Remark',
               type: String,
-              width: 250,
+              width: 330,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },

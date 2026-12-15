@@ -419,9 +419,14 @@ onMounted(() => {
             default-lable="Filter status"
             :items="prodStatusOptions"
             @select="handlerFilterByStatus"
+            popup-class="min-w-44"
           />
           <div class="h-5 w-px bg-gray-200/70" />
-          <FilterDate :is-loading="fetchingStatus === 'pending'" v-model="publish_date" />
+          <FilterDate
+            :is-loading="fetchingStatus === 'pending'"
+            v-model="publish_date"
+            placeholder="Filter Date"
+          />
         </template>
       </FormFilterContainer>
 

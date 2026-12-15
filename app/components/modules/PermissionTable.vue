@@ -3,7 +3,7 @@ import type { IPermission } from '~/shared/types/api.interface';
 
 const columnFields = defineColumnFields(['id', 'resource', 'action']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const { searchKeyword } = useListQueryCommonState();
@@ -88,7 +88,7 @@ const permissionList = computed(() => {
           :default-sort-field="'resource'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'resource'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -104,7 +104,7 @@ const permissionList = computed(() => {
               key: 'resource',
               label: 'Resource',
               type: String,
-              width: 250,
+              width: 240,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
@@ -112,7 +112,7 @@ const permissionList = computed(() => {
               key: 'action',
               label: 'Action',
               type: String,
-              width: 180,
+              width: 255,
               copied: true,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',

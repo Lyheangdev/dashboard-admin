@@ -42,8 +42,8 @@ const tranformList = computed(() => {
   const transformResponse = (joborders.value?.data || []).map((p) => ({
     id: p?.id,
     workorder_code: p?.workorder?.code || 'N/A',
-    qty: p?.qty || 0,
     joborder_code: p?.code || 'N/A',
+    qty: p?.qty || 0,
     note: p?.note || 'N/A',
   }));
   return {
@@ -268,14 +268,6 @@ const handleDeleteRecord = async () => {
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
-            qty: {
-              key: 'qty',
-              label: 'Quantity',
-              type: Number,
-              width: 250,
-              sort: { sortType: 'number' },
-              textHeaderClass: 'captalize text-white',
-            },
             joborder_code: {
               key: 'joborder_code',
               label: 'Joborder Code',
@@ -285,11 +277,20 @@ const handleDeleteRecord = async () => {
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
+            qty: {
+              key: 'qty',
+              label: 'Quantity',
+              type: Number,
+              width: 120,
+              copied: true,
+              sort: { sortType: 'number' },
+              textHeaderClass: 'captalize text-white',
+            },
             note: {
               key: 'note',
               label: 'Key Note',
               type: String,
-              width: 230,
+              width: 330,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },

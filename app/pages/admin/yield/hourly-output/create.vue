@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useCreateOutputForm } from '~/composables/form/user/useCreateOutputForm';
 import type { IGeneralConfig } from '~/shared/types/api.interface';
-import { prodStatusOptions } from '~/shared/utils/prod-status-helper';
+import { getLineStatus, prodStatusOptions } from '~/shared/utils/prod-status-helper';
 import { shiftOptions } from '~/shared/utils/shift-helper';
 import IconPlus from '~~/public/icons/plus.svg';
 
@@ -133,7 +133,7 @@ const line_processes = computed(() => {
   return (config.value?.data?.line_processes || [])
     .filter((lp) => lp?.process_id == parseInt(processId.value))
     .map((x) => ({
-      label: `${x?.process_name} ${x?.line_name}`,
+      label: `${x?.process_name} ${x?.line_name} - ${getLineStatus(`${x.line_status}`)}`,
       value: `${x?.line_id}`,
     }));
 });

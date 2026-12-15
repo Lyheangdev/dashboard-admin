@@ -4,7 +4,7 @@ import IconProductionLine from '~~/public/icons/production-line.svg';
 interface Props {
   label?: string;
   total: number;
-  status: 'running' | 'stopped' | 'maintenance' | 'downtime';
+  status: 'running' | 'uptime' | 'maintenance' | 'downtime' | 'stopped';
 }
 
 withDefaults(defineProps<Props>(), {
@@ -19,21 +19,23 @@ withDefaults(defineProps<Props>(), {
       {
         'bg-green-100': status == 'running',
         'bg-red-100/60': status == 'downtime',
-        'bg-blue-100/60': status == 'stopped',
+        'bg-blue-100/60': status == 'uptime',
         'bg-amber-100/60': status == 'maintenance',
+        'bg-gray-100/60': status == 'stopped',
       },
     ]"
   >
     <div class="flex items-center justify-between">
-      <div class="flex flex-col gap-2">
+      <div class="flex flex-col gap-1">
         <p
           class="line-clamp-1 w-fit rounded-md px-2 py-1 text-xs font-medium"
           :class="[
             {
               'text-green-500': status == 'running',
               'text-red-500': status == 'downtime',
-              'text-blue-500': status == 'stopped',
+              'text-blue-500': status == 'uptime',
               'text-amber-500': status == 'maintenance',
+              'text-gray-500': status == 'stopped',
             },
           ]"
         >
@@ -49,8 +51,9 @@ withDefaults(defineProps<Props>(), {
           {
             'text-green-600': status == 'running',
             'text-red-500': status == 'downtime',
-            'text-blue-500': status == 'stopped',
+            'text-blue-500': status == 'uptime',
             'text-amber-600': status == 'maintenance',
+            'text-gray-600': status == 'stopped',
           },
         ]"
         filled
@@ -63,8 +66,9 @@ withDefaults(defineProps<Props>(), {
         {
           'bg-linear-to-r from-green-500 to-green-400': status == 'running',
           'bg-linear-to-r from-red-500 to-red-400': status == 'downtime',
-          'bg-linear-to-r from-blue-500 to-blue-400': status == 'stopped',
+          'bg-linear-to-r from-blue-500 to-blue-400': status == 'uptime',
           'bg-linear-to-r from-amber-500 to-amber-400': status == 'maintenance',
+          'bg-linear-to-r from-gray-500 to-gray-400': status == 'stopped',
         },
       ]"
     >

@@ -4,7 +4,7 @@ import IconPlus from '~~/public/icons/plus.svg';
 
 const columnFields = defineColumnFields(['id', 'role', 'remark']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const {
@@ -179,7 +179,7 @@ const handleDeleteRecord = async () => {
           :default-sort-field="'role'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'role'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -205,7 +205,7 @@ const handleDeleteRecord = async () => {
               key: 'remark',
               label: 'Remark',
               type: String,
-              width: 180,
+              width: 255,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },

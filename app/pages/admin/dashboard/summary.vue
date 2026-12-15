@@ -15,34 +15,35 @@ const stats = useStatsStore();
 const linesOutputs = useLineStore();
 const summary = useSummaryStore();
 
-await callOnce('fetch-dashboard-stats', async () => {
+await callOnce('fetch-dashboard-stats-home', async () => {
   /**
    * @description: Fetch stats
    */
   await stats.fetchStats();
 });
 
-await callOnce('fetch-line-output', async () => {
+await callOnce('fetch-line-output-home', async () => {
   /**
    * @description: Fetch line output
    */
   await linesOutputs.fetchLineOutputs();
 });
 
-await callOnce('fetch-summary-yield', async () => {
+await callOnce('fetch-summary-yield-home', async () => {
   /**
    * @description: Fetch summary yield
    */
   await summary.fetchSummaryYields();
 });
 
-// const sortedLines = computed(() => {
-//   return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
-// });
+const sortedLines = computed(() => {
+  return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
+});
 
 const local_stats = computed(() => {
   let runningTotal = 0;
   let stoppedTotal = 0;
+  let uptimeTotal = 0;
   let downtimeTotal = 0;
   let maintenanceTotal = 0;
 
@@ -54,10 +55,12 @@ const local_stats = computed(() => {
     } else if (`${x.line_status}` == ELINE_STATUS.MAINTENANCE) {
       maintenanceTotal += 1;
     } else if (`${x.line_status}` == ELINE_STATUS.UPTIME) {
-      stoppedTotal += 1;
+      uptimeTotal += 1;
+    } else if (`${x.line_status}` == ELINE_STATUS.STOPPED) {
+      uptimeTotal += 1;
     }
   });
-  return { runningTotal, stoppedTotal, downtimeTotal, maintenanceTotal };
+  return { runningTotal, stoppedTotal, uptimeTotal, downtimeTotal, maintenanceTotal };
 });
 
 const handleNavPrev = async () => {
@@ -78,6 +81,25 @@ const handleNavNext = async () => {
   linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
   await linesOutputs.fetchLineOutputs();
 };
+
+// --- Autoslide
+let autoSlideInterval: ReturnType<typeof setInterval> | undefined = undefined;
+const animationInterval = 1000 * 15; //--- run every 15s
+
+const scheduleIntervalAnimation = () => {
+  if (typeof window === 'undefined') return;
+  autoSlideInterval = window.setInterval(() => {
+    handleNavNext();
+  }, animationInterval);
+};
+
+onMounted(() => {
+  scheduleIntervalAnimation();
+});
+
+onBeforeUnmount(() => {
+  window.clearInterval(autoSlideInterval);
+});
 </script>
 
 <template>
@@ -135,6 +157,7 @@ const handleNavNext = async () => {
             </div>
           </div>
         </div>
+
         <section class="col-span-4 flex flex-col gap-4">
           <!-- active user -->
           <div class="h-fit rounded-xl border border-blue-100">
@@ -262,13 +285,7 @@ const handleNavNext = async () => {
               />
 
               <CurrentLineStats
-                label="Total stopped"
-                :total="local_stats.stoppedTotal"
-                status="stopped"
-              />
-
-              <CurrentLineStats
-                label="Total maintain"
+                label="Total Maintain"
                 :total="local_stats.maintenanceTotal"
                 status="maintenance"
               />
@@ -278,9 +295,55 @@ const handleNavNext = async () => {
                 :total="local_stats.downtimeTotal"
                 status="downtime"
               />
+
+              <CurrentLineStats
+                label="Total Ready"
+                :total="local_stats.uptimeTotal"
+                status="uptime"
+              />
+
+              <CurrentLineStats
+                label="Total Stopped"
+                :total="local_stats.stoppedTotal"
+                status="stopped"
+              />
             </div>
           </div>
         </section>
+      </div>
+
+      <div class="mt-3 rounded-xl border border-white bg-gray-50 p-2">
+        <div class="flex items-center gap-2.5 py-2">
+          <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
+          <div class="h-4 w-px bg-blue-200" />
+          <span class="font-semibold text-blue-400 capitalize"
+            >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+          >
+        </div>
+        <Transition name="fade" mode="out-in">
+          <div
+            :key="`${linesOutputs.activeProcess?.process}`"
+            class="relative mt-2 grid grid-cols-2 gap-3"
+          >
+            <template v-if="!!sortedLines?.length">
+              <ClassicLine
+                v-for="line in sortedLines"
+                :key="`${line.line_id}`"
+                :line-process-id="line?.line_id"
+                :status="`${line?.line_status}`"
+                :line-name="`${line?.process_name} ${line?.line_name}`"
+              />
+            </template>
+            <template v-else>
+              <div class="col-span-4 grid grid-cols-2 gap-3">
+                <EmpyLine class="py-8" />
+                <EmpyLine class="py-8" />
+                <EmpyLine class="py-8" />
+                <EmpyLine class="py-8" />
+              </div>
+            </template>
+          </div>
+        </Transition>
       </div>
     </div>
   </PageLayoutContainer>

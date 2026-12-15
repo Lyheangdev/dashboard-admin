@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import type { IProcess, IProject } from '~/shared/types/api.interface';
+import type { IProject } from '~/shared/types/api.interface';
 import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
 import { EPermission } from '~/shared/utils/authorities.enum';
 import IconPlus from '~~/public/icons/plus.svg';
 
 const columnFields = defineColumnFields(['id', 'name', 'unit_per_hour', 'note']);
 
-const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: false });
+const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
 
 const {
@@ -241,7 +241,7 @@ const handleDeleteRecord = async () => {
           :default-sort-field="'name'"
           :default-sort-order="'asc'"
           :default-sort-type="'string'"
-          :sticky-field="'id'"
+          :sticky-field="'name'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -257,7 +257,8 @@ const handleDeleteRecord = async () => {
               key: 'name',
               label: 'Project Name',
               type: String,
-              width: 250,
+              width: 220,
+              copied: true,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
@@ -265,7 +266,8 @@ const handleDeleteRecord = async () => {
               key: 'unit_per_hour',
               label: 'UPH',
               type: Number,
-              width: 250,
+              width: 150,
+              copied: true,
               sort: { sortType: 'number' },
               textHeaderClass: 'captalize text-white',
             },
@@ -273,7 +275,7 @@ const handleDeleteRecord = async () => {
               key: 'note',
               label: 'Key Note',
               type: String,
-              width: 230,
+              width: 330,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
             },
