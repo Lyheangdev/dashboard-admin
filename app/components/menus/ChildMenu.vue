@@ -79,7 +79,7 @@ const isCollapse = inject(COLLAPSE_KEY);
         >
           <div class="relative w-fit shrink-0 grow-0 overflow-hidden rounded-full bg-white">
             <NuxtImg
-              class="size-9 object-cover"
+              class="size-10 object-cover"
               quality="80"
               :src="
                 user?.profile_url
@@ -89,9 +89,9 @@ const isCollapse = inject(COLLAPSE_KEY);
               alt="my-profile.png"
             />
           </div>
-          <div class="flex flex-col">
+          <div class="flex flex-col gap-1">
             <p class="text-[13px] font-medium text-white">
-              {{ user?.email ? user.email : 'Anonymous' }}
+              {{ user?.code ? user.code : 'Anonymous' }}
             </p>
             <div class="flex items-center gap-1.5">
               <div

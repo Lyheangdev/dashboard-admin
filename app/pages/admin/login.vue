@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import IconEmail from '~~/public/icons/email.svg';
+import IconUser from '~~/public/icons/user.svg';
 import IconKey from '~~/public/icons/key.svg';
 import IconOff from '~~/public/icons/eye-off.svg';
 import IconOpen from '~~/public/icons/eye-open.svg';
@@ -36,10 +36,10 @@ const runtimeConfig = useRuntimeConfig();
 
 const loginValidationSchema = toTypedSchema(
   z.object({
-    email: z
+    code: z
       .string()
-      .min(1, { error: 'Please input your email address!' })
-      .pipe(z.email({ error: 'Invalid email address!' })),
+      .min(1, { error: 'Please input your employee code!' })
+      .max(10, { error: 'Allow maximum 10 characters as emplpoyee code!' }),
     password: z
       .string()
       .nonempty({ error: 'Please input your password!' })
@@ -49,10 +49,10 @@ const loginValidationSchema = toTypedSchema(
 
 const { handleSubmit, errors } = useForm({
   validationSchema: loginValidationSchema,
-  initialValues: { email: '', password: '' },
+  initialValues: { code: '', password: '' },
 });
 
-const { value: email } = useField('email');
+const { value: code } = useField('code');
 const { value: password } = useField('password');
 
 const onSubmit = handleSubmit(async (formData) => {
@@ -73,7 +73,7 @@ const onSubmit = handleSubmit(async (formData) => {
         `${runtimeConfig.public.apiBase}/auth/login`,
         {
           method: 'POST',
-          body: { email: formData.email, password: formData.password },
+          body: { code: formData.code, password: formData.password },
           credentials: 'include',
         },
       );
@@ -93,7 +93,7 @@ const onSubmit = handleSubmit(async (formData) => {
         resources: response?.data?.resources,
         created_at: response?.data?.created_at,
       });
-      await navigateTo('/admin');
+      await navigateTo(ROUTE.ADMIN);
     },
     catchBlockHandler: (err) => {
       formState.error = true;
@@ -141,18 +141,18 @@ const hanldeTogglePassword = () => {
               class="relative flex items-center gap-2.5 rounded-md py-1 pr-1.5 pl-2 outline outline-blue-100 focus-within:outline-2 focus-within:outline-blue-400"
               :class="[
                 {
-                  'outline-2 outline-red-500 focus-within:outline-red-600': Boolean(errors?.email),
+                  'outline-2 outline-red-500 focus-within:outline-red-600': Boolean(errors?.code),
                 },
               ]"
             >
               <div class="rounded-md bg-blue-400 p-1.5">
-                <IconEmail class="size-4! text-white" filled />
+                <IconUser class="size-5! text-white" filled />
               </div>
               <input
-                v-model="email"
-                name="email"
+                v-model="code"
+                name="code"
                 type="type"
-                placeholder="Ex. someone@gmail.com"
+                placeholder="Ex. KH00001"
                 autofocus
                 autocorrect="true"
                 autocomplete="true"
@@ -160,12 +160,12 @@ const hanldeTogglePassword = () => {
                 class="w-full px-1.5 py-2 text-sm text-gray-600 outline-0 placeholder:text-sm placeholder:text-gray-400"
               />
               <IconCheck
-                v-if="email && !errors?.email"
+                v-if="code && !errors?.code"
                 class="absolute top-1/2 right-3 size-5! -translate-y-1/2 text-green-600"
                 filled
               />
             </div>
-            <BaseFieldErrorMessage :msg="errors?.email" />
+            <BaseFieldErrorMessage :msg="errors?.code" />
           </div>
 
           <!-- !Password field -->
@@ -207,7 +207,7 @@ const hanldeTogglePassword = () => {
 
         <!-- !Submit button -->
         <button
-          :disabled="!email || !password || !!errors?.email || !!errors?.password"
+          :disabled="!code || !password || !!errors?.code || !!errors?.password"
           type="submit"
           class="flex w-full cursor-pointer items-center justify-center rounded-lg bg-blue-400 py-2.5 font-medium text-gray-100 transition-colors duration-300 ease-linear select-none hover:bg-blue-500"
           :class="['disabled:cursor-not-allowed! disabled:bg-gray-100/80 disabled:text-gray-300']"
