@@ -150,7 +150,7 @@ onBeforeUnmount(() => {
         <div class="flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
           <div class="h-4 w-px bg-blue-200" />
-          <span class="font-semibold text-blue-400 capitalize">&#40; Overall &#41;</span>
+          <span class="font-semibold text-blue-400 capitalize">&#40; General &#41;</span>
         </div>
         <div class="relative grid grid-cols-2 gap-2">
           <StyleStats
