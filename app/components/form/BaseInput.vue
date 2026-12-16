@@ -22,7 +22,7 @@ const hasTrailing = !!slot?.trailing;
 
 <template>
   <div
-    class="relative flex w-full items-center gap-2 overflow-hidden rounded-md bg-gray-100 px-3.5 py-2 outline-gray-200 focus-within:outline-2 focus-within:outline-blue-400"
+    class="relative flex w-full items-center gap-2 overflow-hidden rounded-md bg-gray-100 px-3.5 py-2 outline-1 outline-gray-300/60 focus-within:outline-2 focus-within:outline-blue-400"
     :class="[{ 'bg-gray-200/80!': disabled }]"
   >
     <slot name="leading"></slot>

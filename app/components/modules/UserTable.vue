@@ -244,7 +244,7 @@ const handleDeleteRecord = async () => {
         </div>
       </div>
 
-      <div class="mt-2 mb-2 h-px w-full bg-gray-200/40" />
+      <div class="mt-2 mb-2 h-px w-full bg-gray-200/60" />
 
       <FormFilterContainer class="mb-2.5">
         <template #start-position>

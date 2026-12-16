@@ -358,7 +358,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="mt-2 mb-2 h-px w-full bg-gray-200/40" />
+      <div class="mt-2 mb-2 h-px w-full bg-gray-200/60" />
 
       <FormFilterContainer class="mb-2.5 justify-end! px-0">
         <template #start-position>
@@ -386,7 +386,7 @@ onMounted(() => {
             :items="allConfigs.projects"
             @select="handlerFilterByProject"
           />
-          <div class="h-5 w-px bg-gray-200/70" />
+          <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
             field-display="Process"
@@ -394,7 +394,7 @@ onMounted(() => {
             :items="allConfigs.processes"
             @select="handlerFilterByProcess"
           />
-          <div class="h-5 w-px bg-gray-200/70" />
+          <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
             field-display="Lines"
@@ -402,7 +402,7 @@ onMounted(() => {
             :items="allConfigs.line_processes"
             @select="handlerFilterByLines"
           />
-          <div class="h-5 w-px bg-gray-200/70" />
+          <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
             field-display="Shift"
@@ -413,7 +413,7 @@ onMounted(() => {
             ]"
             @select="handlerFilterByShift"
           />
-          <div class="h-5 w-px bg-gray-200/70" />
+          <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
             field-display="Status"
@@ -422,7 +422,7 @@ onMounted(() => {
             @select="handlerFilterByStatus"
             popup-class="min-w-44"
           />
-          <div class="h-5 w-px bg-gray-200/70" />
+          <div class="h-5 w-px bg-gray-200" />
           <FilterDate
             :is-loading="fetchingStatus === 'pending'"
             v-model="publish_date"

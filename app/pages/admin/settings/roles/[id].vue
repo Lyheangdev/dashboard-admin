@@ -318,7 +318,7 @@ const unsaveChanged = () => {
               </div>
             </div>
 
-            <div class="col-span-3 border-l border-gray-100 pt-4 pb-5">
+            <div class="col-span-3 border-l border-gray-200 pt-4 pb-5">
               <RealtimieValidation
                 :fields="[
                   { label: 'Role', isValid: isValidRole },

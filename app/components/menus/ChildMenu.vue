@@ -12,7 +12,7 @@ const isCollapse = inject(COLLAPSE_KEY);
   <Transition name="slideX" mode="out-in">
     <div
       v-if="!isCollapse"
-      class="relative flex max-h-screen w-60 max-w-60 flex-col gap-1 bg-white"
+      class="relative flex max-h-screen w-60 max-w-60 flex-col gap-1 bg-white border-r border-gray-200"
     >
       <div class="h-9 px-4 py-2">
         <h2 class="text-lg font-bold uppercase">Smart Dashboard</h2>

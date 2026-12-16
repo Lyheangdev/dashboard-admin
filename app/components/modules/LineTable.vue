@@ -183,7 +183,7 @@ const handleDeleteRecord = async () => {
           :is-loading="false"
           placeholder="Search by ( name | note ) ..."
         />
-        
+
         <div class="flex items-center gap-2">
           <Transition name="fade" mode="out-in">
             <DeleteIconButton
@@ -220,7 +220,7 @@ const handleDeleteRecord = async () => {
         </div>
       </div>
 
-      <div class="mt-2 mb-2 h-px w-full bg-gray-200/40" />
+      <div class="mt-2 mb-2 h-px w-full bg-gray-200/60" />
 
       <FormFilterContainer>
         <template #start-position>
