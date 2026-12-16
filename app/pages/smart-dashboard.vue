@@ -151,7 +151,7 @@ const handleFilterDate = async (value: string | undefined) => {
         <button
           @click.stop="handleNavPrev"
           class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
-        >
+        > 
           <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
         </button>
         <span class="line-clamp-1 min-w-34 text-center text-sm font-semibold uppercase">{{
