@@ -151,7 +151,7 @@ const handleFilterDate = async (value: string | undefined) => {
         <button
           @click.stop="handleNavPrev"
           class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
-        > 
+        >
           <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
         </button>
         <span class="line-clamp-1 min-w-34 text-center text-sm font-semibold uppercase">{{
@@ -208,6 +208,7 @@ const handleFilterDate = async (value: string | undefined) => {
         <div class="flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
           <div class="h-4 w-px bg-blue-200" />
+          <span class="font-semibold text-blue-400 capitalize">General</span>
         </div>
         <div class="relative grid grid-cols-2 gap-2">
           <StyleStats
