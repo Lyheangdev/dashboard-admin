@@ -5,7 +5,7 @@ import IconOfflineLine from '~~/public/icons/offline-line.svg';
 </script>
 
 <template>
-  <div class="relative flex flex-col items-center justify-center gap-2.5 rounded-xl bg-gray-100/90">
+  <div class="relative flex flex-col items-center justify-center gap-2.5 rounded-xl bg-gray-200">
     <div class="absolute top-4 right-4">
         <IconOfflineLine class="size-5! text-gray-400/50" filled/>
     </div>
