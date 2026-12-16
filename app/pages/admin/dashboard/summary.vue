@@ -330,7 +330,7 @@ onBeforeUnmount(() => {
         </section>
       </div>
 
-      <div class="mt-3 rounded-xl border border-white bg-gray-50 p-2">
+      <div class="mt-3 rounded-xl border border-white bg-gray-100 p-2">
         <div class="flex items-center gap-2.5 py-2">
           <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
           <div class="h-4 w-px bg-blue-200" />

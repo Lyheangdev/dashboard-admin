@@ -179,7 +179,7 @@ const chartOptions = computed<Options>(() => ({
       name: 'Production Status',
       data: [
         { name: 'In Running', y: local_stats?.value?.runningTotal || 0, color: '#22c55e' },
-        { name: 'Uptime', y: local_stats?.value?.uptimeTotal || 0, color: '#3b82f6' },
+        { name: 'Ready To Run', y: local_stats?.value?.uptimeTotal || 0, color: '#3b82f6' },
         { name: 'Maintenance', y: local_stats?.value?.maintenanceTotal || 0, color: '#f59e0b' },
         { name: 'Downtime', y: local_stats?.value?.downtimeTotal || 0, color: '#ef4444' },
         { name: 'Stopped', y: local_stats?.value?.stoppedTotal || 0, color: '#a3a3a3' },
