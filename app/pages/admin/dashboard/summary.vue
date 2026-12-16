@@ -12,7 +12,7 @@ definePageMeta({
 });
 
 const stats = useStatsStore();
-const linesOutputs = useLineStore();
+const lineOutput = useLineOutputStore();
 const summary = useSummaryStore();
 const { onMessage } = useBroadcastChannel('default-process');
 const defaultProcess = useLocalStorage('default-process', -1);
@@ -28,7 +28,7 @@ await callOnce('fetch-line-output-home', async () => {
   /**
    * @description: Fetch line output
    */
-  await linesOutputs.fetchLineOutputs();
+  await lineOutput.fetchLineOutputs();
 });
 
 await callOnce('fetch-summary-yield-home', async () => {
@@ -39,7 +39,7 @@ await callOnce('fetch-summary-yield-home', async () => {
 });
 
 const sortedLines = computed(() => {
-  return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
+  return lineOutput.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
 });
 
 const local_stats = computed(() => {
@@ -49,7 +49,7 @@ const local_stats = computed(() => {
   let downtimeTotal = 0;
   let maintenanceTotal = 0;
 
-  (linesOutputs.lines || []).forEach((x) => {
+  (lineOutput.lines || []).forEach((x) => {
     if (`${x.line_status}` == ELINE_STATUS.RUNNING) {
       runningTotal += 1;
     } else if (`${x.line_status}` == ELINE_STATUS.DOWNTIME) {
@@ -66,22 +66,22 @@ const local_stats = computed(() => {
 });
 
 const handleNavPrev = async () => {
-  const currentIndex = linesOutputs.processes?.findIndex(
-    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  const currentIndex = lineOutput.processes?.findIndex(
+    (p) => p?.id == lineOutput?.activeProcess?.id,
   );
   const upcommingIndex = (currentIndex || 0) - 1;
-  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
-  await linesOutputs.fetchLineOutputs();
+  lineOutput.setActiveProcess(lineOutput.processes?.at(upcommingIndex) ?? null);
+  await lineOutput.fetchLineOutputs();
 };
 
 const handleNavNext = async () => {
-  const totalProcesses = (linesOutputs.processes || []).length || 0;
-  const currentIndex = linesOutputs.processes?.findIndex(
-    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  const totalProcesses = (lineOutput.processes || []).length || 0;
+  const currentIndex = lineOutput.processes?.findIndex(
+    (p) => p?.id == lineOutput?.activeProcess?.id,
   );
   const upcommingIndex = (currentIndex || 0) + 1 < totalProcesses ? (currentIndex || 0) + 1 : 0;
-  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
-  await linesOutputs.fetchLineOutputs();
+  lineOutput.setActiveProcess(lineOutput.processes?.at(upcommingIndex) ?? null);
+  await lineOutput.fetchLineOutputs();
 };
 
 // --- Autoslide
@@ -279,7 +279,7 @@ onBeforeUnmount(() => {
                   <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
                 </button>
                 <span class="text-xs font-medium uppercase">{{
-                  linesOutputs?.activeProcess?.process
+                  lineOutput?.activeProcess?.process
                 }}</span>
                 <button
                   @click.stop="handleNavNext"
@@ -335,12 +335,12 @@ onBeforeUnmount(() => {
           <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
           <div class="h-4 w-px bg-blue-200" />
           <span class="font-semibold text-blue-400 capitalize"
-            >&#40; {{ linesOutputs?.activeProcess?.process }} &#41;</span
+            >&#40; {{ lineOutput?.activeProcess?.process }} &#41;</span
           >
         </div>
         <Transition name="fade" mode="out-in">
           <div
-            :key="`${linesOutputs.activeProcess?.process}`"
+            :key="`${lineOutput.activeProcess?.process}`"
             class="relative mt-2 grid grid-cols-2 gap-3"
           >
             <template v-if="!!sortedLines?.length">

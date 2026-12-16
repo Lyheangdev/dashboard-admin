@@ -8,6 +8,7 @@ import type {
   IProcess,
 } from '~/shared/types/api.interface';
 import { EPROD_STATUS } from '~/shared/utils/prod-status.enum';
+import type { ESHIFT } from '~/shared/utils/shift.enum';
 
 interface ILines {
   isFetchingGeneralStats: boolean;
@@ -17,7 +18,7 @@ interface ILines {
   activeProcess: IProcess | null;
 }
 
-export const useLineStore = defineStore('lines-outputs', {
+export const useLineOutputStore = defineStore('lines-outputs', {
   state: (): ILines => ({
     isFetchingGeneralStats: false,
     lines: [],
@@ -46,18 +47,26 @@ export const useLineStore = defineStore('lines-outputs', {
       this.processes = [];
       this.activeProcess = null;
     },
-    async fetchLineOutputs() {
+    async fetchLineOutputs(date?: string, filter_shift?: number) {
       const { $url } = useApiUrlBuilder();
-      const today = getIsoDate();
-      const process_id = this.activeProcess?.id;
+      const today = date ? date : getIsoDate();
+      const shift = filter_shift ? filter_shift : getSystemDetermineShift();
 
+      const process_id = this.activeProcess?.id;
       if (!process_id) return;
 
       this.outputs = new Map();
 
       try {
+        /**
+         * @Note: for today & shift will be determined by system automatically. for more detail
+         * check utils time helper
+         *
+         * @description: Fetch each dashboard lines outputs
+         */
+        const requestParams = `?process_id=${process_id}&today=${today}&shift=${shift}`;
         const response = await $fetch<IApiSingleResponse<ILinesOutputs>>(
-          $url(`/admin/config/lines-outputs?process_id=${process_id}&today=${today}`),
+          $url(`/admin/config/lines-outputs${requestParams}`),
           { credentials: 'include' },
         );
 

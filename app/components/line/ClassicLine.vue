@@ -9,7 +9,7 @@ import { ELINE_STATUS } from '~/shared/utils/prod-status.enum';
 import IconClose from '~~/public/icons/machine-close.svg';
 import IconMaintenanceClock from '~~/public/icons/maintenance-clock.svg';
 import IconDowntime from '~~/public/icons/downtime.svg';
-import { useLineStore } from '~/stores/useLineOutputStore';
+import { useLineOutputStore } from '~/stores/useLineOutputStore';
 
 interface Props {
   lineProcessId: number | null;
@@ -18,7 +18,7 @@ interface Props {
 }
 
 const props = defineProps<Props>();
-const linesOutput = useLineStore();
+const lineOutput = useLineOutputStore();
 
 const colors = computed(() => {
   switch (props.status) {
@@ -53,7 +53,7 @@ const getIcon = (status: string) => {
 };
 
 const output = computed(() => {
-  return linesOutput.outputs?.get(`${props?.lineProcessId}`);
+  return lineOutput.outputs?.get(`${props?.lineProcessId}`);
 });
 </script>
 

@@ -3,6 +3,7 @@ import type {
   IGeneralStats,
   ILineProcessOutputs,
   IOuptus,
+  IProcess,
   ISummaryTotalYield,
 } from '~/shared/types/api.interface';
 import type {
@@ -18,7 +19,7 @@ export const useSSEEventHandler = () => {
   const globalChannel = useGlobalChannel();
 
   const stats = useStatsStore();
-  const line = useLineStore();
+  const lineOutput = useLineOutputStore();
   const summaryYield = useSummaryStore();
 
   const sseEventHandler = async (streamStub: ISSEEventBroker) => {
@@ -49,16 +50,16 @@ export const useSSEEventHandler = () => {
       case `${SubscribeKey.LINE_PROCESSES}`:
         const payloadLineProcess = streamStub?.message as ILineProcessOutputs;
         const contextLineProcess = streamStub?.optional as ContextClient;
-        if (contextLineProcess?.process_id == line?.activeProcess?.id) {
-          line.setLineProcesses(payloadLineProcess);
+        if (contextLineProcess?.process_id == lineOutput?.activeProcess?.id) {
+          lineOutput.setLineProcesses(payloadLineProcess);
         }
         break;
 
       case `${SubscribeKey.OUTPUTS_LINE_PROCESS}`:
         const payloadOutputs = streamStub?.message as IOuptus;
         const contextOutputs = streamStub?.optional as ContextClient;
-        if (contextOutputs?.process_id == line?.activeProcess?.id) {
-          line.setOutputs(
+        if (contextOutputs?.process_id == lineOutput?.activeProcess?.id) {
+          lineOutput.setOutputs(
             (payloadOutputs || [])?.filter((out) => `${out.status}` != EPROD_STATUS.CLOSE),
           );
         }
@@ -68,6 +69,11 @@ export const useSSEEventHandler = () => {
         const payloadSummaryYields = streamStub?.message as ISummaryTotalYield;
         summaryYield.setSummaryDayShift(payloadSummaryYields.day);
         summaryYield.setSummaryNightShift(payloadSummaryYields.night);
+        break;
+
+      case `${SubscribeKey.CONFIG_PROCESSES}`:
+        const payloadProcesses = streamStub?.message as IProcess[];
+        lineOutput.setProcesses(payloadProcesses);
         break;
 
       case `${SubscribeKey.SYSTEM_REFRESH}`:

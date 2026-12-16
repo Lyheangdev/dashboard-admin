@@ -4,7 +4,7 @@ import IconSetting from '~~/public/icons/setting.svg';
 import IconProcess from '~~/public/icons/process.svg';
 import IconX from '~~/public/icons/x-close.svg';
 
-const lineOutput = useLineStore();
+const lineOutput = useLineOutputStore();
 const defaultProcess = useLocalStorage('default-process', -1);
 const { send } = useBroadcastChannel<number>('default-process');
 
@@ -34,6 +34,11 @@ const handleSelectDefault = async (process_id: number) => {
     send(-1);
     const activeProcess = (lineOutput.processes || [])?.[0] ?? null;
     lineOutput.setActiveProcess(activeProcess);
+    showToast({
+      type: 'success',
+      message: `Default Process Adjustment`,
+      description: `You have re-adjusted ${activeProcess?.process} as default process successfully.`,
+    });
   } else {
     defaultProcess.value = process_id;
     send(process_id);
@@ -41,6 +46,12 @@ const handleSelectDefault = async (process_id: number) => {
     lineOutput.setActiveProcess(activeProcess);
     // --- trigger fetch output
     await lineOutput.fetchLineOutputs();
+
+    showToast({
+      type: 'success',
+      message: `Process Adjustment`,
+      description: `You have re-adjusted ${activeProcess?.process} as default process successfully.`,
+    });
   }
 };
 </script>

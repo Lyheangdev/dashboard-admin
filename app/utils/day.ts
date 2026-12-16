@@ -1,5 +1,6 @@
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
+import { ESHIFT } from '~/shared/utils/shift.enum';
 
 dayjs.extend(relativeTime);
 
@@ -7,6 +8,17 @@ export const getToday = () => dayjs().format('dddd, MMM DD, YYYY');
 
 export const getIsoDate = (): string => {
   return dayjs().format('YYYY-MM-DD');
+};
+
+export const getSystemDetermineShift = () => {
+  const currentTime = new Date();
+  const currentHour = currentTime.getHours();
+
+  const DAY_SHIFT = parseInt(ESHIFT.DAY_SHIFT);
+  const NIGHT_SHIFT = parseInt(ESHIFT.NIGHT_SHIFT);
+
+  if (currentHour >= 8 && currentHour < 20) return DAY_SHIFT;
+  return NIGHT_SHIFT;
 };
 
 export const formatUtcDate = (date: string): string => {

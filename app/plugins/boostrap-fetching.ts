@@ -5,7 +5,7 @@ export default defineNuxtPlugin(async () => {
   const runtimeConfig = useRuntimeConfig();
   const requestFetch = useRequestFetch();
 
-  const line = useLineStore();
+  const lineOutput = useLineOutputStore();
   /**
    * @description: Fetch all process and set one process as active
    */
@@ -20,8 +20,8 @@ export default defineNuxtPlugin(async () => {
 
       if (!!response?.data?.length) {
         const process = response.data?.[0] ?? null;
-        line.setProcesses(response.data);
-        line.setActiveProcess(process);
+        lineOutput.setProcesses(response.data);
+        lineOutput.setActiveProcess(process);
       }
     } catch (err) {
       const { code } = responseErrorExtrator(err);

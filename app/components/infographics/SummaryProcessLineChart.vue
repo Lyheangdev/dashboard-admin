@@ -2,7 +2,7 @@
 import type { Options } from 'highcharts';
 import { ELINE_STATUS } from '~/shared/utils/prod-status.enum';
 
-const linesOutputs = useLineStore();
+const lineOutput = useLineOutputStore();
 
 const local_stats = computed(() => {
   let runningTotal = 0;
@@ -11,7 +11,7 @@ const local_stats = computed(() => {
   let downtimeTotal = 0;
   let maintenanceTotal = 0;
 
-  (linesOutputs.lines || []).forEach((x) => {
+  (lineOutput.lines || []).forEach((x) => {
     if (`${x.line_status}` == ELINE_STATUS.RUNNING) {
       runningTotal += 1;
     } else if (`${x.line_status}` == ELINE_STATUS.DOWNTIME) {
@@ -27,7 +27,7 @@ const local_stats = computed(() => {
   return { runningTotal, stoppedTotal, uptimeTotal, downtimeTotal, maintenanceTotal };
 });
 
-const activeProcess = computed(() => linesOutputs.activeProcess?.process ?? 'N/A');
+const activeProcess = computed(() => lineOutput.activeProcess?.process ?? 'N/A');
 
 const chartOptions = computed<Options>(() => ({
   chart: {

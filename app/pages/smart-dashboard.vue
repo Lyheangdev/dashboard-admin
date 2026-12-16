@@ -13,16 +13,17 @@ import IconWorkShift from '~~/public/icons/work-shift.svg';
 import IconCalendar from '~~/public/icons/calendar.svg';
 
 import { shiftOptions } from '~/shared/utils/shift-helper';
-import { useLineStore } from '~/stores/useLineOutputStore';
+import { useLineOutputStore } from '~/stores/useLineOutputStore';
 import { ClassicLine, SummaryYieldChart } from '#components';
 import StyleStats from '~/components/stats/StyleStats.vue';
+import { ESHIFT } from '~/shared/utils/shift.enum';
 
 useHead({
   title: 'Realtime',
 });
 
 const stats = useStatsStore();
-const linesOutputs = useLineStore();
+const lineOutput = useLineOutputStore();
 const summary = useSummaryStore();
 const { onMessage } = useBroadcastChannel('default-process');
 const defaultProcess = useLocalStorage('default-process', -1);
@@ -38,7 +39,7 @@ await callOnce('fetch-line-output', async () => {
   /**
    * @description: Fetch line output
    */
-  await linesOutputs.fetchLineOutputs();
+  await lineOutput.fetchLineOutputs();
 });
 
 await callOnce('fetch-summary-yield', async () => {
@@ -49,26 +50,26 @@ await callOnce('fetch-summary-yield', async () => {
 });
 
 const sortedLines = computed(() => {
-  return linesOutputs.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
+  return lineOutput.lines?.sort((a, b) => (a?.line_name || '').localeCompare(b?.line_name || ''));
 });
 
 const handleNavPrev = async () => {
-  const currentIndex = linesOutputs.processes?.findIndex(
-    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  const currentIndex = lineOutput.processes?.findIndex(
+    (p) => p?.id == lineOutput?.activeProcess?.id,
   );
   const upcommingIndex = (currentIndex || 0) - 1;
-  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
-  await linesOutputs.fetchLineOutputs();
+  lineOutput.setActiveProcess(lineOutput.processes?.at(upcommingIndex) ?? null);
+  await lineOutput.fetchLineOutputs();
 };
 
 const handleNavNext = async () => {
-  const totalProcesses = (linesOutputs.processes || []).length || 0;
-  const currentIndex = linesOutputs.processes?.findIndex(
-    (p) => p?.id == linesOutputs?.activeProcess?.id,
+  const totalProcesses = (lineOutput.processes || []).length || 0;
+  const currentIndex = lineOutput.processes?.findIndex(
+    (p) => p?.id == lineOutput?.activeProcess?.id,
   );
   const upcommingIndex = (currentIndex || 0) + 1 < totalProcesses ? (currentIndex || 0) + 1 : 0;
-  linesOutputs.setActiveProcess(linesOutputs.processes?.at(upcommingIndex) ?? null);
-  await linesOutputs.fetchLineOutputs();
+  lineOutput.setActiveProcess(lineOutput.processes?.at(upcommingIndex) ?? null);
+  await lineOutput.fetchLineOutputs();
 };
 
 // --- Autoslide
@@ -105,6 +106,27 @@ onMounted(() => {
 onBeforeUnmount(() => {
   window.clearInterval(autoSlideInterval);
 });
+
+const filterDate = ref<string | undefined>(undefined);
+const filterShift = ref<number | undefined>(undefined);
+
+const handlerFilterShift = async (shift: string) => {
+  filterShift.value = !shift ? undefined : parseInt(shift);
+
+  const fDate = !filterDate.value ? getIsoDate() : filterDate.value;
+  const fShift = !filterShift.value ? parseInt(ESHIFT.DAY_SHIFT) : filterShift.value;
+
+  await lineOutput.fetchLineOutputs(fDate, fShift);
+};
+
+const handleFilterDate = async (value: string | undefined) => {
+  filterDate.value = !value ? undefined : value;
+
+  const fShift = !filterShift.value ? getSystemDetermineShift() : filterShift.value;
+  const fDate = !filterDate.value ? getIsoDate() : filterDate.value;
+
+  await lineOutput.fetchLineOutputs(fDate, fShift);
+};
 </script>
 
 <template>
@@ -133,7 +155,7 @@ onBeforeUnmount(() => {
           <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
         </button>
         <span class="line-clamp-1 min-w-34 text-center text-sm font-semibold uppercase">{{
-          linesOutputs?.activeProcess?.process
+          lineOutput?.activeProcess?.process
         }}</span>
         <button
           @click.stop="handleNavNext"
@@ -159,13 +181,18 @@ onBeforeUnmount(() => {
           field-display="Shift"
           default-lable="Filter Shift"
           :items="shiftOptions"
-          @select=""
+          @select="handlerFilterShift"
         >
           <template #icon>
             <IconWorkShift class="size-4! text-white" filled />
           </template>
         </Filter>
-        <FilterDate placeholder="Filter Date">
+
+        <FilterDate
+          :model-value="filterDate"
+          @update:model-value="handleFilterDate"
+          placeholder="Filter Date"
+        >
           <template #icon>
             <IconCalendar class="size-4! text-white" filled />
           </template>
@@ -181,7 +208,9 @@ onBeforeUnmount(() => {
         <div class="flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
           <div class="h-4 w-px bg-blue-200" />
-          <span class="font-semibold text-blue-400 capitalize">General</span>
+          <span class="font-semibold text-blue-400 capitalize"
+            >General: {{ filterDate }} - {{ filterShift }}</span
+          >
         </div>
         <div class="relative grid grid-cols-2 gap-2">
           <StyleStats
@@ -238,9 +267,9 @@ onBeforeUnmount(() => {
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Output Yield</p>
           <div class="h-4 w-px bg-blue-200" />
-          <span class="font-semibold text-blue-400 capitalize"
-            >{{ linesOutputs?.activeProcess?.process }}</span
-          >
+          <span class="font-semibold text-blue-400 capitalize">{{
+            lineOutput?.activeProcess?.process
+          }}</span>
         </div>
         <div class="relative px-3 pt-1">
           <SummaryYieldChart />
@@ -251,9 +280,9 @@ onBeforeUnmount(() => {
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Line Report</p>
           <div class="h-4 w-px bg-blue-200" />
-          <span class="font-semibold text-blue-400 capitalize"
-            >{{ linesOutputs?.activeProcess?.process }}</span
-          >
+          <span class="font-semibold text-blue-400 capitalize">{{
+            lineOutput?.activeProcess?.process
+          }}</span>
         </div>
         <div class="relative">
           <SummaryProcessLineChart />
@@ -265,13 +294,13 @@ onBeforeUnmount(() => {
       <div class="flex items-center gap-2.5 p-2">
         <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
         <div class="h-4 w-px bg-blue-200" />
-        <span class="font-semibold text-blue-400 capitalize"
-          >{{ linesOutputs?.activeProcess?.process }}</span
-        >
+        <span class="font-semibold text-blue-400 capitalize">{{
+          lineOutput?.activeProcess?.process
+        }}</span>
       </div>
       <Transition name="fade" mode="out-in">
         <div
-          :key="`${linesOutputs.activeProcess?.process}`"
+          :key="`${lineOutput.activeProcess?.process}`"
           class="relative mt-2 grid grid-cols-4 gap-3"
         >
           <template v-if="!!sortedLines?.length">
