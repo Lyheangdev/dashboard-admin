@@ -130,10 +130,10 @@ const handleFilterDate = async (value: string | undefined) => {
 </script>
 
 <template>
-  <div class="bg-primary relative h-screen w-screen scrollbar-thin overflow-y-auto">
+  <div class="relative h-screen w-screen scrollbar-thin overflow-y-auto bg-gray-200">
     <!-- Header -->
     <div
-      class="flex items-center justify-between border-b border-b-gray-200 bg-white bg-linear-180 px-4 py-0.5"
+      class="flex items-center justify-between border-b border-b-gray-300 bg-white bg-linear-180 px-4 py-0.5"
     >
       <div class="flex items-center gap-2.5">
         <div class="flex items-center gap-4 pt-2 pb-1">
@@ -143,7 +143,7 @@ const handleFilterDate = async (value: string | undefined) => {
             <p class="text-xs leading-[150%] text-black/60">Prod. performance monitoring</p>
           </div>
         </div>
-        <div class="h-6 w-px bg-gray-200/80" />
+        <div class="h-6 w-px bg-gray-300/70" />
         <DigitalClock />
       </div>
 
@@ -175,7 +175,7 @@ const handleFilterDate = async (value: string | undefined) => {
           </div>
           <span class="text-xs">Connected <span class="font-bold">SSE</span> </span>
         </div>
-        <div class="h-4 w-px bg-gray-200/80" />
+        <div class="h-4 w-px bg-gray-300/70" />
         <Filter
           :is-loading="false"
           field-display="Shift"
@@ -197,20 +197,17 @@ const handleFilterDate = async (value: string | undefined) => {
             <IconCalendar class="size-4! text-white" filled />
           </template>
         </FilterDate>
-        <div class="h-4 w-px bg-gray-200/80" />
+        <div class="h-4 w-px bg-gray-300/70" />
         <DashboardSetting />
       </div>
     </div>
 
     <!-- General stats -->
-    <div class="relative mt-2 grid grid-cols-16 gap-4 px-4">
-      <div class="col-span-5 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
+    <div class="relative mt-2 grid grid-cols-16 gap-2 px-2">
+      <div class="col-span-5 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2">
         <div class="flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
           <div class="h-4 w-px bg-blue-200" />
-          <span class="font-semibold text-blue-400 capitalize"
-            >General: {{ filterDate }} - {{ filterShift }}</span
-          >
         </div>
         <div class="relative grid grid-cols-2 gap-2">
           <StyleStats
@@ -263,7 +260,7 @@ const handleFilterDate = async (value: string | undefined) => {
         </div>
       </div>
 
-      <div class="col-span-7 flex flex-col gap-2 rounded-xl border border-white bg-gray-50 p-2">
+      <div class="col-span-7 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2">
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Output Yield</p>
           <div class="h-4 w-px bg-blue-200" />
@@ -276,7 +273,7 @@ const handleFilterDate = async (value: string | undefined) => {
         </div>
       </div>
 
-      <div class="col-span-4 flex flex-col gap-2 rounded-xl border border-white bg-gray-50">
+      <div class="col-span-4 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white">
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Line Report</p>
           <div class="h-4 w-px bg-blue-200" />
@@ -290,7 +287,7 @@ const handleFilterDate = async (value: string | undefined) => {
       </div>
     </div>
 
-    <div class="mx-4 mt-4 rounded-xl border border-white bg-gray-50 p-2">
+    <div class="mx-2 mt-2 rounded-2xl border border-gray-300 bg-white p-2">
       <div class="flex items-center gap-2.5 p-2">
         <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
         <div class="h-4 w-px bg-blue-200" />

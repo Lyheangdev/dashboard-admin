@@ -10,7 +10,7 @@ defineProps<Props>();
 
 <template>
   <div
-    class="relative col-span-1 flex items-center justify-between overflow-hidden rounded-2xl border border-gray-200/70 bg-white py-4 pr-3 pl-5"
+    class="relative col-span-1 drop-shadow-xl flex items-center justify-between overflow-hidden rounded-2xl border border-gray-200 bg-white py-4 pr-3 pl-5"
   >
     <div class="z-10 flex flex-col gap-1.5">
       <div
