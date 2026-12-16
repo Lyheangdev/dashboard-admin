@@ -89,15 +89,23 @@ onMounted(() => {
    */
   if (defaultProcess.value && defaultProcess.value == -1) {
     scheduleIntervalAnimation();
+  } else {
+    (async () => {
+      const process_id = defaultProcess.value;
+      const activeProcess = (lineOutput.processes || []).find((p) => p?.id == process_id) ?? null;
+      lineOutput.setActiveProcess(activeProcess);
+      await lineOutput.fetchLineOutputs();
+    })();
   }
 
   /**
    * @description: This run only run message get send by others component, event publish from Dashboard setting
    */
-  onMessage((data) => {
+  onMessage(async (data) => {
     if (data != -1) {
       window.clearInterval(autoSlideInterval);
     } else if (data == -1) {
+      await lineOutput.fetchLineOutputs();
       scheduleIntervalAnimation();
     }
   });
