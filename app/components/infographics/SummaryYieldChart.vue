@@ -109,6 +109,7 @@ const chartOptions = computed<Options>(() => ({
       dataLabels: {
         enabled: true,
         format: '{y:.2f}%',
+        distance: 10,
         style: {
           color: '#fff',
           textOutline: 'none',
