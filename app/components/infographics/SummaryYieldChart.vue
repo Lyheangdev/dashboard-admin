@@ -11,6 +11,8 @@ const chartOptions = computed<Options>(() => ({
     className: 'rounded-xl!',
     backgroundColor: 'transparent',
     height: 380,
+    spacingBottom: 10,
+    spacingTop: 10,
   },
 
   title: {
@@ -107,12 +109,15 @@ const chartOptions = computed<Options>(() => ({
       dataLabels: {
         enabled: true,
         format: '{y:.2f}%',
+        distance: 10,
         style: {
+          color: '#ffffff',
           textOutline: 'none',
           fontSize: '0.60rem',
+          fontWeight: '600',
         },
       },
-      groupPadding: 0.05,
+      groupPadding: 0.02,
     },
   },
 
@@ -121,12 +126,16 @@ const chartOptions = computed<Options>(() => ({
       type: 'bar',
       name: 'Day Shift',
       color: '#2b7fff',
+      borderWidth: 1,
+      borderColor: '#155dfc',
       data: [...(summaryYield.day_shift_yeilds ?? [])],
     },
     {
       type: 'bar',
       name: 'Night Shift',
-      color: '#8ec5ff',
+      color: '#51a2ff',
+      borderWidth: 1,
+      borderColor: '#51a2ff',
       data: [...(summaryYield.night_shift_yields ?? [])],
     },
   ],
@@ -139,6 +148,7 @@ const chartOptions = computed<Options>(() => ({
 
 <template>
   <ClientOnly>
+    <p class="text-blue-"></p>
     <NuxtHighChart :options="chartOptions" />
   </ClientOnly>
 </template>

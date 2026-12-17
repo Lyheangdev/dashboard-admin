@@ -8,7 +8,7 @@ export const prodStatusOptions = [
 ];
 
 export const lineStatusOptions = [
-  { label: 'Uptime', value: ELINE_STATUS.UPTIME },
+  { label: 'Ready to go', value: ELINE_STATUS.UPTIME },
   { label: 'Running', value: ELINE_STATUS.RUNNING },
   { label: 'Stopped', value: ELINE_STATUS.UPTIME },
   { label: 'Downtime', value: ELINE_STATUS.DOWNTIME },
@@ -45,6 +45,6 @@ export const getLineStatus = (status: string) => {
 
     default:
     case ELINE_STATUS.UPTIME:
-      return 'Ready to Run';
+      return 'Ready to go';
   }
 };
