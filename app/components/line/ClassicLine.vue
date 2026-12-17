@@ -173,7 +173,7 @@ const output = computed(() => {
             <p class="font-bold text-white">{{ lineName }}</p>
             <div class="flex gap-1.5 text-xs">
               <p class="rounded-md bg-white px-1.5 py-0.75 text-[10px]">Run QTY</p>
-              <p class="font-medium text-white">145</p>
+              <p class="font-medium text-white">{{ output?.joborder?.qty || 0 }}</p>
             </div>
           </div>
         </div>
