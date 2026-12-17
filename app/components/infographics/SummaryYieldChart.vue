@@ -110,7 +110,7 @@ const chartOptions = computed<Options>(() => ({
         enabled: true,
         format: '{y:.2f}%',
         style: {
-          color: '#ffffff',
+          color: '#fff',
           textOutline: 'none',
           fontSize: '0.60rem',
           fontWeight: '600',
