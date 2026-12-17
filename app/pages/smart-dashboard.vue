@@ -158,7 +158,7 @@ const handleFilterDate = async (value: string | undefined) => {
       <div class="flex items-center justify-between gap-1.5">
         <button
           @click.stop="handleNavPrev"
-          class="bg-gray-200 group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
+          class="group/chevron-right duration-300f cursor-pointer rounded-full bg-gray-200 p-2 transition-colors hover:bg-blue-400"
         >
           <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
         </button>
@@ -167,7 +167,7 @@ const handleFilterDate = async (value: string | undefined) => {
         }}</span>
         <button
           @click.stop="handleNavNext"
-          class="bg-gray-200 group/chevron-right cursor-pointer rounded-full p-2 transition-colors duration-300 hover:bg-blue-400"
+          class="group/chevron-right cursor-pointer rounded-full bg-gray-200 p-2 transition-colors duration-300 hover:bg-blue-400"
         >
           <IconChevronRight
             class="size-4! text-gray-700 group-hover/chevron-right:text-white!"
@@ -215,7 +215,7 @@ const handleFilterDate = async (value: string | undefined) => {
       <div class="col-span-5 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2">
         <div class="flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
-          <div class="h-4 w-px bg-blue-200" />
+          <div class="h-4 w-0.5 rounded-full bg-blue-400" />
           <span class="font-semibold text-blue-400 capitalize">General</span>
         </div>
         <div class="relative grid grid-cols-2 gap-2">
@@ -272,7 +272,7 @@ const handleFilterDate = async (value: string | undefined) => {
       <div class="col-span-7 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2">
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Output Yield</p>
-          <div class="h-4 w-px bg-blue-200" />
+          <div class="h-4 w-0.5 rounded-full bg-blue-400" />
           <span class="font-semibold text-blue-400 capitalize">{{
             lineOutput?.activeProcess?.process
           }}</span>
@@ -285,7 +285,7 @@ const handleFilterDate = async (value: string | undefined) => {
       <div class="col-span-4 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white">
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Line Report</p>
-          <div class="h-4 w-px bg-blue-200" />
+          <div class="h-4 w-0.5 rounded-full bg-blue-400" />
           <span class="font-semibold text-blue-400 capitalize">{{
             lineOutput?.activeProcess?.process
           }}</span>
@@ -299,7 +299,7 @@ const handleFilterDate = async (value: string | undefined) => {
     <div class="mx-2 mt-2 rounded-2xl border border-gray-300 bg-white p-2">
       <div class="flex items-center gap-2.5 p-2">
         <p class="text-[15px] font-medium text-gray-600">Today Production lines</p>
-        <div class="h-4 w-px bg-blue-200" />
+        <div class="h-4 w-0.5 rounded-full bg-blue-400" />
         <span class="font-semibold text-blue-400 capitalize">{{
           lineOutput?.activeProcess?.process
         }}</span>
