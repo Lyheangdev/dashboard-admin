@@ -65,7 +65,7 @@ const isIconSlot = !!slot?.icon;
       :class="{ 'pointer-events-none! cursor-not-allowed!': Boolean(isLoading) }"
     >
       <div
-        class="bg-primary flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 px-1.75 py-1.25"
+        class="bg-gray-200/90 flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 px-1.75 py-1.25"
       >
         <div class="flex size-6 items-center justify-center rounded-md bg-blue-400">
           <template v-if="isIconSlot">

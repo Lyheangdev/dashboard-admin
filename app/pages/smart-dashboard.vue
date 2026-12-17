@@ -141,7 +141,7 @@ const handleFilterDate = async (value: string | undefined) => {
   <div class="relative h-screen w-screen scrollbar-thin overflow-y-auto bg-gray-200">
     <!-- Header -->
     <div
-      class="flex items-center justify-between border-b border-b-gray-300 bg-white bg-linear-180 px-4 py-0.5"
+      class="flex items-center justify-between border-b border-b-gray-300 bg-white bg-linear-180 px-4 py-2.5"
     >
       <div class="flex items-center gap-2.5">
         <div class="flex items-center gap-4 pt-2 pb-1">
@@ -158,7 +158,7 @@ const handleFilterDate = async (value: string | undefined) => {
       <div class="flex items-center justify-between gap-1.5">
         <button
           @click.stop="handleNavPrev"
-          class="bg-primary group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
+          class="bg-gray-200 group/chevron-right duration-300f cursor-pointer rounded-full p-2 transition-colors hover:bg-blue-400"
         >
           <IconChevronLeft class="size-4! group-hover/chevron-right:text-white!" filled />
         </button>
@@ -167,7 +167,7 @@ const handleFilterDate = async (value: string | undefined) => {
         }}</span>
         <button
           @click.stop="handleNavNext"
-          class="bg-primary group/chevron-right cursor-pointer rounded-full p-2 transition-colors duration-300 hover:bg-blue-400"
+          class="bg-gray-200 group/chevron-right cursor-pointer rounded-full p-2 transition-colors duration-300 hover:bg-blue-400"
         >
           <IconChevronRight
             class="size-4! text-gray-700 group-hover/chevron-right:text-white!"
@@ -177,7 +177,7 @@ const handleFilterDate = async (value: string | undefined) => {
       </div>
 
       <div class="flex items-center gap-2">
-        <div class="flex items-center gap-2.5 rounded-lg bg-black/5 px-3 py-2">
+        <div class="flex items-center gap-2.5 rounded-lg bg-black/10 px-3 py-2">
           <div class="flex size-2.5 items-center justify-center rounded-full bg-green-500">
             <div class="size-2.5 animate-ping rounded-full bg-green-400" />
           </div>
