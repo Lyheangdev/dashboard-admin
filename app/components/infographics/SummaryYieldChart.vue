@@ -125,17 +125,16 @@ const chartOptions = computed<Options>(() => ({
     {
       type: 'bar',
       name: 'Day Shift',
-      color: '#2b7fff',
-      borderWidth: 1,
-      borderColor: '#155dfc',
+      color: '#51a2ff',
+      borderRadius: 50,
       data: [...(summaryYield.day_shift_yeilds ?? [])],
     },
     {
       type: 'bar',
       name: 'Night Shift',
-      color: '#51a2ff',
-      borderWidth: 1,
-      borderColor: '#51a2ff',
+      color: '#155dfc',
+
+      borderRadius: 50,
       data: [...(summaryYield.night_shift_yields ?? [])],
     },
   ],
@@ -148,7 +147,6 @@ const chartOptions = computed<Options>(() => ({
 
 <template>
   <ClientOnly>
-    <p class="text-blue-"></p>
     <NuxtHighChart :options="chartOptions" />
   </ClientOnly>
 </template>

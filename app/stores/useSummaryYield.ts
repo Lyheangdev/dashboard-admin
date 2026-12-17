@@ -17,12 +17,12 @@ export const useSummaryStore = defineStore('summary-yield', {
     day_shift_yeilds: (state) =>
       (state.summary_yield_day_shift || []).map((x) => ({
         y: parseFloat(x.overall_yield),
-        color: '#2b7fff',
+        color: '#51a2ff',
       })),
     night_shift_yields: (state) =>
       (state.summary_yield_night_shift || []).map((y) => ({
         y: parseFloat(y.overall_yield),
-        color: '#8ec5ff',
+        color: '#155dfc',
       })),
   },
   actions: {
