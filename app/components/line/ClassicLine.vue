@@ -59,7 +59,7 @@ const output = computed(() => {
 
 <template>
   <div
-    class="relative rounded-xl border-2 bg-white pb-4 drop-shadow-2xl"
+    class="relative rounded-2xl border-2 bg-white pb-4 drop-shadow-2xl"
     :class="[
       {
         'border-green-400': status == ELINE_STATUS.RUNNING,
@@ -70,42 +70,10 @@ const output = computed(() => {
       },
     ]"
   >
-    <div class="flex items-center justify-between px-2 pt-1 pb-2">
-      <div class="flex items-center gap-1.5 text-sm">
-        <MiniCircleProgressBar
-          :percent="parseFloat(output?.output_yield as never) || 0"
-          :size="50"
-          :color="colors"
-        >
-          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-            <span class="text-[10px] text-gray-500">Yield</span>
-          </div>
-        </MiniCircleProgressBar>
-        <p class="text-base font-medium text-gray-600">
-          {{ output ? output?.output_yield : Number(0).toFixed(1) }}%
-        </p>
-      </div>
-      <div class="flex items-center gap-2">
-        <div class="flex items-center gap-1 text-sm">
-          <p class="font-semibold">UPH</p>
-          <p>{{ output ? output?.joborder?.qty : 0 }}</p>
-        </div>
-        <div class="h-3 w-px bg-gray-300/80" />
-        <div class="flex items-center gap-1 text-sm">
-          <p class="font-semibold">OR</p>
-          <p>
-            {{ output ? Number(output?.operation_ratio || 0).toFixed(1) : Number(0).toFixed(1) }}%
-          </p>
-        </div>
-      </div>
-    </div>
-
-    <div class="h-px w-full bg-gray-100" />
-
-    <div class="mt-1 flex items-center justify-between px-2 pt-2 pb-3">
+    <div class="flex items-center justify-between px-2 pt-2 pb-2">
       <div class="flex items-center gap-1.5">
         <p
-          class="rounded-sm px-1.5 py-0.5 text-xs font-medium text-white"
+          class="rounded-md px-1.5 py-0.5 text-xs font-medium text-white"
           :class="[
             {
               'bg-green-500': status == ELINE_STATUS.RUNNING,
@@ -116,13 +84,14 @@ const output = computed(() => {
             },
           ]"
         >
-          PJO:
+          PJO
         </p>
         <p class="text-xs">{{ output ? output?.project?.name : 'N/A' }}</p>
       </div>
       <div class="flex items-center gap-1.5">
+        <p class="text-xs">{{ output ? output?.workorder?.code : 'N/A' }}</p>
         <p
-          class="rounded-sm px-1.5 py-0.5 text-xs font-medium text-white"
+          class="rounded-md px-1.5 py-0.5 text-xs font-medium text-white"
           :class="[
             {
               'bg-green-500': status == ELINE_STATUS.RUNNING,
@@ -133,34 +102,79 @@ const output = computed(() => {
             },
           ]"
         >
-          WO:
+          WO
         </p>
-        <p class="text-xs">{{ output ? output?.workorder?.code : 'N/A' }}</p>
       </div>
     </div>
 
-    <div class="relative px-2">
+    <div
+      class="h-px w-full"
+      :class="[
+        {
+          'bg-green-400': status == ELINE_STATUS.RUNNING,
+          'bg-amber-400': status == ELINE_STATUS.MAINTENANCE,
+          'bg-red-400': status == ELINE_STATUS.DOWNTIME,
+          'bg-blue-400': status == ELINE_STATUS.UPTIME,
+          'bg-gray-400': status == ELINE_STATUS.STOPPED,
+        },
+      ]"
+    />
+
+    <div class="relative mt-2.5 flex flex-col px-2">
+      <div class="flex justify-between px-1.5">
+        <div class="flex items-center gap-1.5 text-sm">
+          <MiniCircleProgressBar
+            :percent="parseFloat(output?.output_yield as never) || 0"
+            :size="50"
+            :color="colors"
+          >
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+              <span class="text-[10px] text-gray-600">Yield</span>
+            </div>
+          </MiniCircleProgressBar>
+          <p class="text-base font-medium text-gray-600">
+            {{ output ? output?.output_yield : Number(0).toFixed(1) }}%
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2">
+            <p class="font-semibold">UPH</p>
+            <p>{{ output ? output?.joborder?.qty : 0 }}</p>
+          </div>
+          <div class="h-3 w-px bg-gray-300/80" />
+          <div class="flex items-center gap-1">
+            <p class="font-semibold">OR</p>
+            <p>
+              {{ output ? Number(output?.operation_ratio || 0).toFixed(1) : Number(0).toFixed(1) }}%
+            </p>
+          </div>
+        </div>
+      </div>
+
       <div
-        class="relative rounded-xl bg-linear-to-r px-2 py-2"
+        class="relative mt-3 rounded-xl bg-linear-to-r px-2 py-2.5"
         :class="[
           {
-            'from-green-500 to-green-100': status == ELINE_STATUS.RUNNING,
-            'from-amber-500 to-amber-100': status == ELINE_STATUS.MAINTENANCE,
-            'from-red-500 to-red-100': status == ELINE_STATUS.DOWNTIME,
-            'from-blue-500 to-blue-100': status == ELINE_STATUS.UPTIME,
-            'from-gray-500 to-gray-100': status == ELINE_STATUS.STOPPED,
+            'from-green-500 to-green-200': status == ELINE_STATUS.RUNNING,
+            'from-amber-500 to-amber-200': status == ELINE_STATUS.MAINTENANCE,
+            'from-red-500 to-red-200': status == ELINE_STATUS.DOWNTIME,
+            'from-blue-500 to-blue-200': status == ELINE_STATUS.UPTIME,
+            'from-gray-500 to-gray-200': status == ELINE_STATUS.STOPPED,
           },
         ]"
       >
         <div class="flex items-center gap-1.5">
-          <div class="relative rounded-lg bg-white/20 p-2">
-            <IconLine class="size-6! text-gray-100" filled />
+          <div class="relative w-fit rounded-xl bg-white/20 p-3">
+            <IconLine class="size-6! text-white" filled />
           </div>
+
           <div>
-            <p class="text-sm font-bold text-white">{{ lineName }}</p>
-            <p class="text-[11px] text-gray-50">
-              <span class="font-bold">JO: </span>{{ output ? output?.joborder?.qty : 'N/A' }}
-            </p>
+            <p class="font-bold text-white">{{ lineName }}</p>
+            <div class="flex gap-1.5 text-xs">
+              <p class="rounded-md bg-white px-1.5 py-0.75 text-[10px]">Run QTY</p>
+              <p class="font-medium text-white">145</p>
+            </div>
           </div>
         </div>
         <div
@@ -201,11 +215,11 @@ const output = computed(() => {
         class="mx-auto flex w-[90%] items-center justify-between rounded-b-lg px-2 py-1.5"
         :class="[
           {
-            'bg-green-100': status == ELINE_STATUS.RUNNING,
-            'bg-amber-100': status == ELINE_STATUS.MAINTENANCE,
-            'bg-red-100': status == ELINE_STATUS.DOWNTIME,
-            'bg-blue-100': status == ELINE_STATUS.UPTIME,
-            'bg-gray-100': status == ELINE_STATUS.STOPPED,
+            'bg-green-200': status == ELINE_STATUS.RUNNING,
+            'bg-amber-200': status == ELINE_STATUS.MAINTENANCE,
+            'bg-red-200': status == ELINE_STATUS.DOWNTIME,
+            'bg-blue-200': status == ELINE_STATUS.UPTIME,
+            'bg-gray-200': status == ELINE_STATUS.STOPPED,
           },
         ]"
       >
@@ -229,6 +243,13 @@ const output = computed(() => {
         <p class="text-[11px] text-gray-700">
           {{ output ? formatUtc(output?.created_at || '', 'technical') : 'N/A' }}
         </p>
+      </div>
+
+      <div class="mx-auto mt-3 flex gap-1.5 text-xs text-gray-600">
+        <span class="font-semibold">Output from</span>
+        <p>{{ output?.start_datetime ? getTime(output?.start_datetime || '') : 'N/A' }}</p>
+        <span>-</span>
+        <p>{{ output?.end_datetime ? getTime(output?.end_datetime || '') : 'N/A' }}</p>
       </div>
     </div>
   </div>

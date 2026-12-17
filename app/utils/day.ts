@@ -2,6 +2,9 @@ import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { ESHIFT } from '~/shared/utils/shift.enum';
 
+import utc from 'dayjs/plugin/utc';
+
+dayjs.extend(utc);
 dayjs.extend(relativeTime);
 
 export const getToday = () => dayjs().format('dddd, MMM DD, YYYY');
@@ -24,6 +27,10 @@ export const getSystemDetermineShift = () => {
 export const formatUtcDate = (date: string): string => {
   const d = dayjs(date);
   return d.format('YYYY-MM-DD');
+};
+
+export const getTime = (dt: string) => {
+  return dayjs(dt).utcOffset(7).format('hh:mm A');
 };
 
 export const formatUtc = (
