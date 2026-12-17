@@ -59,7 +59,7 @@ const output = computed(() => {
 
 <template>
   <div
-    class="relative rounded-xl border-2 bg-white pb-4"
+    class="relative rounded-xl border-2 bg-white pb-4 drop-shadow-2xl"
     :class="[
       {
         'border-green-400': status == ELINE_STATUS.RUNNING,
