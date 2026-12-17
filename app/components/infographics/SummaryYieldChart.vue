@@ -109,7 +109,6 @@ const chartOptions = computed<Options>(() => ({
       dataLabels: {
         enabled: true,
         format: '{y:.2f}%',
-        distance: 10,
         style: {
           color: '#ffffff',
           textOutline: 'none',
@@ -126,15 +125,12 @@ const chartOptions = computed<Options>(() => ({
       type: 'bar',
       name: 'Day Shift',
       color: '#51a2ff',
-      borderRadius: 50,
       data: [...(summaryYield.day_shift_yeilds ?? [])],
     },
     {
       type: 'bar',
       name: 'Night Shift',
       color: '#155dfc',
-
-      borderRadius: 50,
       data: [...(summaryYield.night_shift_yields ?? [])],
     },
   ],
