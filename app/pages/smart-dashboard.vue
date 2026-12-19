@@ -147,7 +147,7 @@ const handleFilterDate = async (value: string | undefined) => {
         <div class="flex items-center gap-4 pt-2 pb-1">
           <IconLogo class="mb-2! h-10.25! w-12.25!" filled />
           <div class="flex flex-col gap-0.5">
-            <h2 class="text-lg leading-[100%] font-bold uppercase">Smart Dashboard</h2>
+            <h2 class="text-lg leading-[100%] font-bold uppercase">Production Smart Dashboard</h2>
             <p class="text-xs leading-[150%] text-black/60">Prod. performance monitoring</p>
           </div>
         </div>
@@ -212,7 +212,9 @@ const handleFilterDate = async (value: string | undefined) => {
 
     <!-- General stats -->
     <div class="relative mt-2 grid grid-cols-16 gap-2 px-2">
-      <div class="col-span-5 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2 drop-shadow-xl">
+      <div
+        class="col-span-5 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2 drop-shadow-xl"
+      >
         <div class="flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Summary Overview</p>
           <div class="h-4 w-0.5 rounded-full bg-blue-400" />
@@ -269,7 +271,9 @@ const handleFilterDate = async (value: string | undefined) => {
         </div>
       </div>
 
-      <div class="col-span-7 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2 drop-shadow-xl">
+      <div
+        class="col-span-7 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white p-2 drop-shadow-xl"
+      >
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Output Yield</p>
           <div class="h-4 w-0.5 rounded-full bg-blue-400" />
@@ -282,7 +286,9 @@ const handleFilterDate = async (value: string | undefined) => {
         </div>
       </div>
 
-      <div class="col-span-4 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white drop-shadow-xl">
+      <div
+        class="col-span-4 flex flex-col gap-2 rounded-2xl border border-gray-300 bg-white drop-shadow-xl"
+      >
         <div class="ml-2 flex items-center gap-2.5 p-2">
           <p class="text-[15px] font-medium text-gray-600">Today Line Report</p>
           <div class="h-4 w-0.5 rounded-full bg-blue-400" />
