@@ -149,9 +149,7 @@ const handleFilterDate = async (value: string | undefined) => {
         <div class="flex items-center gap-4 pt-2 pb-1">
           <IconLogo class="mb-2! h-10.25! w-12.25!" filled />
           <div class="flex flex-col gap-0.5">
-            <h2 class="text-lg leading-[100%] font-bold uppercase">
-              Prod. Smart Dashboard {{ getSystemDetermineShift() }}
-            </h2>
+            <h2 class="text-lg leading-[100%] font-bold uppercase">Prod. Smart Dashboard</h2>
             <p class="text-sm leading-[150%] text-black/50">Prod. performance monitoring</p>
           </div>
         </div>
@@ -314,30 +312,32 @@ const handleFilterDate = async (value: string | undefined) => {
           lineOutput?.activeProcess?.process
         }}</span>
       </div>
-      <Transition name="fade" mode="out-in">
-        <div
-          :key="`${lineOutput.activeProcess?.process}`"
-          class="relative mt-2 grid grid-cols-4 gap-3"
-        >
-          <template v-if="!!sortedLines?.length">
-            <ClassicLine
-              v-for="line in sortedLines"
-              :key="`${line.line_id}`"
-              :line-process-id="line?.line_id"
-              :status="`${line?.line_status}`"
-              :line-name="`${line?.process_name} ${line?.line_name}`"
-            />
-          </template>
-          <template v-else>
-            <div class="col-span-4 grid grid-cols-4 gap-3">
-              <EmpyLine class="py-16" />
-              <EmpyLine class="py-16" />
-              <EmpyLine class="py-16" />
-              <EmpyLine class="py-16" />
-            </div>
-          </template>
-        </div>
-      </Transition>
+      <ClientOnly>
+        <Transition name="fade" mode="out-in">
+          <div
+            :key="`${lineOutput.activeProcess?.process}`"
+            class="relative mt-2 grid grid-cols-4 gap-3"
+          >
+            <template v-if="!!sortedLines?.length">
+              <ClassicLine
+                v-for="line in sortedLines"
+                :key="`${line.line_id}`"
+                :line-process-id="line?.line_id"
+                :status="`${line?.line_status}`"
+                :line-name="`${line?.process_name} ${line?.line_name}`"
+              />
+            </template>
+            <template v-else>
+              <div class="col-span-4 grid grid-cols-4 gap-3">
+                <EmpyLine class="py-16" />
+                <EmpyLine class="py-16" />
+                <EmpyLine class="py-16" />
+                <EmpyLine class="py-16" />
+              </div>
+            </template>
+          </div>
+        </Transition>
+      </ClientOnly>
     </div>
   </div>
 </template>
