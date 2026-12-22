@@ -52,7 +52,7 @@ export const useLineOutputStore = defineStore('lines-outputs', {
       const shift = Boolean(filter_shift) ? filter_shift : getSystemDetermineShift();
 
       console.log('------------ fetch output line -------------');
-      console.log('shift:', shift);
+      console.log('shift:', `${shift} : ${getSystemDetermineShift()}`);
 
       const process_id = this.activeProcess?.id;
       if (!process_id) return;
