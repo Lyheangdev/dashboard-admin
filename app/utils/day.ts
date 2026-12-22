@@ -13,15 +13,18 @@ export const getIsoDate = (): string => {
   return dayjs().format('YYYY-MM-DD');
 };
 
+const DAY_SHIFT = parseInt(ESHIFT.DAY_SHIFT);
+const NIGHT_SHIFT = parseInt(ESHIFT.NIGHT_SHIFT);
+
 export const getSystemDetermineShift = () => {
   const currentTime = new Date();
   const currentHour = currentTime.getHours();
 
-  const DAY_SHIFT = parseInt(ESHIFT.DAY_SHIFT);
-  const NIGHT_SHIFT = parseInt(ESHIFT.NIGHT_SHIFT);
-
-  if (currentHour >= 8 && currentHour < 20) return DAY_SHIFT;
-  return NIGHT_SHIFT;
+  if (currentHour <= 8 || currentHour > 20) {
+    return NIGHT_SHIFT;
+  }
+  
+  return DAY_SHIFT;
 };
 
 export const formatUtcDate = (date: string): string => {

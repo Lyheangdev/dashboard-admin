@@ -8,7 +8,6 @@ import type {
   IProcess,
 } from '~/shared/types/api.interface';
 import { EPROD_STATUS } from '~/shared/utils/prod-status.enum';
-import type { ESHIFT } from '~/shared/utils/shift.enum';
 
 interface ILines {
   isFetchingGeneralStats: boolean;
@@ -49,8 +48,8 @@ export const useLineOutputStore = defineStore('lines-outputs', {
     },
     async fetchLineOutputs(date?: string, filter_shift?: number) {
       const { $url } = useApiUrlBuilder();
-      const today = date ? date : getIsoDate();
-      const shift = filter_shift ? filter_shift : getSystemDetermineShift();
+      const today = Boolean(date) ? date : getIsoDate();
+      const shift = Boolean(filter_shift) ? filter_shift : getSystemDetermineShift();
 
       const process_id = this.activeProcess?.id;
       if (!process_id) return;

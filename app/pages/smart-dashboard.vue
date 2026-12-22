@@ -149,7 +149,9 @@ const handleFilterDate = async (value: string | undefined) => {
         <div class="flex items-center gap-4 pt-2 pb-1">
           <IconLogo class="mb-2! h-10.25! w-12.25!" filled />
           <div class="flex flex-col gap-0.5">
-            <h2 class="text-lg leading-[100%] font-bold uppercase">Prod. Smart Dashboard {{ getSystemDetermineShift() }}</h2>
+            <h2 class="text-lg leading-[100%] font-bold uppercase">
+              Prod. Smart Dashboard {{ getSystemDetermineShift() }}
+            </h2>
             <p class="text-sm leading-[150%] text-black/50">Prod. performance monitoring</p>
           </div>
         </div>
