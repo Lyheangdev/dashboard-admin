@@ -312,32 +312,31 @@ const handleFilterDate = async (value: string | undefined) => {
           lineOutput?.activeProcess?.process
         }}</span>
       </div>
-      <ClientOnly>
-        <Transition name="fade" mode="out-in">
-          <div
-            :key="`${lineOutput.activeProcess?.process}`"
-            class="relative mt-2 grid grid-cols-4 gap-3"
-          >
-            <template v-if="!!sortedLines?.length">
-              <ClassicLine
-                v-for="line in sortedLines"
-                :key="`${line.line_id}`"
-                :line-process-id="line?.line_id"
-                :status="`${line?.line_status}`"
-                :line-name="`${line?.process_name} ${line?.line_name}`"
-              />
-            </template>
-            <template v-else>
-              <div class="col-span-4 grid grid-cols-4 gap-3">
-                <EmpyLine class="py-16" />
-                <EmpyLine class="py-16" />
-                <EmpyLine class="py-16" />
-                <EmpyLine class="py-16" />
-              </div>
-            </template>
-          </div>
-        </Transition>
-      </ClientOnly>
+
+      <Transition name="fade" mode="out-in">
+        <div
+          :key="`${lineOutput.activeProcess?.process}`"
+          class="relative mt-2 grid grid-cols-4 gap-3"
+        >
+          <template v-if="!!sortedLines?.length">
+            <ClassicLine
+              v-for="line in sortedLines"
+              :key="`${line.line_id}`"
+              :line-process-id="line?.line_id"
+              :status="`${line?.line_status}`"
+              :line-name="`${line?.process_name} ${line?.line_name}`"
+            />
+          </template>
+          <template v-else>
+            <div class="col-span-4 grid grid-cols-4 gap-3">
+              <EmpyLine class="py-16" />
+              <EmpyLine class="py-16" />
+              <EmpyLine class="py-16" />
+              <EmpyLine class="py-16" />
+            </div>
+          </template>
+        </div>
+      </Transition>
     </div>
   </div>
 </template>
