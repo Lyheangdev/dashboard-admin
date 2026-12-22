@@ -18,6 +18,9 @@ export default defineNuxtConfig({
   },
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      allowedHosts: true
+    }
   },
   modules: ['@nuxt/image', 'nuxt-svgo', '@nuxt/fonts', '@pinia/nuxt'],
   pinia: {
