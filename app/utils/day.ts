@@ -1,30 +1,25 @@
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { ESHIFT } from '~/shared/utils/shift.enum';
+import timezone from 'dayjs/plugin/timezone';
 
 import utc from 'dayjs/plugin/utc';
 
 dayjs.extend(utc);
+dayjs.extend(timezone);
 dayjs.extend(relativeTime);
 
-export const getToday = () => dayjs().format('dddd, MMM DD, YYYY');
-
-export const getIsoDate = (): string => {
-  return dayjs().format('YYYY-MM-DD');
-};
-
+const SYSTEM_TIMEZONE = 'Asia/Phnom_Penh';
 const DAY_SHIFT = parseInt(ESHIFT.DAY_SHIFT);
 const NIGHT_SHIFT = parseInt(ESHIFT.NIGHT_SHIFT);
 
-export const getSystemDetermineShift = () => {
-  const currentTime = new Date();
-  const currentHour = currentTime.getHours();
+export const getToday = () => dayjs().tz(SYSTEM_TIMEZONE).format('dddd, MMM DD, YYYY');
 
-  if (currentHour <= 8 || currentHour > 20) {
-    return NIGHT_SHIFT;
-  }
-  
-  return DAY_SHIFT;
+export const getIsoDate = (): string => dayjs().tz(SYSTEM_TIMEZONE).format('YYYY-MM-DD');
+
+export const getSystemDetermineShift = (): number => {
+  const currentHour = dayjs().tz(SYSTEM_TIMEZONE).hour();
+  return currentHour <= 8 || currentHour > 20 ? NIGHT_SHIFT : DAY_SHIFT;
 };
 
 export const formatUtcDate = (date: string): string => {
@@ -55,7 +50,7 @@ export const timeAgo = (dateUtc: string) => {
 
 // --- generate time slot
 export const generateTimeSlots = () => {
-  const date = dayjs().format('YYYY-MM-DD');
+  const date = dayjs().tz(SYSTEM_TIMEZONE).format('YYYY-MM-DD');
 
   const periods = [
     { start: 8, end: 17 },
@@ -64,7 +59,7 @@ export const generateTimeSlots = () => {
 
   return periods.flatMap(({ start, end }) =>
     Array.from({ length: end - start + 1 }, (_, i) => {
-      const startTime = dayjs(`${date} 00:00:00`).add(start + i, 'hour');
+      const startTime = dayjs.tz(`${date} 00:00:00`, SYSTEM_TIMEZONE).add(start + i, 'hour');
 
       return {
         label: startTime.format('HH:mm'),
