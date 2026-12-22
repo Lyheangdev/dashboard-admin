@@ -22,6 +22,8 @@ useHead({
   title: 'Realtime',
 });
 
+const runtimeConfig = useRuntimeConfig();
+
 const stats = useStatsStore();
 const lineOutput = useLineOutputStore();
 const summary = useSummaryStore();
@@ -74,7 +76,7 @@ const handleNavNext = async () => {
 
 // --- Autoslide
 let autoSlideInterval: ReturnType<typeof setInterval> | undefined = undefined;
-const animationInterval = 1000 * 15; //--- run every 15s
+const animationInterval = Number(runtimeConfig.public.slide_interval || 30) * 1000; //--- run every time defined
 
 const scheduleIntervalAnimation = () => {
   if (typeof window === 'undefined') return;

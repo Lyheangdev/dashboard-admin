@@ -39,6 +39,7 @@ export default defineNuxtConfig({
     public: {
       assetUrl: `${import.meta.env.NUXT_API_URL}`,
       apiBase: `${import.meta.env.NUXT_API_URL}/api/v1`,
+      slide_interval: import.meta.env.NUXT_SLIDE_INTERVAL ?? 30,
     },
   },
 });
