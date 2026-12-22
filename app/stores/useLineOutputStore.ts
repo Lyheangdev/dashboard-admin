@@ -8,6 +8,7 @@ import type {
   IProcess,
 } from '~/shared/types/api.interface';
 import { EPROD_STATUS } from '~/shared/utils/prod-status.enum';
+import { getCurrentHour } from '~/utils/day';
 
 interface ILines {
   isFetchingGeneralStats: boolean;
@@ -51,7 +52,8 @@ export const useLineOutputStore = defineStore('lines-outputs', {
       const today = Boolean(date) ? date : getIsoDate();
       const shift = Boolean(filter_shift) ? filter_shift : getSystemDetermineShift();
 
-      console.log(`shift: ${shift} : ${getSystemDetermineShift()}`)
+      console.log(`shift: ${shift} : ${getSystemDetermineShift()}`);
+      console.log(`hour: ${getCurrentHour()}`);
 
       const process_id = this.activeProcess?.id;
       if (!process_id) return;

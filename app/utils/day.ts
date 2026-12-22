@@ -17,6 +17,8 @@ export const getToday = () => dayjs().tz(SYSTEM_TIMEZONE).format('dddd, MMM DD, 
 
 export const getIsoDate = (): string => dayjs().tz(SYSTEM_TIMEZONE).format('YYYY-MM-DD');
 
+export const getCurrentHour = () => dayjs().tz(SYSTEM_TIMEZONE).hour();
+
 export const getSystemDetermineShift = (): number => {
   const currentHour = dayjs().tz(SYSTEM_TIMEZONE).hour();
   return currentHour <= 8 || currentHour > 20 ? NIGHT_SHIFT : DAY_SHIFT;
