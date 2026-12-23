@@ -47,7 +47,7 @@ export const useLineOutputStore = defineStore('lines-outputs', {
       this.activeProcess = null;
     },
     async fetchLineOutputs(date?: string, filter_shift?: number) {
-      const { $url } = useApiUrlBuilder();
+      const { $internalUrl } = useApiUrlBuilder();
       const today = Boolean(date) ? date : getIsoDate();
       const shift = Boolean(filter_shift) ? filter_shift : getSystemDetermineShift();
 
@@ -65,7 +65,7 @@ export const useLineOutputStore = defineStore('lines-outputs', {
          */
         const requestParams = `?process_id=${process_id}&today=${today}&shift=${shift}`;
         const response = await $fetch<IApiSingleResponse<ILinesOutputs>>(
-          $url(`/admin/config/lines-outputs${requestParams}`),
+          $internalUrl(`/admin/config/lines-outputs${requestParams}`),
           { credentials: 'include' },
         );
 

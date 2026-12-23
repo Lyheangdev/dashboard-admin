@@ -4,12 +4,15 @@ interface CustomFetchRequestOptions {
   server?: boolean;
 }
 
-export const useCustomFetch = <T>(uri: string, options: CustomFetchRequestOptions = {}) => {
+export const useCustomFetch = <T>(
+  uri: string,
+  options: CustomFetchRequestOptions = { server: true },
+) => {
   const auth = useAuthStore();
   const requestFetch = useRequestFetch();
-  const { $url } = useApiUrlBuilder();
+  const { $url, $internalUrl } = useApiUrlBuilder();
 
-  const result = useFetch<T>($url(uri), {
+  const result = useFetch<T>(Boolean(options?.server) ? $internalUrl(uri) : $url(uri), {
     $fetch: requestFetch,
     credentials: 'include',
     key: options?.key,

@@ -9,5 +9,9 @@ export const useApiUrlBuilder = () => {
     return `${runtimeConfig.public.apiBase}${uri}`;
   }
 
-  return { $url, baseApiUrl: `${runtimeConfig.public.apiBase}` };
+  function $internalUrl(uri: string): string {
+    return `${runtimeConfig.public.apiInternalBase}${uri}`;
+  }
+
+  return { $url, $internalUrl, baseApiUrl: `${runtimeConfig.public.apiBase}` };
 };

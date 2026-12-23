@@ -11,11 +11,11 @@ export default defineNuxtPlugin(async () => {
 
   //-- Acquire to check with backend if current user is literally expired
   if (import.meta.server && !isAuthenticated) {
+    const url = `${runtimeConfig.public.apiInternalBase}/auth/readme`;
     try {
-      const response = await requestFetch<IApiSingleResponse<IAuthUser>>(
-        `${runtimeConfig.public.apiBase}/auth/readme`,
-        { credentials: 'include' },
-      );
+      const response = await requestFetch<IApiSingleResponse<IAuthUser>>(url, {
+        credentials: 'include',
+      });
 
       if (!response?.status) throw new Error('Backend error!');
 

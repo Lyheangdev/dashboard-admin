@@ -41,11 +41,11 @@ export const useSummaryStore = defineStore('summary-yield', {
      */
     async fetchSummaryYields() {
       const summaryYield = useSummaryStore();
-      const { $url } = useApiUrlBuilder();
+      const { $internalUrl } = useApiUrlBuilder();
 
       try {
         const response = await $fetch<IApiSingleResponse<ISummaryTotalYield>>(
-          `${$url('/admin/config/summary-yields')}`,
+          `${$internalUrl('/admin/config/summary-yields')}`,
           { credentials: 'include' },
         );
 

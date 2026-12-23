@@ -30,9 +30,9 @@ const formState = reactive<{
   errorType: BannerType;
 }>({ loading: false, error: false, msg: '', errorType: 'success' });
 
+const { $url } = useApiUrlBuilder();
 const { setUser } = useAuthStore();
 const appConfig = useAppConfig();
-const runtimeConfig = useRuntimeConfig();
 
 const loginValidationSchema = toTypedSchema(
   z.object({
@@ -69,14 +69,11 @@ const onSubmit = handleSubmit(async (formData) => {
       return true;
     },
     tryBlockHandler: async () => {
-      const response = await $fetch<IApiSingleResponse<IAuthUser>>(
-        `${runtimeConfig.public.apiBase}/auth/login`,
-        {
-          method: 'POST',
-          body: { code: formData.code, password: formData.password },
-          credentials: 'include',
-        },
-      );
+      const response = await $fetch<IApiSingleResponse<IAuthUser>>($url('/auth/login'), {
+        method: 'POST',
+        body: { code: formData.code, password: formData.password },
+        credentials: 'include',
+      });
       if (!response?.status) throw new Error('Someting went wrong with client side, check env!');
       setUser({
         id: response?.data?.id,

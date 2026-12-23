@@ -10,11 +10,11 @@ export default defineNuxtPlugin(async () => {
    * @description: Fetch all process and set one process as active
    */
   if (import.meta.server) {
+    const url = `${runtimeConfig.public.apiInternalBase}/admin/config/processes`;
     try {
-      const response = await requestFetch<IApiSingleResponse<IProcess[]>>(
-        `${runtimeConfig.public.apiBase}/admin/config/processes`,
-        { credentials: 'include' },
-      );
+      const response = await requestFetch<IApiSingleResponse<IProcess[]>>(`${url}`, {
+        credentials: 'include',
+      });
 
       if (!response?.status) throw new Error('Backend error!');
 

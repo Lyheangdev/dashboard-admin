@@ -10,6 +10,8 @@ defineEmits<{
 }>();
 
 const runtimeConfig = useRuntimeConfig();
+
+const { $url } = useApiUrlBuilder();
 const { clearnAuth, clearSseStatus } = useAuthStore();
 
 const isLoading = ref(false);
@@ -19,10 +21,9 @@ const handleLogout = async () => {
   writeAsyncWrapper({
     tryBlockHandler: async () => {
       isLoading.value = true;
-      const response = await $fetch<IApiSingleResponse<IAuthUser>>(
-        `${runtimeConfig.public.apiBase}/auth/logout`,
-        { credentials: 'include' },
-      );
+      const response = await $fetch<IApiSingleResponse<IAuthUser>>(`${$url('/auth/logout')}`, {
+        credentials: 'include',
+      });
       if (!response?.status) throw new Error('Backend Error!');
       clearSseStatus();
       clearnAuth();

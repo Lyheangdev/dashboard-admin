@@ -19,8 +19,8 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
     server: {
-      allowedHosts: true
-    }
+      allowedHosts: true,
+    },
   },
   modules: ['@nuxt/image', 'nuxt-svgo', '@nuxt/fonts', '@pinia/nuxt'],
   pinia: {
@@ -42,6 +42,7 @@ export default defineNuxtConfig({
     public: {
       assetUrl: `${import.meta.env.NUXT_API_URL}`,
       apiBase: `${import.meta.env.NUXT_API_URL}/api/v1`,
+      apiInternalBase: `${import.meta.env.NUXT_INTERNAL_API_URL}/api/v1`,
       slide_interval: import.meta.env.NUXT_SLIDE_INTERVAL ?? 30,
     },
   },
