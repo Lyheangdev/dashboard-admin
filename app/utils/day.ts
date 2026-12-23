@@ -13,7 +13,7 @@ const SYSTEM_TIMEZONE = 'Asia/Phnom_Penh';
 const DAY_SHIFT = parseInt(ESHIFT.DAY_SHIFT);
 const NIGHT_SHIFT = parseInt(ESHIFT.NIGHT_SHIFT);
 
-export const getToday = () => dayjs().tz(SYSTEM_TIMEZONE).format('dddd, MMM DD, YYYY');
+export const getToday = () => dayjs().tz(SYSTEM_TIMEZONE).format('ddd, MMM DD, YYYY');
 
 export const getIsoDate = (): string => dayjs().tz(SYSTEM_TIMEZONE).format('YYYY-MM-DD');
 
