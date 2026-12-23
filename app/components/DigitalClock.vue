@@ -30,7 +30,7 @@ onBeforeUnmount(() => {
         <AnimateNumber
           :value="Number.parseInt(clock.hours)"
           :trend="+1"
-          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-400!"
+          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-500!"
           :enable-watch="true"
         />
 
@@ -38,7 +38,7 @@ onBeforeUnmount(() => {
         <AnimateNumber
           :value="Number.parseInt(clock.minutes)"
           :trend="+1"
-          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-400!"
+          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-500!"
           :enable-watch="true"
         />
 
@@ -47,7 +47,7 @@ onBeforeUnmount(() => {
         <AnimateNumber
           :value="Number.parseInt(clock.seconds)"
           :trend="+1"
-          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-400!"
+          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-500!"
           :enable-watch="true"
         />
       </div>
