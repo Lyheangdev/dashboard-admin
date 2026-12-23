@@ -19,13 +19,13 @@ export const useStatsStore = defineStore('stats', {
       this.generalStats = null;
     },
     async fetchStats() {
-      const { $internalUrl } = useApiUrlBuilder();
+      const { $url } = useApiUrlBuilder();
       //--- prevent fetching already existed data
       if (this.generalStats) return;
 
       try {
         const response = await $fetch<IApiSingleResponse<IGeneralStats>>(
-          $internalUrl('/admin/stats/general'),
+          $url('/admin/stats/general'),
           { credentials: 'include' },
         );
 

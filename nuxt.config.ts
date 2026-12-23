@@ -39,10 +39,10 @@ export default defineNuxtConfig({
   },
   // -- Runtime configuration, the value is loaded from .env
   runtimeConfig: {
+    apiInternalBase: `${import.meta.env.NUXT_INTERNAL_API_URL}/api/v1`,
     public: {
       assetUrl: `${import.meta.env.NUXT_API_URL}`,
       apiBase: `${import.meta.env.NUXT_API_URL}/api/v1`,
-      apiInternalBase: `${import.meta.env.NUXT_INTERNAL_API_URL}/api/v1`,
       slide_interval: import.meta.env.NUXT_SLIDE_INTERVAL ?? 30,
     },
   },

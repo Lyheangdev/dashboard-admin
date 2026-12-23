@@ -10,9 +10,9 @@ export const useCustomFetch = <T>(
 ) => {
   const auth = useAuthStore();
   const requestFetch = useRequestFetch();
-  const { $url, $internalUrl } = useApiUrlBuilder();
+  const { $url } = useApiUrlBuilder();
 
-  const result = useFetch<T>(Boolean(options?.server) ? $internalUrl(uri) : $url(uri), {
+  const result = useFetch<T>($url(uri), {
     $fetch: requestFetch,
     credentials: 'include',
     key: options?.key,

@@ -15,6 +15,11 @@ useHead({
 });
 const authStore = useAuthStore();
 const runtimeConfig = useRuntimeConfig();
+
+const getAssetUrl = (path?: string | null) => {
+  if (path) return `${runtimeConfig.public.assetUrl}${path}`;
+  return '/images/my-profile.png';
+};
 </script>
 
 <template>
@@ -31,7 +36,7 @@ const runtimeConfig = useRuntimeConfig();
         />
         <NuxtImg
           v-else
-          :src="`${runtimeConfig.public.assetUrl}${authStore.user?.profile_url}`"
+          :src="getAssetUrl(authStore.user?.profile_url)"
           class="size-12! rounded-full border border-gray-200 object-cover"
           quality="75"
         />

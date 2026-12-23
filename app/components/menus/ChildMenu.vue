@@ -6,13 +6,18 @@ const { user } = useAuthStore();
 const runtimeConfig = useRuntimeConfig();
 
 const isCollapse = inject(COLLAPSE_KEY);
+
+const getAssetUrl = (path?: string | null) => {
+  if (path) return `${runtimeConfig.public.assetUrl}${path}`;
+  return '/images/my-profile.png';
+};
 </script>
 
 <template>
   <Transition name="slideX" mode="out-in">
     <div
       v-if="!isCollapse"
-      class="relative flex max-h-screen w-60 max-w-60 flex-col gap-1 bg-white border-r border-gray-200"
+      class="relative flex max-h-screen w-60 max-w-60 flex-col gap-1 border-r border-gray-200 bg-white"
     >
       <div class="h-9 px-4 py-2">
         <h2 class="text-lg font-bold uppercase">Smart Dashboard</h2>
@@ -81,11 +86,7 @@ const isCollapse = inject(COLLAPSE_KEY);
             <NuxtImg
               class="size-10 object-cover"
               quality="80"
-              :src="
-                user?.profile_url
-                  ? `${runtimeConfig.public.assetUrl}${user?.profile_url}`
-                  : '/images/my-profile.png'
-              "
+              :src="getAssetUrl(user?.profile_url)"
               alt="my-profile.png"
             />
           </div>

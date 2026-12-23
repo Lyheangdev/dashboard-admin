@@ -11,7 +11,8 @@ export default defineNuxtPlugin(async () => {
 
   //-- Acquire to check with backend if current user is literally expired
   if (import.meta.server && !isAuthenticated) {
-    const url = `${runtimeConfig.public.apiInternalBase}/auth/readme`;
+    // use apiInternalBase for server-side fetching
+    const url = `${runtimeConfig.apiInternalBase}/auth/readme`;
     try {
       const response = await requestFetch<IApiSingleResponse<IAuthUser>>(url, {
         credentials: 'include',
