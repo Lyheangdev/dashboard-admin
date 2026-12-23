@@ -26,7 +26,7 @@ onBeforeUnmount(() => {
 <template>
   <ClientOnly>
     <div class="flex flex-col select-none">
-      <div class="flex items-center justify-center gap-1">
+      <div class="flex items-center gap-1">
         <AnimateNumber
           :value="Number.parseInt(clock.hours)"
           :trend="+1"
