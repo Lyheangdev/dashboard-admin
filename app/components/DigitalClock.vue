@@ -13,6 +13,14 @@ function recuringClock() {
   clock.seconds = seconds;
 }
 
+interface Props {
+  textClass?: string;
+  dateClass?: string;
+  separatorClass?: string;
+}
+
+defineProps<Props>();
+
 onMounted(() => {
   recuringClock();
   intervalRef.value = window.setInterval(recuringClock, 1000);
@@ -30,28 +38,33 @@ onBeforeUnmount(() => {
         <AnimateNumber
           :value="Number.parseInt(clock.hours)"
           :trend="+1"
-          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-500!"
+          class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
           :enable-watch="true"
+          :class="[textClass]"
         />
 
-        <p class="text-md leading-[100%] text-gray-400">&#58;</p>
+        <p class="text-md leading-[100%] text-gray-400" :class="[separatorClass]">&#58;</p>
         <AnimateNumber
           :value="Number.parseInt(clock.minutes)"
           :trend="+1"
-          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-500!"
+          class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
           :enable-watch="true"
+          :class="[textClass]"
         />
 
-        <span class="text-md flex leading-[100%] text-gray-400">&#58;</span>
+        <span class="text-md flex leading-[100%] text-gray-400" :class="[separatorClass]"
+          >&#58;</span
+        >
 
         <AnimateNumber
           :value="Number.parseInt(clock.seconds)"
           :trend="+1"
-          class="w-7 text-center text-lg leading-[100%] font-medium! text-blue-500!"
+          class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
           :enable-watch="true"
+          :class="[textClass]"
         />
       </div>
-      <p class="ml-1.5 text-[11px] text-gray-500">{{ getToday() }}</p>
+      <p class="ml-1.5 text-[11px] text-gray-500" :class="[dateClass]">{{ getToday() }}</p>
     </div>
   </ClientOnly>
 </template>

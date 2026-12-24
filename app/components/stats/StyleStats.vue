@@ -10,11 +10,11 @@ defineProps<Props>();
 
 <template>
   <div
-    class="relative col-span-1 flex items-center justify-between overflow-hidden rounded-2xl border-[1.75px] border-blue-300 bg-white py-4 pr-3 pl-5"
+    class="relative col-span-1 flex items-center justify-between overflow-hidden rounded-xl border-[1.75px] border-blue-300 bg-white py-3 pr-3 pl-3 md:rounded-2xl md:py-4 md:pl-5"
   >
     <div class="z-10 flex flex-col gap-1.5">
       <div
-        class="w-fit rounded-lg bg-linear-to-r from-blue-500 to-blue-400 px-3 py-1 text-xs text-white"
+        class="w-fit rounded-md bg-linear-to-r from-blue-500 to-blue-400 px-2 py-1 text-xs text-white md:rounded-lg md:px-3"
       >
         {{ label || 'Default' }}
       </div>

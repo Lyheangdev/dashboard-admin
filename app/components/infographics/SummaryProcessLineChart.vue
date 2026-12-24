@@ -36,6 +36,8 @@ const chartOptions = computed<Options>(() => ({
     spacing: [0, 0, 0, 0],
     margin: 0,
     height: 380,
+    spacingLeft: 3,
+    spacingRight: 3,
     events: {
       render() {
         const pie = this.series[0];
@@ -110,8 +112,8 @@ const chartOptions = computed<Options>(() => ({
     align: 'center',
     verticalAlign: 'bottom',
     floating: false,
-    itemDistance: 5,
-    itemMarginTop: 10,
+    itemDistance: 10,
+    itemMarginTop: 5,
     itemMarginBottom: 10,
     margin: 0,
     y: 0,

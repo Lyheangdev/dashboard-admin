@@ -11,8 +11,10 @@ const chartOptions = computed<Options>(() => ({
     className: 'rounded-xl!',
     backgroundColor: 'transparent',
     height: 380,
-    spacingBottom: 10,
-    spacingTop: 10,
+    spacingBottom: 5,
+    spacingTop: 15,
+    spacingLeft: 3,
+    spacingRight: 3,
   },
 
   title: {
@@ -91,6 +93,7 @@ const chartOptions = computed<Options>(() => ({
     layout: 'horizontal',
     align: 'center',
     verticalAlign: 'bottom',
+    itemMarginTop: 10,
     itemStyle: {
       color: '#535353',
     },
@@ -101,7 +104,6 @@ const chartOptions = computed<Options>(() => ({
       color: '#a3a3a3',
     },
   },
-
   plotOptions: {
     bar: {
       borderWidth: 0,
@@ -111,7 +113,7 @@ const chartOptions = computed<Options>(() => ({
         format: '{y:.2f}%',
         inside: true,
         align: 'right',
-        padding: 10,
+        padding: 0,
         style: {
           color: '#fff',
           textOutline: 'none',

@@ -6,6 +6,7 @@ import IconCross from '~~/public/icons/x-close.svg';
 defineProps<{
   isLoading?: boolean;
   placeholder?: string;
+  buttonClass?: string;
 }>();
 
 const model = defineModel<string | undefined>();
@@ -25,7 +26,7 @@ const isIconSlot = !!slot?.icon;
         role="button"
         @click.stop="onOpen"
         class="flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 bg-gray-200/65 px-1.75 py-1.25"
-        :class="{ 'pointer-events-none! cursor-not-allowed!': Boolean(isLoading) }"
+        :class="[{ 'pointer-events-none! cursor-not-allowed!': Boolean(isLoading) }, buttonClass]"
       >
         <div class="flex size-6 items-center justify-center rounded-md bg-blue-400">
           <template v-if="isIconSlot">

@@ -18,6 +18,7 @@ interface Props {
   fieldDisplay?: string;
   items: Data[];
   popupClass?: string;
+  buttonClass?: string;
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -59,13 +60,14 @@ const isIconSlot = !!slot?.icon;
 </script>
 
 <template>
-  <Popover v-slot="{ close }" class="relative">
+  <Popover v-slot="{ close }" class="relative flex">
     <PopoverButton
-      class="border-0 ring-0 outline-0"
+      class="grow border-0 ring-0 outline-0"
       :class="{ 'pointer-events-none! cursor-not-allowed!': Boolean(isLoading) }"
     >
       <div
         class="flex w-fit cursor-pointer items-center justify-between gap-1.5 rounded-lg border border-gray-400/15 bg-gray-200/65 px-1.75 py-1.25"
+        :class="buttonClass"
       >
         <div class="flex size-6 items-center justify-center rounded-md bg-blue-400">
           <template v-if="isIconSlot">

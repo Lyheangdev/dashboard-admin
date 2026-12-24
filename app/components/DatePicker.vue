@@ -93,7 +93,7 @@ const displayDate = computed(() =>
 </script>
 
 <template>
-  <div class="relative" ref="date-picker">
+  <div class="relative flex items-center" ref="date-picker">
     <slot :displayDate="displayDate" :onOpen="handleToggle" :onClear="clearSelect"></slot>
 
     <!-- Popup -->

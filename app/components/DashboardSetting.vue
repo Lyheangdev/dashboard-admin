@@ -118,7 +118,7 @@ const handleSelectDefault = async (process_id: number) => {
                   </div>
 
                   <template v-if="activeTab == 1">
-                    <div class="grid grid-cols-4 gap-1.5 pt-4">
+                    <div class="grid grid-cols-2 gap-1.5 pt-4 xl:grid-cols-4">
                       <div
                         v-for="p in lineOutput.processes || []"
                         :key="p.id"
