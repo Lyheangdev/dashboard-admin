@@ -32,39 +32,35 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <ClientOnly>
-    <div class="flex flex-col select-none">
-      <div class="flex items-center gap-1">
-        <AnimateNumber
-          :value="Number.parseInt(clock.hours)"
-          :trend="+1"
-          class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
-          :enable-watch="true"
-          :class="[textClass]"
-        />
+  <div class="flex flex-col select-none">
+    <div class="flex items-center gap-1">
+      <AnimateNumber
+        :value="Number.parseInt(clock.hours)"
+        :trend="+1"
+        class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
+        :enable-watch="true"
+        :class="[textClass]"
+      />
 
-        <p class="text-md leading-[100%] text-gray-400" :class="[separatorClass]">&#58;</p>
-        <AnimateNumber
-          :value="Number.parseInt(clock.minutes)"
-          :trend="+1"
-          class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
-          :enable-watch="true"
-          :class="[textClass]"
-        />
+      <p class="text-md leading-[100%] text-gray-400" :class="[separatorClass]">&#58;</p>
+      <AnimateNumber
+        :value="Number.parseInt(clock.minutes)"
+        :trend="+1"
+        class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
+        :enable-watch="true"
+        :class="[textClass]"
+      />
 
-        <span class="text-md flex leading-[100%] text-gray-400" :class="[separatorClass]"
-          >&#58;</span
-        >
+      <span class="text-md flex leading-[100%] text-gray-400" :class="[separatorClass]">&#58;</span>
 
-        <AnimateNumber
-          :value="Number.parseInt(clock.seconds)"
-          :trend="+1"
-          class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
-          :enable-watch="true"
-          :class="[textClass]"
-        />
-      </div>
-      <p class="ml-1.5 text-[11px] text-gray-500" :class="[dateClass]">{{ getToday() }}</p>
+      <AnimateNumber
+        :value="Number.parseInt(clock.seconds)"
+        :trend="+1"
+        class="w-7 text-center text-base leading-[100%] font-medium! text-blue-500/90! sm:text-lg"
+        :enable-watch="true"
+        :class="[textClass]"
+      />
     </div>
-  </ClientOnly>
+    <p class="ml-1.5 text-[11px] text-gray-500" :class="[dateClass]">{{ getToday() }}</p>
+  </div>
 </template>
