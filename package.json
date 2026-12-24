@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "nuxt:upgrade": "npx nuxt upgrade",
+    "nuxt:upgrade": "npx nuxt upgrade --dedupe",
     "nuxt:clean": "npx nuxt cleanup",
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -32,7 +32,7 @@
     "pinia": "4.1.0",
     "tailwindcss": "4.3.5",
     "vee-validate": "4.15.1",
-    "vue": "3.5.46",
+    "vue": "3.5.48",
     "vue-router": "5.5.3",
     "zod": "4.6.7"
   },
