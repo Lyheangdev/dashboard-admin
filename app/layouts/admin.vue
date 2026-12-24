@@ -32,7 +32,7 @@ const accesshistory = [
 </script>
 
 <template>
-  <div class="bg-gray-200/70 relative flex">
+  <div class="relative flex bg-gray-200/70">
     <div
       class="relative flex bg-white"
       :class="{

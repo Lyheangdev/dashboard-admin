@@ -349,7 +349,7 @@ onBeforeUnmount(() => {
             >&#40; {{ lineOutput?.activeProcess?.process }} &#41;</span
           >
         </div>
-        
+
         <Transition name="fade" mode="out-in">
           <div
             :key="`${lineOutput.activeProcess?.process}`"

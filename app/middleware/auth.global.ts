@@ -15,4 +15,3 @@ export default defineNuxtRouteMiddleware((to, from) => {
     return navigateTo(ROUTE.$dashboard('/dashboard'), { replace: true });
   }
 });
-

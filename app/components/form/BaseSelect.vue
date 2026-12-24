@@ -38,7 +38,7 @@ watch(
   <ClientOnly>
     <Listbox v-model="model" :name="name" :disabled="disabled">
       <ListboxButton
-        class="z-0! flex cursor-pointer items-center justify-between rounded-lg bg-gray-100 outline-1 outline-gray-300/60 px-3.5 py-2 text-sm"
+        class="z-0! flex cursor-pointer items-center justify-between rounded-lg bg-gray-100 px-3.5 py-2 text-sm outline-1 outline-gray-300/60"
         :class="[{ 'cursor-not-allowed!': disabled }]"
         v-slot="{ open }"
       >

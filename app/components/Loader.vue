@@ -1,6 +1,6 @@
 <template>
   <ClientOnly>
-    <div class="loader size-8 bg-blue"></div>
+    <div class="loader bg-blue size-8"></div>
   </ClientOnly>
 </template>
 <style scoped>

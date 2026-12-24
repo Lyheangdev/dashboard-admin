@@ -7,11 +7,10 @@
     "nuxt:clean": "npx nuxt cleanup",
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "prod": "PORT=8000 HOST=0.0.0.0 node .output/server/index.mjs",
+    "prod": "PORT=3000 HOST=0.0.0.0 node .output/server/index.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "launch": "node .output/server/index.mjs",
     "format": "prettier . --write",
     "format:check": "prettier . --check"
   },
