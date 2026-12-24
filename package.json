@@ -7,7 +7,8 @@
     "nuxt:clean": "npx nuxt cleanup",
     "build": "nuxt build",
     "dev": "nuxt dev",
-    "prod": "PORT=3000 HOST=0.0.0.0 node .output/server/index.mjs",
+    "prepare:deploy": "yarn install --frozen-lockfile",
+    "prod": "node .output/server/index.mjs",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -26,8 +27,8 @@
     "dayjs": "1.11.23",
     "highcharts": "13.1.1",
     "highcharts-vue": "2.0.2",
-    "nuxt": "4.7.0",
-    "nuxt-svgo": "5.3.5",
+    "nuxt": "4.7.1",
+    "nuxt-svgo": "5.3.6",
     "pinia": "4.1.0",
     "tailwindcss": "4.3.5",
     "vee-validate": "4.15.1",
@@ -38,5 +39,11 @@
   "devDependencies": {
     "prettier": "3.10.1",
     "prettier-plugin-tailwindcss": "0.8.1"
+  },
+  "resolutions": {
+    "domutils": "4.1.2",
+    "tar": "8.1.12",
+    "css-what": "8.1.0",
+    "minimatch": "11.0.21"
   }
 }
