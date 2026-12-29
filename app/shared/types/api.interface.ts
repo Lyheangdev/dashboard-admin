@@ -95,6 +95,9 @@ export interface ICustomer {
   id: number;
   name: string | null;
   description: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Process
@@ -102,6 +105,9 @@ export interface IProcess {
   id: number;
   process: string | null;
   note: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Project
@@ -111,6 +117,9 @@ export interface IProject {
   name: string | null;
   unit_per_hour: number;
   note: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Line
@@ -118,6 +127,9 @@ export interface ILine {
   id: number;
   name: string | null;
   note: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Line Process
@@ -127,6 +139,9 @@ export interface ILineProcess {
   line: ILine | null;
   status: number | null;
   remark: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Workorder
@@ -138,6 +153,9 @@ export interface IWorkorder {
   note: string | null;
   project: IProject | null;
   joborder: IJoborder | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Workorder
@@ -148,6 +166,9 @@ export interface IJoborder {
   qty: number | null;
   note: string | null;
   workorder: IWorkorder | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Downtime Info
@@ -156,6 +177,9 @@ export interface IDowntimeInfo {
   code: string | null;
   symptom: string | null;
   remark: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Defection Info
@@ -163,6 +187,9 @@ export interface IDefectionInfo {
   id: number;
   mode: string | null;
   note: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Location
@@ -170,6 +197,9 @@ export interface ILocation {
   id: number;
   location: string | null;
   remark: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 export interface ILineProcessFlat {
@@ -186,6 +216,9 @@ export interface ILineOwner {
   owner: IUser | null;
   line: ILineProcessFlat | null;
   remark: string | null;
+  created_at: string | null;
+  updated_at: string | null;
+  created_by: string | null;
 }
 
 // --- Api Output

@@ -66,7 +66,7 @@ const handleManualPageChange = () => {
 </script>
 
 <template>
-  <div class="flex items-center gap-4 rounded-lg border border-gray-100 pr-3.5 pl-2.5">
+  <div class="flex items-center gap-4 rounded-lg border border-gray-200/80 pr-3.5 pl-2.5">
     <div class="flex items-center gap-2">
       <div class="flex gap-1.5 text-sm">
         <span class="font-medium text-gray-700">Total</span>

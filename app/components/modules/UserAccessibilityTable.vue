@@ -137,7 +137,7 @@ const handleDeleteRecord = async () => {
 
         <div class="flex items-center gap-2">
           <div class="text-sm text-gray-600">
-            <span class="font-medium">Total</span> {{ usersAccessibilityList?.meta?.total }}
+            <span class="font-bold">Total: </span> {{ usersAccessibilityList?.meta?.total }}
           </div>
           <FormVerticalSeparator />
           <Button
@@ -164,11 +164,14 @@ const handleDeleteRecord = async () => {
 
       <FormFilterContainer>
         <template #start-position>
-          <FromTableSectionTitle
-            class="py-0"
-            title="User Access List"
-            subtitle="Control user & role binding"
-          />
+          <div class="div flex items-center gap-2">
+            <TitleEdgeHighlighter />
+            <FromTableSectionTitle
+              class="py-0"
+              title="User Access List"
+              subtitle="Control user & role binding"
+            />
+          </div>
         </template>
       </FormFilterContainer>
 

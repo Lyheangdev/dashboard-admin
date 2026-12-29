@@ -3,8 +3,17 @@ import type { IProcess } from '~/shared/types/api.interface';
 import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
 import { EPermission } from '~/shared/utils/authorities.enum';
 import IconPlus from '~~/public/icons/plus.svg';
+import IconClock from '~~/public/icons/clock.svg';
 
-const columnFields = defineColumnFields(['id', 'process', 'note']);
+const columnFields = defineColumnFields([
+  'id',
+  'last_updated',
+  'process',
+  'note',
+  'created_at',
+  'updated_at',
+  'created_by',
+]);
 
 const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
@@ -41,8 +50,12 @@ const auth = useAuthStore();
 const tranformList = computed(() => {
   const transformResponse = (processes.value?.data || []).map((p) => ({
     id: p?.id,
+    last_updated: timeAgo(p?.created_at || ''),
     process: p?.process,
     note: p?.note ?? 'N/A',
+    created_at: formatUtc(p?.created_at ?? '') ?? 'N/A',
+    updated_at: formatUtc(p?.updated_at ?? '') ?? 'N/A',
+    created_by: p?.created_by ?? 'Unknown',
   }));
   return {
     data: transformResponse,
@@ -170,122 +183,153 @@ const handleDeleteRecord = async () => {
 </script>
 
 <template>
-  <ClientOnly>
-    <FormDeletionModal
-      v-model="isModalOpen"
-      :is-loading="isLoading"
-      :is-single-delete="deleteOption === 'single-delete'"
-      @dismiss="updateModal(false)"
-      @confirm="handleDeleteRecord"
-    />
+  <FormDeletionModal
+    v-model="isModalOpen"
+    :is-loading="isLoading"
+    :is-single-delete="deleteOption === 'single-delete'"
+    @dismiss="updateModal(false)"
+    @confirm="handleDeleteRecord"
+  />
 
-    <div>
-      <div class="flex items-center justify-between px-3 pt-3">
-        <GlobalLocalSearchInput
-          v-model="searchKeyword"
-          :is-loading="false"
-          placeholder="Search by ( process name | note ) ..."
-        />
+  <div>
+    <div class="flex items-center justify-between px-3 pt-3">
+      <GlobalLocalSearchInput
+        v-model="searchKeyword"
+        :is-loading="false"
+        placeholder="Search by prod. area name ..."
+      />
 
-        <div class="flex items-center gap-2">
-          <Transition name="fade" mode="out-in">
-            <DeleteIconButton
-              v-if="
-                checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.PROCESS_DELETE,
-                )
-              "
-              :is-loading="isLoading"
-              :is-open="!!recordIds?.length"
-              @click="triggerMultipleDeleteModal"
-            />
-          </Transition>
-
-          <div class="text-sm text-gray-600">
-            <span class="font-medium">Total</span> {{ processList?.meta?.total }}
-          </div>
-          <FormVerticalSeparator />
-
-          <FormVerticalSeparator />
-
-          <Button :href="ROUTE.$resources('/resources/process/create')" label="Create Process">
-            <template #leading-icon>
-              <IconPlus class="size-4!" filled />
-            </template>
-          </Button>
-
-          <FormVerticalSeparator />
-          <ColumnDisplay
-            :colums="columnsDisplay"
-            @change="
-              (cols) => {
-                displayFields = cols;
-              }
+      <div class="flex items-center gap-2">
+        <Transition name="fade" mode="out-in">
+          <DeleteIconButton
+            v-if="
+              checkExactOnePermissionExist(auth.user?.permissions || [], EPermission.PROCESS_DELETE)
             "
+            :is-loading="isLoading"
+            :is-open="!!recordIds?.length"
+            @click="triggerMultipleDeleteModal"
           />
+        </Transition>
+
+        <div class="text-sm text-gray-600">
+          <span class="font-bold">Total: </span> {{ processList?.meta?.total }}
         </div>
-      </div>
+        <FormVerticalSeparator />
 
-      <div class="mt-2 mb-2 h-px w-full bg-gray-200/60" />
+        <Button :href="ROUTE.$resources('/resources/process/create')" label="Create Area">
+          <template #leading-icon>
+            <IconPlus class="size-4!" filled />
+          </template>
+        </Button>
 
-      <FormFilterContainer>
-        <template #start-position>
-          <div class="flex items-center justify-between">
-            <FromTableSectionTitle
-              class="py-0"
-              title="Process List"
-              subtitle="View all processes"
-            />
-          </div>
-        </template>
-        <template #end-position> </template>
-      </FormFilterContainer>
+        <FormVerticalSeparator />
 
-      <div class="px-3 pb-3">
-        <SmartTable
-          :is-loading="fetchingStatus === 'pending'"
-          :default-sort-field="'process'"
-          :default-sort-order="'asc'"
-          :default-sort-type="'string'"
-          :sticky-field="'process'"
-          :displayFields="displayFields"
-          :column-fileds="columnFields"
-          :columns-config="{
-            id: {
-              key: 'id',
-              label: 'No.',
-              type: Number,
-              width: 90,
-              textHeaderClass: 'captalize text-white',
-              heanderClass: 'px-8',
-            },
-            process: {
-              key: 'process',
-              label: 'Process Name',
-              type: String,
-              width: 220,
-              copied: true,
-              sort: { sortType: 'string' },
-              textHeaderClass: 'captalize text-white',
-            },
-            note: {
-              key: 'note',
-              label: 'Key Note',
-              type: String,
-              width: 330,
-              copied: true,
-              textHeaderClass: 'captalize text-white',
-              textClass: 'text-gray-300 font-normal',
-            },
-          }"
-          :columnsData="processList?.data || []"
-          @select="updateRecordIds"
-          @edit="triggerNavigateToEditPage"
-          @delete="triggerSingleDeleteModal"
-        >
-        </SmartTable>
+        <ColumnDisplay
+          :colums="columnsDisplay"
+          @change="
+            (cols) => {
+              displayFields = cols;
+            }
+          "
+        />
       </div>
     </div>
-  </ClientOnly>
+
+    <div class="mt-2 mb-2 h-px w-full bg-gray-200/60" />
+
+    <FormFilterContainer>
+      <template #start-position>
+        <div class="flex items-center gap-2">
+          <TitleEdgeHighlighter />
+          <FromTableSectionTitle
+            class="py-0"
+            title="Area List"
+            subtitle="View all prod. frontend area"
+          />
+        </div>
+      </template>
+      <template #end-position> </template>
+    </FormFilterContainer>
+
+    <div class="px-3 pb-3">
+      <SmartTable
+        :is-loading="fetchingStatus === 'pending'"
+        :default-sort-field="'created_at'"
+        :default-sort-order="'desc'"
+        :default-sort-type="'date'"
+        :sticky-field="'last_updated'"
+        :displayFields="displayFields"
+        :column-fileds="columnFields"
+        :columns-config="{
+          id: {
+            key: 'id',
+            label: 'No.',
+            type: Number,
+            width: 90,
+            textHeaderClass: 'captalize text-white',
+            heanderClass: 'px-8',
+          },
+          last_updated: {
+            key: 'last_updated',
+            label: 'Last Updated',
+            type: String,
+            width: 190,
+            selfRender: true,
+            textHeaderClass: 'captalize text-white pl-3',
+          },
+          process: {
+            key: 'process',
+            label: 'Area Name',
+            type: String,
+            width: 220,
+            copied: true,
+            sort: { sortType: 'string' },
+            textHeaderClass: 'captalize text-white',
+          },
+          note: {
+            key: 'note',
+            label: 'Key Note',
+            type: String,
+            width: 330,
+            copied: true,
+            textHeaderClass: 'captalize text-white',
+            textClass: 'text-gray-300 font-normal',
+          },
+          created_at: {
+            key: 'created_at',
+            label: 'Created At',
+            type: String,
+            width: 230,
+            sort: { sortType: 'date' },
+            textHeaderClass: 'captalize text-white',
+          },
+          updated_at: {
+            key: 'updated_at',
+            label: 'Updated At',
+            type: String,
+            width: 230,
+            textHeaderClass: 'captalize text-white',
+          },
+          created_by: {
+            key: 'created_by',
+            label: 'Created By',
+            type: String,
+            width: 120,
+            textHeaderClass: 'captalize text-white',
+          },
+        }"
+        :columnsData="processList?.data || []"
+        @select="updateRecordIds"
+        @edit="triggerNavigateToEditPage"
+        @delete="triggerSingleDeleteModal"
+      >
+        <template #default="{ colField, colValue }">
+          <div v-if="colField == 'last_updated'" class="flex items-center gap-1.5">
+            <component :is="IconClock" class="size-4! text-blue-400" filled />
+            <span class="line-clamp-1 text-xs text-gray-600">{{ colValue }}</span>
+          </div>
+        </template>
+      </SmartTable>
+    </div>
+  </div>
 </template>

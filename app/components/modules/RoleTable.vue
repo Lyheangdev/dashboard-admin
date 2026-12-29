@@ -145,7 +145,7 @@ const handleDeleteRecord = async () => {
             />
           </Transition> -->
           <div class="text-sm text-gray-600">
-            <span class="font-medium">Total</span> {{ roleList?.meta?.total }}
+            <span class="font-bold">Total: </span> {{ roleList?.meta?.total }}
           </div>
 
           <FormVerticalSeparator />
@@ -170,11 +170,14 @@ const handleDeleteRecord = async () => {
 
       <FormFilterContainer>
         <template #start-position>
-          <FromTableSectionTitle
-            class="pl-1"
-            title="System Role List"
-            subtitle="Control system role"
-          />
+          <div class="div flex items-center gap-2">
+            <TitleEdgeHighlighter />
+            <FromTableSectionTitle
+              class="pl-1"
+              title="Role List"
+              subtitle="Control system role"
+            />
+          </div>
         </template>
       </FormFilterContainer>
 

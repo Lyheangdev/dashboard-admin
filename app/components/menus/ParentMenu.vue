@@ -9,8 +9,6 @@ defineEmits<{
   (e: 'click', href: string): void;
 }>();
 
-const runtimeConfig = useRuntimeConfig();
-
 const { $url } = useApiUrlBuilder();
 const { clearnAuth, clearSseStatus } = useAuthStore();
 
@@ -28,7 +26,6 @@ const handleLogout = async () => {
       clearSseStatus();
       clearnAuth();
       await navigateTo(ROUTE.$auth('/login'), { replace: true });
-      console.info('run in logout ....');
       showToast({ type: 'info', message: 'You have been logged out.' });
     },
     finallyBlockHandler: () => {

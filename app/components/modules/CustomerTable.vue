@@ -3,8 +3,17 @@ import type { ICustomer } from '~/shared/types/api.interface';
 import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper';
 import { EPermission } from '~/shared/utils/authorities.enum';
 import IconPlus from '~~/public/icons/plus.svg';
+import IconClock from '~~/public/icons/clock.svg';
 
-const columnFields = defineColumnFields(['id', 'name', 'description']);
+const columnFields = defineColumnFields([
+  'id',
+  'last_updated',
+  'name',
+  'description',
+  'created_at',
+  'updated_at',
+  'created_by',
+]);
 
 const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
@@ -41,8 +50,12 @@ const auth = useAuthStore();
 const tranformList = computed(() => {
   const transformResponse = (customers.value?.data || []).map((p) => ({
     id: p?.id,
+    last_updated: timeAgo(p?.created_at || ''),
     name: p?.name,
     description: p?.description ?? 'N/A',
+    created_at: formatUtc(p?.created_at ?? '') ?? 'N/A',
+    updated_at: formatUtc(p?.updated_at ?? '') ?? 'N/A',
+    created_by: p?.created_by ?? 'Unknown',
   }));
   return {
     data: transformResponse,
@@ -185,7 +198,7 @@ const handleDeleteRecord = async () => {
         <GlobalLocalSearchInput
           v-model="searchKeyword"
           :is-loading="false"
-          placeholder="Search by ( name | description ) ..."
+          placeholder="Search by customer name ..."
         />
 
         <div class="flex items-center gap-2">
@@ -204,7 +217,7 @@ const handleDeleteRecord = async () => {
           </Transition>
 
           <div class="text-sm text-gray-600">
-            <span class="font-medium">Total</span> {{ customerList?.meta?.total }}
+            <span class="font-bold">Total:</span> {{ customerList?.meta?.total }}
           </div>
 
           <FormVerticalSeparator />
@@ -216,6 +229,7 @@ const handleDeleteRecord = async () => {
           </Button>
 
           <FormVerticalSeparator />
+
           <ColumnDisplay
             :colums="columnsDisplay"
             @change="
@@ -231,21 +245,24 @@ const handleDeleteRecord = async () => {
 
       <FormFilterContainer>
         <template #start-position>
-          <FromTableSectionTitle
-            class="py-0"
-            title="Customer List"
-            subtitle="View ours customers"
-          />
+          <div class="flex items-center gap-2">
+            <TitleEdgeHighlighter />
+            <FromTableSectionTitle
+              class="py-0"
+              title="Customer List"
+              subtitle="View all customers"
+            />
+          </div>
         </template>
       </FormFilterContainer>
 
       <div class="px-3 pb-3">
         <SmartTable
           :is-loading="fetchingStatus === 'pending'"
-          :default-sort-field="'name'"
-          :default-sort-order="'asc'"
-          :default-sort-type="'string'"
-          :sticky-field="'name'"
+          :default-sort-field="'created_at'"
+          :default-sort-order="'desc'"
+          :default-sort-type="'date'"
+          :sticky-field="'last_updated'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :columns-config="{
@@ -256,6 +273,14 @@ const handleDeleteRecord = async () => {
               width: 90,
               textHeaderClass: 'captalize text-white',
               heanderClass: 'px-8',
+            },
+            last_updated: {
+              key: 'last_updated',
+              label: 'Last Updated',
+              type: String,
+              width: 190,
+              selfRender: true,
+              textHeaderClass: 'captalize text-white pl-3',
             },
             name: {
               key: 'name',
@@ -271,8 +296,31 @@ const handleDeleteRecord = async () => {
               label: 'Description',
               type: String,
               width: 330,
+              copied: true,
               textHeaderClass: 'captalize text-white',
               textClass: 'text-gray-300 font-normal',
+            },
+            created_at: {
+              key: 'created_at',
+              label: 'Created At',
+              type: String,
+              width: 230,
+              sort: { sortType: 'date' },
+              textHeaderClass: 'captalize text-white',
+            },
+            updated_at: {
+              key: 'updated_at',
+              label: 'Updated At',
+              type: String,
+              width: 230,
+              textHeaderClass: 'captalize text-white',
+            },
+            created_by: {
+              key: 'created_by',
+              label: 'Created By',
+              type: String,
+              width: 120,
+              textHeaderClass: 'captalize text-white',
             },
           }"
           :columnsData="customerList?.data || []"
@@ -280,6 +328,12 @@ const handleDeleteRecord = async () => {
           @edit="triggerNavigateToEditPage"
           @delete="triggerSingleDeleteModal"
         >
+          <template #default="{ colField, colValue }">
+            <div v-if="colField == 'last_updated'" class="flex items-center gap-1.5">
+              <component :is="IconClock" class="size-4! text-blue-400" filled />
+              <span class="line-clamp-1 text-xs text-gray-600">{{ colValue }}</span>
+            </div>
+          </template>
         </SmartTable>
       </div>
     </div>

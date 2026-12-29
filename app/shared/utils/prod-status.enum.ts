@@ -16,3 +16,9 @@ export enum ELINE_STATUS {
   UPTIME = '4',
   STOPPED = '5',
 }
+
+export enum EWORKORDER_STATUS {
+  RUNNING = '1',
+  CLOSED = '2',
+  CUTOFF = '3',
+}

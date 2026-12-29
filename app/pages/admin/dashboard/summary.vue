@@ -169,7 +169,7 @@ onBeforeUnmount(() => {
             />
 
             <HomeStats
-              label="Overall Processes"
+              label="Overall Area"
               :total="stats.generalStats?.total_processes || 0"
               :href="ROUTE.$resources('/resources/process')"
             />

@@ -4,7 +4,15 @@ import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper'
 import { EPermission } from '~/shared/utils/authorities.enum';
 import IconPlus from '~~/public/icons/plus.svg';
 
-const columnFields = defineColumnFields(['id', 'mode', 'note']);
+const columnFields = defineColumnFields([
+  'id',
+  'last_updated',
+  'mode',
+  'note',
+  'created_at',
+  'updated_at',
+  'created_by',
+]);
 
 const columnsDisplay = buildColumnsDisplay([...columnFields], { exclude_id: true });
 const displayFields = ref<string[]>([...columnFields]);
@@ -41,8 +49,12 @@ const auth = useAuthStore();
 const tranformList = computed(() => {
   const transformResponse = (defection_infos.value?.data || []).map((p) => ({
     id: p?.id,
+    last_updated: timeAgo(p?.created_at || ''),
     mode: p?.mode || '',
     note: p?.note ?? 'N/A',
+    created_at: formatUtc(p?.created_at ?? '') ?? 'N/A',
+    updated_at: formatUtc(p?.updated_at ?? '') ?? 'N/A',
+    created_by: p?.created_by ?? 'Unknown',
   }));
   return {
     data: transformResponse,
@@ -170,120 +182,151 @@ const handleDeleteRecord = async () => {
 </script>
 
 <template>
-  <ClientOnly>
-    <FormDeletionModal
-      v-model="isModalOpen"
-      :is-loading="isLoading"
-      :is-single-delete="deleteOption === 'single-delete'"
-      @dismiss="updateModal(false)"
-      @confirm="handleDeleteRecord"
-    />
+  <FormDeletionModal
+    v-model="isModalOpen"
+    :is-loading="isLoading"
+    :is-single-delete="deleteOption === 'single-delete'"
+    @dismiss="updateModal(false)"
+    @confirm="handleDeleteRecord"
+  />
 
-    <div>
-      <div class="flex items-center justify-between px-3 pt-3">
-        <GlobalLocalSearchInput
-          v-model="searchKeyword"
-          :is-loading="false"
-          placeholder="Search by ( mode | note ) ..."
-        />
+  <div>
+    <div class="flex items-center justify-between px-3 pt-3">
+      <GlobalLocalSearchInput
+        v-model="searchKeyword"
+        :is-loading="false"
+        placeholder="Search by ( mode | note ) ..."
+      />
 
-        <div class="flex items-center gap-2">
-          <Transition name="fade" mode="out-in">
-            <DeleteIconButton
-              v-if="
-                checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.DEFECTION_INFO_DELETE,
-                )
-              "
-              :is-loading="isLoading"
-              :is-open="!!recordIds?.length"
-              @click="triggerMultipleDeleteModal"
-            />
-          </Transition>
-
-          <div class="text-sm text-gray-600">
-            <span class="font-medium">Total</span> {{ defectionInfoList?.meta?.total }}
-          </div>
-
-          <FormVerticalSeparator />
-
-          <Button
-            :href="ROUTE.$resources('/resources/defection-info/create')"
-            label="Create Defection Info"
-          >
-            <template #leading-icon>
-              <IconPlus class="size-4!" filled />
-            </template>
-          </Button>
-
-          <FormVerticalSeparator />
-          <ColumnDisplay
-            :colums="columnsDisplay"
-            @change="
-              (cols) => {
-                displayFields = cols;
-              }
+      <div class="flex items-center gap-2">
+        <Transition name="fade" mode="out-in">
+          <DeleteIconButton
+            v-if="
+              checkExactOnePermissionExist(
+                auth.user?.permissions || [],
+                EPermission.DEFECTION_INFO_DELETE,
+              )
             "
+            :is-loading="isLoading"
+            :is-open="!!recordIds?.length"
+            @click="triggerMultipleDeleteModal"
           />
+        </Transition>
+
+        <div class="text-sm text-gray-600">
+          <span class="font-bold">Total: </span> {{ defectionInfoList?.meta?.total }}
         </div>
+
+        <FormVerticalSeparator />
+
+        <Button
+          :href="ROUTE.$resources('/resources/defection-info/create')"
+          label="Create Defection Info"
+        >
+          <template #leading-icon>
+            <IconPlus class="size-4!" filled />
+          </template>
+        </Button>
+
+        <FormVerticalSeparator />
+        <ColumnDisplay
+          :colums="columnsDisplay"
+          @change="
+            (cols) => {
+              displayFields = cols;
+            }
+          "
+        />
       </div>
+    </div>
 
-      <div class="mt-2 mb-2 h-px w-full bg-gray-200/60" />
+    <div class="mt-2 mb-2 h-px w-full bg-gray-200/60" />
 
-      <FormFilterContainer>
-        <template #start-position>
+    <FormFilterContainer>
+      <template #start-position>
+        <div class="flex items-center gap-2">
+          <TitleEdgeHighlighter />
           <FromTableSectionTitle
             class="py-0"
             title="Defection Info List"
             subtitle="View ours defection info list"
           />
-        </template>
-      </FormFilterContainer>
+        </div>
+      </template>
+    </FormFilterContainer>
 
-      <div class="px-3 pb-3">
-        <SmartTable
-          :is-loading="fetchingStatus === 'pending'"
-          :default-sort-field="'mode'"
-          :default-sort-order="'asc'"
-          :default-sort-type="'string'"
-          :sticky-field="'mode'"
-          :displayFields="displayFields"
-          :column-fileds="columnFields"
-          :columns-config="{
-            id: {
-              key: 'id',
-              label: 'No.',
-              type: Number,
-              width: 90,
-              textHeaderClass: 'captalize text-white',
-              heanderClass: 'px-8',
-            },
-            mode: {
-              key: 'mode',
-              label: 'Defection Mode',
-              type: String,
-              copied: true,
-              width: 250,
-              sort: { sortType: 'string' },
-              textHeaderClass: 'captalize text-white',
-            },
-            note: {
-              key: 'note',
-              label: 'Key Note',
-              type: String,
-              width: 280,
-              textHeaderClass: 'captalize text-white',
-              textClass: 'text-gray-300 font-normal',
-            },
-          }"
-          :columnsData="defectionInfoList?.data || []"
-          @select="updateRecordIds"
-          @edit="triggerNavigateToEditPage"
-          @delete="triggerSingleDeleteModal"
-        >
-        </SmartTable>
-      </div>
+    <div class="px-3 pb-3">
+      <SmartTable
+        :is-loading="fetchingStatus === 'pending'"
+        :default-sort-field="'created_at'"
+        :default-sort-order="'desc'"
+        :default-sort-type="'date'"
+        :sticky-field="'last_updated'"
+        :displayFields="displayFields"
+        :column-fileds="columnFields"
+        :columns-config="{
+          id: {
+            key: 'id',
+            label: 'No.',
+            type: Number,
+            width: 90,
+            textHeaderClass: 'captalize text-white',
+            heanderClass: 'px-8',
+          },
+          last_updated: {
+            key: 'last_updated',
+            label: 'Last Updated',
+            type: String,
+            width: 190,
+            selfRender: true,
+            textHeaderClass: 'captalize text-white pl-3',
+          },
+          mode: {
+            key: 'mode',
+            label: 'Defection Mode',
+            type: String,
+            copied: true,
+            width: 250,
+            sort: { sortType: 'string' },
+            textHeaderClass: 'captalize text-white',
+          },
+          note: {
+            key: 'note',
+            label: 'Key Note',
+            type: String,
+            width: 280,
+            textHeaderClass: 'captalize text-white',
+            textClass: 'text-gray-300 font-normal',
+          },
+          created_at: {
+            key: 'created_at',
+            label: 'Created At',
+            type: String,
+            width: 230,
+            sort: { sortType: 'date' },
+            textHeaderClass: 'captalize text-white',
+          },
+          updated_at: {
+            key: 'updated_at',
+            label: 'Updated At',
+            type: String,
+            width: 230,
+            textHeaderClass: 'captalize text-white',
+          },
+          created_by: {
+            key: 'created_by',
+            label: 'Created By',
+            type: String,
+            width: 120,
+            textHeaderClass: 'captalize text-white',
+          },
+        }"
+        :columnsData="defectionInfoList?.data || []"
+        @select="updateRecordIds"
+        @edit="triggerNavigateToEditPage"
+        @delete="triggerSingleDeleteModal"
+      >
+      </SmartTable>
     </div>
-  </ClientOnly>
+  </div>
 </template>

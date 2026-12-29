@@ -150,8 +150,8 @@ const {
 const outputList = computed(() => {
   const transformResponse = (outputs.value?.data || []).map((out) => ({
     id: out?.id,
-    workorder: out?.workorder?.code || 'N/A',
     last_updated: timeAgo(out?.created_at || ''),
+    workorder: out?.workorder?.code || 'N/A',
     output_actual: out?.output_actual || 0,
     output_yield: `${out?.output_yield || 0.0}%`,
     line: `${out?.line_process?.line_name} - (${out?.line_process?.process_name})`,
@@ -363,11 +363,14 @@ onMounted(() => {
       <FormFilterContainer class="mb-2.5 justify-end! px-0">
         <template #start-position>
           <div class="flex items-center justify-between">
-            <FromTableSectionTitle
-              class="pl-1"
-              title="Output List"
-              subtitle="Control Hourly Output"
-            />
+            <div class="flex items-center gap-1">
+              <TitleEdgeHighlighter />
+              <FromTableSectionTitle
+                class="pl-1"
+                title="Output List"
+                subtitle="Control Hourly Output"
+              />
+            </div>
             <Pagination
               :is-loading="fetchingStatus == 'pending'"
               :page="page"
@@ -382,31 +385,31 @@ onMounted(() => {
           <Filter
             :is-loading="fetchingStatus === 'pending'"
             field-display="Project"
-            default-lable="Filter project"
+            default-lable="Filter Project"
             :items="allConfigs.projects"
             @select="handlerFilterByProject"
           />
           <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
-            field-display="Process"
-            default-lable="Filter process"
+            field-display="Frontend - Area"
+            default-lable="Filter Area"
             :items="allConfigs.processes"
             @select="handlerFilterByProcess"
           />
           <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
-            field-display="Lines"
-            default-lable="Filter line"
+            field-display="Line Area"
+            default-lable="Filter Line Area"
             :items="allConfigs.line_processes"
             @select="handlerFilterByLines"
           />
           <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
-            field-display="Shift"
-            default-lable="Filter shift"
+            field-display="Prod. Shift"
+            default-lable="Filter Shift"
             :items="[
               { label: 'Day Shift', value: 1 },
               { label: 'Night Shift', value: 2 },
@@ -416,8 +419,8 @@ onMounted(() => {
           <div class="h-5 w-px bg-gray-200" />
           <Filter
             :is-loading="fetchingStatus === 'pending'"
-            field-display="Status"
-            default-lable="Filter status"
+            field-display="Proj. Status"
+            default-lable="Filter Status"
             :items="prodStatusOptions"
             @select="handlerFilterByStatus"
             popup-class="min-w-44"
@@ -437,7 +440,7 @@ onMounted(() => {
           :default-sort-field="'created_at'"
           :default-sort-order="'desc'"
           :default-sort-type="'date'"
-          :sticky-field="'workorder'"
+          :sticky-field="'last_updated'"
           :displayFields="displayFields"
           :column-fileds="columnFields"
           :is-allow-deletion="
@@ -455,21 +458,21 @@ onMounted(() => {
               textHeaderClass: 'captalize text-white',
               heanderClass: 'px-8',
             },
+            last_updated: {
+              key: 'last_updated',
+              label: 'Last Updated',
+              type: String,
+              width: 190,
+              selfRender: true,
+              sort: { sortType: 'string' },
+              textHeaderClass: 'captalize text-white pl-3',
+            },
             workorder: {
               key: 'workorder',
               label: 'Workorder',
               type: String,
               width: 230,
               copied: true,
-              sort: { sortType: 'string' },
-              textHeaderClass: 'captalize text-white',
-            },
-            last_updated: {
-              key: 'last_updated',
-              label: 'Last Updated',
-              type: String,
-              width: 150,
-              selfRender: true,
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
@@ -522,7 +525,7 @@ onMounted(() => {
             },
             process_name: {
               key: 'process_name',
-              label: 'Process',
+              label: 'Area',
               type: String,
               width: 180,
               sort: { sortType: 'string' },
@@ -567,7 +570,7 @@ onMounted(() => {
             },
             publish_date: {
               key: 'publish_date',
-              label: 'Published Date',
+              label: 'Production Date',
               type: String,
               width: 180,
               textHeaderClass: 'captalize text-white',

@@ -3,7 +3,7 @@ import { checkExactOnePermissionExist } from '~/shared/utils/authorities-helper'
 import { EPermission } from '~/shared/utils/authorities.enum';
 
 useHead({
-  title: 'Manager Processes',
+  title: 'Manager Area',
 });
 
 definePageMeta({
@@ -28,7 +28,7 @@ definePageMeta({
 </script>
 
 <template>
-  <PageLayoutContainer page-label="Manage Processes" container-class="p-0!">
+  <PageLayoutContainer page-label="Manage Area" container-class="p-0!">
     <ProcessTable />
   </PageLayoutContainer>
 </template>

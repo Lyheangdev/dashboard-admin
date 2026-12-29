@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useCreateWorkorderForm } from '~/composables/form/user/useCreateWorkorderForm';
 import type { IProject } from '~/shared/types/api.interface';
+import { workorderStatusOptions } from '~/shared/utils/prod-status-helper';
 import IconBinding from '~~/public/icons/connect.svg';
 
 useHead({
@@ -39,13 +40,6 @@ const { data: configProjects } = await useCustomFetch<IApiCollectionResponse<IPr
 const projects = computed(() => {
   const response = toValue(configProjects)?.data;
   return (response || []).map((x) => ({ label: x?.name || '', value: `${x?.id}` }));
-});
-
-const statuses = computed(() => {
-  return [
-    { label: 'Running', value: '1' },
-    { label: 'Stopped', value: '2' },
-  ];
 });
 
 const onSubmit = handleSubmit(async (formdata) => {
@@ -110,7 +104,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 v-model="status"
                 name="status"
                 placeholder="Choose Status"
-                :values="statuses"
+                :values="workorderStatusOptions"
               />
               <BaseFieldErrorMessage :msg="errors?.status" />
             </BaseFieldSet>

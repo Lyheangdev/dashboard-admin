@@ -54,7 +54,7 @@ const permissionList = computed(() => {
 
         <div class="flex items-center gap-2">
           <div class="text-sm text-gray-600">
-            <span class="font-medium">Total</span> {{ permissionList?.meta?.total }}
+            <span class="font-bold">Total: </span> {{ permissionList?.meta?.total }}
           </div>
           <FormVerticalSeparator />
           <ColumnDisplay
@@ -72,11 +72,14 @@ const permissionList = computed(() => {
 
       <FormFilterContainer>
         <template #start-position>
-          <FromTableSectionTitle
-            class="py-0"
-            title="Permission List"
-            subtitle="View system permissions"
-          />
+          <div class="div flex items-center gap-2">
+            <TitleEdgeHighlighter />
+            <FromTableSectionTitle
+              class="py-0"
+              title="Permission List"
+              subtitle="View system permissions"
+            />
+          </div>
         </template>
       </FormFilterContainer>
 

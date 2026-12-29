@@ -25,9 +25,9 @@ const getAssetUrl = (path?: string | null) => {
 <template>
   <PageLayoutContainer
     page-label="My Profile"
-    container-class="bg-transparent! p-0! flex flex-col gap-3!"
+    container-class="bg-transparent! p-0! flex flex-col gap-3! border-0"
   >
-    <div class="flex flex-col gap-3 rounded-2xl border border-gray-200/80 bg-white pt-4 pb-6">
+    <div class="flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white pt-4 pb-6">
       <div class="flex items-end gap-4 px-6 pt-2 pb-1">
         <IconUserAccount
           v-if="!authStore.user?.profile_url"

@@ -249,11 +249,14 @@ const handleDeleteRecord = async () => {
       <FormFilterContainer class="mb-2.5">
         <template #start-position>
           <div class="flex items-center justify-between">
-            <FromTableSectionTitle
-              class="pl-1"
-              title="User List"
-              subtitle="Control system access"
-            />
+            <div class="div flex items-center gap-1">
+              <TitleEdgeHighlighter />
+              <FromTableSectionTitle
+                class="pl-1"
+                title="User List"
+                subtitle="Control system access"
+              />
+            </div>
 
             <Pagination
               :is-loading="fetchingStatus == 'pending'"

@@ -1,4 +1,4 @@
-import { ELINE_STATUS, EPROD_STATUS } from './prod-status.enum';
+import { ELINE_STATUS, EPROD_STATUS, EWORKORDER_STATUS } from './prod-status.enum';
 
 export const prodStatusOptions = [
   { label: 'Running', value: EPROD_STATUS.RUNNING },
@@ -13,6 +13,12 @@ export const lineStatusOptions = [
   { label: 'Stopped', value: ELINE_STATUS.UPTIME },
   { label: 'Downtime', value: ELINE_STATUS.DOWNTIME },
   { label: 'Maintenance', value: ELINE_STATUS.MAINTENANCE },
+];
+
+export const workorderStatusOptions = [
+  { label: 'Running', value: EWORKORDER_STATUS.RUNNING },
+  { label: 'Cut-Off', value: EWORKORDER_STATUS.CUTOFF },
+  { label: 'Closed', value: EWORKORDER_STATUS.CLOSED },
 ];
 
 export const getProdStatus = (status: string) => {
@@ -46,5 +52,19 @@ export const getLineStatus = (status: string) => {
     default:
     case ELINE_STATUS.UPTIME:
       return 'Ready to go';
+  }
+};
+
+export const getWorkorderStatus = (status: string) => {
+  switch (status) {
+    case EWORKORDER_STATUS.RUNNING:
+      return 'Running';
+
+    case EWORKORDER_STATUS.CUTOFF:
+      return 'Cut Off';
+
+    default:
+    case EWORKORDER_STATUS.CLOSED:
+      return 'Closed';
   }
 };

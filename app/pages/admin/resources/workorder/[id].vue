@@ -4,6 +4,7 @@ import IconSave from '~~/public/icons/save.svg';
 import IconLoader from '~~/public/icons/loader.svg';
 import type { IProject } from '~/shared/types/api.interface';
 import { useUpdateWorkorderForm } from '~/composables/form/user/useUpdateWorkorderForm';
+import { workorderStatusOptions } from '~/shared/utils/prod-status-helper';
 
 useHead({
   title: 'Update Workorder',
@@ -47,13 +48,6 @@ const { data: configProjects } = await useCustomFetch<IApiCollectionResponse<IPr
 const projects = computed(() => {
   const response = toValue(configProjects)?.data;
   return (response || []).map((x) => ({ label: x?.name || '', value: `${x?.id}` }));
-});
-
-const statuses = computed(() => {
-  return [
-    { label: 'Running', value: '1' },
-    { label: 'Stopped', value: '2' },
-  ];
 });
 
 const onSubmit = handleSubmit(async (formdata) => {
@@ -169,7 +163,7 @@ const unsaveChanged = () => {
                   :disabled="formState.isLoading || !formState.editable"
                   name="status"
                   placeholder="Choose Status"
-                  :values="statuses"
+                  :values="workorderStatusOptions"
                 />
                 <BaseFieldErrorMessage :msg="errors?.status" />
               </BaseFieldSet>

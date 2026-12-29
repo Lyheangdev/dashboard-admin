@@ -89,32 +89,17 @@ export const useSystemMenu = () => {
         isAuthorized: checkExactOneMenuExist(auth.user?.views || [], EMenu.VIEW_MICELLANEOUS_MENU), //! @isMenuEnableFor
         submenu: [
           {
-            key: 'section-resource-key',
-            label: 'Manage Resource',
+            key: 'section-dail-operation-key',
+            label: 'Manage Daily Operation',
             isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [
-              EResource.LINE,
-              EResource.LINE_OWNER,
-              EResource.JOBORDER,
-              EResource.WORKORDER,
-              EResource.CUSTOMER,
-              EResource.LINE_OWNER,
-              EResource.PROCESS,
               EResource.PROJECT,
-              EResource.PROJECT_LINE,
+              EResource.WORKORDER,
+              EResource.JOBORDER,
             ]), //! @isResourceEnableFor
             subitems: [
               {
-                key: 'manage-processes-key',
-                label: 'Manage Processes',
-                href: ROUTE.$resources('/resources/process'),
-                isAuthorized: checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.PROCESS_READ,
-                ), //! @isPermissionEnableFor
-              },
-              {
                 key: 'manage-projects-key',
-                label: 'Manage Projects',
+                label: 'Manage Project',
                 href: ROUTE.$resources('/resources/project'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
@@ -122,35 +107,8 @@ export const useSystemMenu = () => {
                 ), //! @isPermissionEnableFor
               },
               {
-                key: 'manage-customer-key',
-                label: 'Manage Customers',
-                href: ROUTE.$resources('/resources/customer'),
-                isAuthorized: checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.CUSTOMER_READ,
-                ), //! @isPermissionEnableFor
-              },
-              {
-                key: 'manage-line-key',
-                label: 'Manage Lines',
-                href: ROUTE.$resources('/resources/line'),
-                isAuthorized: checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.LINE_READ,
-                ), //! @isPermissionEnableFor
-              },
-              {
-                key: 'manag-line-process-key',
-                label: 'Manage Line Process',
-                href: ROUTE.$resources('/resources/production-line'),
-                isAuthorized: checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.LINE_PROCESS_READ,
-                ), //! @isPermissionEnableFor
-              },
-              {
                 key: 'manage-workorder-key',
-                label: 'Manage Workorders',
+                label: 'Manage Workorder',
                 href: ROUTE.$resources('/resources/workorder'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
@@ -159,20 +117,89 @@ export const useSystemMenu = () => {
               },
               {
                 key: 'manage-workorder-key',
-                label: 'Manage Joborders',
+                label: 'Manage Joborder',
                 href: ROUTE.$resources('/resources/joborder'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
                   EPermission.JOBORDER_READ,
                 ), //! @isPermissionEnableFor
               },
+            ],
+          },
+          {
+            key: 'section-production-line-key',
+            label: 'Manage Production Line',
+            isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [
+              EResource.LINE_OWNER,
+              EResource.LINE,
+              EResource.LINE_PROCESS,
+            ]), //! @isResourceEnableFor,
+            subitems: [
+              {
+                key: 'manage-line-key',
+                label: 'Manage Line',
+                href: ROUTE.$resources('/resources/line'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.LINE_READ,
+                ), //! @isPermissionEnableFor
+              },
+              {
+                key: 'manag-line-process-key',
+                label: 'Manage Line Area',
+                href: ROUTE.$resources('/resources/production-line'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.LINE_PROCESS_READ,
+                ), //! @isPermissionEnableFor
+              },
               {
                 key: 'manage-line-owner-key',
-                label: 'Manage Line Owners',
+                label: 'Manage Line Owner',
                 href: ROUTE.$resources('/resources/line-owner'),
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
                   EPermission.LINE_OWNER_READ,
+                ), //! @isPermissionEnableFor
+              },
+            ],
+          },
+          {
+            key: 'section-other-resource-key',
+            label: 'Manage Other Resources',
+            isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [
+              EResource.PROCESS,
+              EResource.CUSTOMER,
+              EResource.LOCATION,
+              EResource.DOWNTIME_INFO,
+              EResource.DEFECTION_INFO,
+            ]), //! @isResourceEnableFor
+            subitems: [
+              {
+                key: 'manage-area-key',
+                label: 'Manage Area',
+                href: ROUTE.$resources('/resources/process'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.PROCESS_READ,
+                ), //! @isPermissionEnableFor
+              },
+              {
+                key: 'manage-customer-key',
+                label: 'Manage Customer',
+                href: ROUTE.$resources('/resources/customer'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.CUSTOMER_READ,
+                ), //! @isPermissionEnableFor
+              },
+              {
+                key: 'manage-location-key',
+                label: 'Manage Location',
+                href: ROUTE.$resources('/resources/location'),
+                isAuthorized: checkExactOnePermissionExist(
+                  auth.user?.permissions || [],
+                  EPermission.LOCATION_READ,
                 ), //! @isPermissionEnableFor
               },
               {
@@ -191,15 +218,6 @@ export const useSystemMenu = () => {
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
                   EPermission.DEFECTION_INFO_READ,
-                ), //! @isPermissionEnableFor
-              },
-              {
-                key: 'manage-location-key',
-                label: 'Manage Location Info',
-                href: ROUTE.$resources('/resources/location'),
-                isAuthorized: checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.LOCATION_READ,
                 ), //! @isPermissionEnableFor
               },
             ],
