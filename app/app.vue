@@ -39,6 +39,8 @@ const initializeSseConnection = () => {
       const streamResponse = JSON.parse(event.data);
       sseEventHandler(streamResponse);
     } catch {
+      auth.clearSseStatus();
+      auth.clearnAuth();
       auth.updateSseStatus({
         isConnected: false,
         isError: true,
@@ -53,6 +55,8 @@ const initializeSseConnection = () => {
    * @param error
    */
   eventSource.onerror = (error) => {
+    auth.clearSseStatus();
+    auth.clearnAuth();
     auth.updateSseStatus({
       isConnected: false,
       isError: true,
@@ -78,11 +82,19 @@ watch(
 
 watch(
   () => auth.sse.isConnected,
-  (isSseConnected) => {
-    if (!isSseConnected) {
+  (isConnected, wasConnected) => {
+    if (!isConnected) {
       showToast({
         type: 'error',
-        message: 'SSE connection error, being try to reconnect to server.',
+        message: 'SSE connection lost. Attempting to reconnect...',
+      });
+      return;
+    }
+
+    if (wasConnected === false) {
+      showToast({
+        type: 'success',
+        message: 'SSE connection restored successfully.',
       });
     }
   },
