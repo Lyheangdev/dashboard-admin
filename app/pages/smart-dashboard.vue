@@ -26,6 +26,7 @@ useHead({
 
 const runtimeConfig = useRuntimeConfig();
 
+const auth = useAuthStore();
 const stats = useStatsStore();
 const lineOutput = useLineOutputStore();
 const summary = useSummaryStore();
@@ -189,11 +190,22 @@ const handleFilterDate = async (value: string | undefined) => {
 
         <div class="flex items-center gap-2">
           <div class="hidden items-center gap-2.5 rounded-lg bg-gray-200/70 px-3 py-2 sm:flex">
-            <div class="flex size-2.5 items-center justify-center rounded-full bg-green-500">
-              <div class="size-2.5 animate-ping rounded-full bg-green-400" />
+            <div
+              class="flex size-2.5 items-center justify-center rounded-full bg-green-500"
+              :class="[{ 'bg-red-500!': !auth?.sse?.isConnected }]"
+            >
+              <div
+                class="size-2.5 animate-ping rounded-full bg-green-400"
+                :class="[{ 'bg-red-500!': !auth?.sse?.isConnected }]"
+              />
             </div>
-            <span class="text-xs">Connected <span class="font-bold">SSE</span> </span>
+
+            <div class="flex items-center gap-1.5 text-xs">
+              <span class="font-bold">SSE</span>
+              <span>{{ auth?.sse?.isConnected ? 'connected' : 'disconnected' }}</span>
+            </div>
           </div>
+
           <div class="hidden items-center gap-1.5 xl:flex">
             <div class="h-4 w-px bg-gray-300/70" />
             <Filter

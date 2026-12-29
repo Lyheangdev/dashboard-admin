@@ -39,8 +39,6 @@ const initializeSseConnection = () => {
       const streamResponse = JSON.parse(event.data);
       sseEventHandler(streamResponse);
     } catch {
-      auth.clearSseStatus();
-      auth.clearnAuth();
       auth.updateSseStatus({
         isConnected: false,
         isError: true,
@@ -55,8 +53,6 @@ const initializeSseConnection = () => {
    * @param error
    */
   eventSource.onerror = (error) => {
-    auth.clearSseStatus();
-    auth.clearnAuth();
     auth.updateSseStatus({
       isConnected: false,
       isError: true,
