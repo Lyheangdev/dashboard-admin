@@ -29,8 +29,6 @@ type ROUTE_RESOURCES_TYPE =
   | '/resources/workorder/create'
   | '/resources/line-owner'
   | '/resources/line-owner/create'
-  | '/resources/joborder'
-  | '/resources/joborder/create'
   | '/resources/process'
   | '/resources/process/create'
   | '/resources/production-line'

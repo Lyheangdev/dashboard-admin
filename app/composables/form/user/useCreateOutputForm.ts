@@ -7,7 +7,6 @@ export const useCreateOutputForm = () => {
     z.object({
       process_id: z.string().min(1, { error: 'Please select process' }),
       wo_id: z.string().min(1, { error: 'Please select workorder' }),
-      jo_id: z.string().min(1, { error: 'Please select joborder' }),
       project_id: z.string().min(1, { error: 'Please select project' }),
       downtime_info_id: z.string().optional(),
       defection_info_id: z.string().optional(),
@@ -38,7 +37,6 @@ export const useCreateOutputForm = () => {
     initialValues: {
       process_id: '',
       wo_id: '',
-      jo_id: '',
       project_id: '',
       defection_info_id: '',
       downtime_info_id: '',
@@ -54,7 +52,6 @@ export const useCreateOutputForm = () => {
 
   const { value: processId, meta: processIdMeta } = useField<string>('process_id');
   const { value: woId, meta: woIdMeta } = useField<string>('wo_id');
-  const { value: joId, meta: joIdMeta } = useField<string>('jo_id');
   const { value: projectId, meta: projectIdMeta } = useField<string>('project_id');
   const { value: downtimeInfoId, meta: downtimeInfoIdMeta } = useField<string>('downtime_info_id');
   const { value: defectionInfoId, meta: defectionInfoIdMeta } =
@@ -80,7 +77,6 @@ export const useCreateOutputForm = () => {
     errors,
     processId,
     woId,
-    joId,
     projectId,
     downtimeInfoId,
     defectionInfoId,
@@ -101,7 +97,6 @@ export const useCreateOutputForm = () => {
     isValidForm: computed(() => formMeta.value.valid),
     isValidProcess: computed(() => processIdMeta.valid),
     isValidWorkorder: computed(() => woIdMeta.valid),
-    isValidJoborder: computed(() => joIdMeta.valid),
     isValidProject: computed(() => projectIdMeta.valid),
     isValidDowntimeInfo: computed(() => downtimeInfoIdMeta.valid),
     isValidDefectionInfo: computed(() => defectionInfoIdMeta.valid),

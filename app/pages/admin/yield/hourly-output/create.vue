@@ -25,7 +25,6 @@ const {
   projectId,
   processId,
   woId,
-  joId,
   lineProcessId,
   shift,
   output_actual,
@@ -47,7 +46,6 @@ const {
   isValidProject,
   isValidProcess,
   isValidWorkorder,
-  isValidJoborder,
   isValidLineProcess,
   isValidShift,
   isValidOutputActual,
@@ -91,11 +89,6 @@ const allConfigs = computed(() => {
     value: `${x?.id}`,
   }));
 
-  const joborders = (response?.joborders || [])?.map((x) => ({
-    label: x?.code,
-    value: `${x?.id}`,
-  }));
-
   const locations = (response?.locations || [])?.map((x) => ({
     label: x?.location || '',
     value: `${x?.id}`,
@@ -120,7 +113,6 @@ const allConfigs = computed(() => {
     projects,
     processes,
     workorders,
-    joborders,
     locations,
     lineProcesses,
     defectionInfos,
@@ -147,14 +139,10 @@ const prodTimeSlots = computed(() => {
 });
 
 /**
- * @description: Auto select for project, joborder
+ * @description: Auto select for project
  */
 const autoSelectOptions = computed(() => {
   const rawConfig = config.value?.data;
-
-  const autoSelectJoborder = (rawConfig?.joborders || []).find(
-    (jo) => jo.workorder_id == parseInt(woId.value),
-  );
 
   const autoSelectWorkorder = (rawConfig?.workorders || []).find(
     (wo) => wo?.id == parseInt(woId.value),
@@ -165,12 +153,11 @@ const autoSelectOptions = computed(() => {
   );
 
   /**
-   * @Remark Set project id & joborder id into form
+   * @Remark Set project id
    */
   projectId.value = `${autoSelectProject?.id}`;
-  joId.value = `${autoSelectJoborder?.id}`;
 
-  return { autoSelectProject, autoSelectJoborder };
+  return { autoSelectProject };
 });
 
 /**
@@ -262,7 +249,6 @@ const onSubmit = handleSubmit(async (formdata) => {
           project_id: parseInt(formdata.project_id),
           process_id: parseInt(formdata.process_id),
           wo_id: parseInt(formdata.wo_id),
-          jo_id: parseInt(formdata.jo_id),
           line_process_id: parseInt(formdata.line_process_id),
           shift: parseInt(formdata.shift),
           output_yield: formdata.output_yield,
@@ -410,17 +396,6 @@ const onSubmit = handleSubmit(async (formdata) => {
               <BaseFieldErrorMessage :msg="errors?.project_id" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Joborder" show-as-optional>
-              <BaseInput
-                type="number"
-                :disabled="true"
-                :model-value="autoSelectOptions?.autoSelectJoborder?.qty || 0"
-                name="joborder"
-                placeholder="Joborder Qty"
-              />
-              <BaseFieldErrorMessage :msg="errors?.jo_id" />
-            </BaseFieldSet>
-
             <BaseFieldSet label="Prod. Output Actual">
               <BaseInput
                 type="number"
@@ -559,7 +534,6 @@ const onSubmit = handleSubmit(async (formdata) => {
                 { label: 'Process', isValid: isValidProcess },
                 { label: 'Project', isValid: isValidProject },
                 { label: 'Workorder', isValid: isValidWorkorder },
-                { label: 'Joborder', isValid: isValidJoborder },
                 { label: 'Line', isValid: isValidLineProcess },
                 { label: 'Shift', isValid: isValidShift },
                 { label: 'Actual Output', isValid: isValidOutputActual },

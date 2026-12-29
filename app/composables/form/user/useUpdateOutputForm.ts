@@ -10,7 +10,6 @@ export const useUpdateOutputForm = () => {
     z.object({
       process_id: z.string().min(1, { error: 'Please select process' }),
       wo_id: z.string().min(1, { error: 'Please select workorder' }),
-      jo_id: z.string().min(1, { error: 'Please select joborder' }),
       project_id: z.string().min(1, { error: 'Please select project' }),
       downtime_info_id: z.string().optional(),
       defection_info_id: z.string().optional(),
@@ -46,7 +45,6 @@ export const useUpdateOutputForm = () => {
     initialValues: {
       process_id: '',
       wo_id: '',
-      jo_id: '',
       project_id: '',
       defection_info_id: '',
       downtime_info_id: '',
@@ -72,7 +70,6 @@ export const useUpdateOutputForm = () => {
             project_id: data?.project?.id ? `${data?.project?.id}` : undefined,
             process_id: data?.process?.id ? `${data?.process?.id}` : undefined,
             wo_id: data?.workorder?.id ? `${data?.workorder?.id}` : undefined,
-            jo_id: data?.joborder?.id ? `${data?.joborder?.id}` : undefined,
             line_process_id: data?.line_process?.line_id
               ? `${data?.line_process?.line_id}`
               : undefined,
@@ -105,7 +102,6 @@ export const useUpdateOutputForm = () => {
   const { value: processId, meta: processIdMeta } = useField<string>('process_id');
   const { value: projectId, meta: projectIdMeta } = useField<string>('project_id');
   const { value: woId, meta: woIdMeta } = useField<string>('wo_id');
-  const { value: joId, meta: joIdMeta } = useField<string>('jo_id');
   const { value: lineProcessId, meta: lineProcessIdMeta } = useField<string>('line_process_id');
   const { value: output_yield, meta: outputYieldMeta } = useField<number>('output_yield');
   const { value: output_actual, meta: outputActualMeta } = useField<number>('output_actual');
@@ -129,7 +125,6 @@ export const useUpdateOutputForm = () => {
     errors,
     processId,
     woId,
-    joId,
     projectId,
     downtimeInfoId,
     defectionInfoId,
@@ -151,7 +146,6 @@ export const useUpdateOutputForm = () => {
     isValidForm: computed(() => formMeta.value.valid),
     isValidProcess: computed(() => processIdMeta.valid),
     isValidWorkorder: computed(() => woIdMeta.valid),
-    isValidJoborder: computed(() => joIdMeta.valid),
     isValidProject: computed(() => projectIdMeta.valid),
     isValidDowntimeInfo: computed(() => downtimeInfoIdMeta.valid),
     isValidDefectionInfo: computed(() => defectionInfoIdMeta.valid),

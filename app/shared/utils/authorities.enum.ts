@@ -35,7 +35,6 @@ export enum EResource {
   PROJECT_LINE = 'PROJECT_LINE',
   CUSTOMER = 'CUSTOMER',
   WORKORDER = 'WORKORDER',
-  JOBORDER = 'JOBORDER',
   LINE = 'LINE',
   LINE_OWNER = 'LINE_OWNER',
   PROCESS = 'PROCESS',
@@ -126,12 +125,6 @@ export enum EPermission {
   WORKORDER_WRITE = `${EResource.WORKORDER}:${EAction.WRITE}`,
   WORKORDER_UPDATE = `${EResource.WORKORDER}:${EAction.UPDATE}`,
   WORKORDER_DELETE = `${EResource.WORKORDER}:${EAction.DELETE}`,
-
-  // JOBORDER
-  JOBORDER_READ = `${EResource.JOBORDER}:${EAction.READ}`,
-  JOBORDER_WRITE = `${EResource.JOBORDER}:${EAction.WRITE}`,
-  JOBORDER_UPDATE = `${EResource.JOBORDER}:${EAction.UPDATE}`,
-  JOBORDER_DELETE = `${EResource.JOBORDER}:${EAction.DELETE}`,
 
   // LINE
   LINE_READ = `${EResource.LINE}:${EAction.READ}`,

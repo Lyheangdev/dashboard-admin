@@ -140,7 +140,7 @@ const output = computed(() => {
         <div class="flex items-center gap-2">
           <div class="flex items-center gap-2">
             <p class="font-semibold">UPH</p>
-            <p>{{ output ? output?.joborder?.qty : 0 }}</p>
+            <p>check : {{ 0 }}</p>
           </div>
           <div class="h-3 w-px bg-gray-300/80" />
           <div class="flex items-center gap-1">
@@ -173,7 +173,7 @@ const output = computed(() => {
             <p class="font-bold text-white">{{ lineName }}</p>
             <div class="flex gap-1.5 text-xs">
               <p class="rounded-md bg-white px-1.5 py-0.75 text-[10px]">Run QTY</p>
-              <p class="font-medium text-white">{{ output?.joborder?.qty || 0 }}</p>
+              <p class="font-medium text-white">check: {{ 0 }}</p>
             </div>
           </div>
         </div>

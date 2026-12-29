@@ -152,20 +152,6 @@ export interface IWorkorder {
   status: number | null;
   note: string | null;
   project: IProject | null;
-  joborder: IJoborder | null;
-  created_at: string | null;
-  updated_at: string | null;
-  created_by: string | null;
-}
-
-// --- Api Workorder
-export interface IJoborder {
-  id: number;
-  workorder_id: number;
-  code: string | null;
-  qty: number | null;
-  note: string | null;
-  workorder: IWorkorder | null;
   created_at: string | null;
   updated_at: string | null;
   created_by: string | null;
@@ -226,7 +212,6 @@ export interface IOutput {
   id: number;
   process: IProcess | null;
   workorder: IWorkorder | null;
-  joborder: IJoborder | null;
   project: IProject | null;
   downtime_info_id: IDowntimeInfo | null;
   defection_info_id: IDefectionInfo | null;
@@ -251,7 +236,6 @@ export interface IOutput {
 export interface IGeneralConfig {
   processes: IProcess[] | null;
   projects: IProject[] | null;
-  joborders: IJoborder[] | null;
   workorders: IWorkorder[] | null;
   locations: ILocation[] | null;
   line_processes: ILineProcessFlat[] | null;
@@ -264,7 +248,6 @@ export interface IGeneralStats {
   total_projects?: number | null;
   total_lines?: number | null;
   total_workorders?: number | null;
-  total_joborders?: number | null;
   total_processes?: number | null;
   total_line_owners?: number | null;
   total_customers?: number | null;

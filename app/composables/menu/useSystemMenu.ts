@@ -94,7 +94,6 @@ export const useSystemMenu = () => {
             isAuthorized: checkSomeResourceExist(auth.user?.resources || [], [
               EResource.PROJECT,
               EResource.WORKORDER,
-              EResource.JOBORDER,
             ]), //! @isResourceEnableFor
             subitems: [
               {
@@ -113,15 +112,6 @@ export const useSystemMenu = () => {
                 isAuthorized: checkExactOnePermissionExist(
                   auth.user?.permissions || [],
                   EPermission.WORKORDER_READ,
-                ), //! @isPermissionEnableFor
-              },
-              {
-                key: 'manage-workorder-key',
-                label: 'Manage Joborder',
-                href: ROUTE.$resources('/resources/joborder'),
-                isAuthorized: checkExactOnePermissionExist(
-                  auth.user?.permissions || [],
-                  EPermission.JOBORDER_READ,
                 ), //! @isPermissionEnableFor
               },
             ],
