@@ -31,12 +31,14 @@ const {
   project_id,
   code,
   status,
+  qty,
   note,
   errors,
   isDirtyForm,
   isValidCode,
   isValidNote,
   isValidProject,
+  isValidQty,
   isValidStatus,
 } = useUpdateWorkorderForm();
 
@@ -69,6 +71,7 @@ const onSubmit = handleSubmit(async (formdata) => {
           body: {
             project_id: parseInt(formdata.project_id),
             code: formdata.code || '',
+            qty: formdata.qty,
             status: parseInt(formdata.status),
             note: formdata.note || '',
           },
@@ -168,7 +171,7 @@ const unsaveChanged = () => {
                 <BaseFieldErrorMessage :msg="errors?.status" />
               </BaseFieldSet>
 
-              <BaseFieldSet label="Workorder Code" class="col-span-2" required>
+              <BaseFieldSet label="Workorder Code" class="col-span-1" required>
                 <BaseInput
                   v-model="code"
                   :disabled="formState.isLoading || !formState.editable"
@@ -176,6 +179,19 @@ const unsaveChanged = () => {
                   placeholder="Please input workorder name ..."
                 />
                 <BaseFieldErrorMessage :msg="errors?.code" />
+              </BaseFieldSet>
+
+              <BaseFieldSet label="Joborder Qty" class="col-span-1" required>
+                <BaseInput
+                  type="number"
+                  v-model="qty"
+                  :min="0"
+                  :max="10000000"
+                  :disabled="formState.isLoading || !formState.editable"
+                  name="qty"
+                  placeholder="Please joborder Qty ..."
+                />
+                <BaseFieldErrorMessage :msg="errors?.qty" />
               </BaseFieldSet>
 
               <BaseFieldSet label="Key Note" class="col-span-2" show-as-optional>
@@ -197,6 +213,7 @@ const unsaveChanged = () => {
                   { label: 'Project', isValid: isValidProject },
                   { label: 'Status', isValid: isValidStatus },
                   { label: 'Code', isValid: isValidCode },
+                  { label: 'Joborder Qty', isValid: isValidQty },
                   { label: 'Key Note', isValid: isValidNote },
                 ]"
               />

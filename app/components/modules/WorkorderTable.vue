@@ -5,13 +5,18 @@ import { EPermission } from '~/shared/utils/authorities.enum';
 import IconPlus from '~~/public/icons/plus.svg';
 import IconClock from '~~/public/icons/clock.svg';
 import IconRunning from '~~/public/icons/line_running.svg';
-import IconClose from '~~/public/icons/machine-close.svg';
+import IconNew from '~~/public/icons/status/new.svg';
+import IconCutoff from '~~/public/icons/status/cutoff.svg';
+import IconCheck from '~~/public/icons/status/cicle-check.svg';
+import { getWorkorderStatus } from '~/shared/utils/prod-status-helper';
+import { EWORKORDER_STATUS } from '~/shared/utils/prod-status.enum';
 
 const columnFields = defineColumnFields([
   'id',
   'last_updated',
   'code',
   'status',
+  'qty',
   'note',
   'created_at',
   'updated_at',
@@ -55,7 +60,8 @@ const tranformList = computed(() => {
     id: p?.id,
     last_updated: timeAgo(p?.created_at || ''),
     code: p?.code || '',
-    status: p?.status == 1 ? 'Running' : 'Stopped',
+    qty: formatNumber(p?.qty || 0),
+    status: `${p?.status}`,
     note: p?.note || 'N/A',
     created_at: formatUtc(p?.created_at ?? '') ?? 'N/A',
     updated_at: formatUtc(p?.updated_at ?? '') ?? 'N/A',
@@ -187,12 +193,17 @@ const handleDeleteRecord = async () => {
 
 const getIcon = (status: string) => {
   switch (status) {
-    case 'Cut Off':
-      return IconClose;
-    case 'Stopped':
-      return IconClose;
+    case EWORKORDER_STATUS.NEW:
+      return IconNew;
+
+    case EWORKORDER_STATUS.CLOSED:
+      return IconCheck;
+
+    case EWORKORDER_STATUS.CUTOFF:
+      return IconCutoff;
+
     default:
-    case 'Running':
+    case EWORKORDER_STATUS.RUNNING:
       return IconRunning;
   }
 };
@@ -305,9 +316,16 @@ const getIcon = (status: string) => {
               sort: { sortType: 'string' },
               textHeaderClass: 'captalize text-white',
             },
+            qty: {
+              key: 'qty',
+              label: 'Joborder Qty',
+              type: String,
+              width: 180,
+              textHeaderClass: 'captalize text-white',
+            },
             status: {
               key: 'status',
-              label: 'Status',
+              label: 'WO Status',
               type: String,
               width: 150,
               selfRender: true,
@@ -361,9 +379,10 @@ const getIcon = (status: string) => {
               class="flex w-fit items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 outline"
               :class="[
                 {
-                  'outline-green-500': colValue == 'Running',
-                  'outline-amber-500': colValue == 'Cut Off',
-                  'outline-blue-400': colValue == 'Stopped',
+                  'outline-green-500': colValue == EWORKORDER_STATUS.RUNNING,
+                  'outline-amber-500': colValue == EWORKORDER_STATUS.CUTOFF,
+                  'outline-blue-400': colValue == EWORKORDER_STATUS.CLOSED,
+                  'outline-slate-400': colValue == EWORKORDER_STATUS.NEW,
                 },
               ]"
             >
@@ -372,9 +391,10 @@ const getIcon = (status: string) => {
                 class="size-3.5!"
                 :class="[
                   {
-                    'animate-spin text-green-500': colValue == 'Running',
-                    'text-amber-500': colValue == 'Cut Off',
-                    'text-blue-400': colValue == 'Stopped',
+                    'animate-spin text-green-500': colValue == EWORKORDER_STATUS.RUNNING,
+                    'text-amber-500': colValue == EWORKORDER_STATUS.CUTOFF,
+                    'text-blue-400': colValue == EWORKORDER_STATUS.CLOSED,
+                    'text-slate-500': colValue == EWORKORDER_STATUS.NEW,
                   },
                 ]"
                 filled
@@ -383,12 +403,13 @@ const getIcon = (status: string) => {
                 class="text-xs font-medium"
                 :class="[
                   {
-                    'text-green-500': colValue == 'Running',
-                    'text-amber-500': colValue == 'Cut Off',
-                    'text-blue-400': colValue == 'Stopped',
+                    'text-green-500': colValue == EWORKORDER_STATUS.RUNNING,
+                    'text-amber-500': colValue == EWORKORDER_STATUS.CUTOFF,
+                    'text-blue-400': colValue == EWORKORDER_STATUS.CLOSED,
+                    'text-slate-500': colValue == EWORKORDER_STATUS.NEW,
                   },
                 ]"
-                >{{ colValue }}</span
+                >{{ getWorkorderStatus(colValue) }}</span
               >
             </div>
           </template>

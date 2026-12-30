@@ -65,3 +65,59 @@ body {
   --tst-warning: #b45309;
   --tst-info: #1d4ed8;
 }
+
+/* animation text writer */
+@utility fx-chrome {
+  display: inline-block;
+  letter-spacing: 0.06em;
+  background: linear-gradient(
+    105deg,
+    #777 0%,
+    #ddd 38%,
+    #fff 47%,
+    #fff 50%,
+    #aaa 53%,
+    #777 62%,
+    #eee 75%,
+    #fff 100%
+  );
+  background-size: 260% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: fx-chrome 5.8s ease-in-out infinite;
+}
+
+@keyframes fx-chrome {
+  0% {
+    background-position: 130% 0;
+  }
+  60%,
+  100% {
+    background-position: -110% 0;
+  }
+}
+
+/* Animation focus */
+@utility fx-focus {
+  letter-spacing: 0.08em;
+}
+
+.fx-focus b {
+  display: inline-block;
+  font-weight: inherit;
+  animation: fx-focus 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.18s);
+}
+
+@keyframes fx-focus {
+  0%, 100% {
+    filter: blur(0);
+    opacity: 1;
+  }
+  50% {
+    filter: blur(2px);
+    opacity: 0.65;
+  }
+}

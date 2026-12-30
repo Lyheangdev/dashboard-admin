@@ -80,7 +80,7 @@ const getAssetUrl = (path?: string | null) => {
       <!-- Logout section -->
       <div class="absolute right-0 bottom-0 left-0">
         <div
-          class="flex items-center gap-1.5 bg-blue-300/50 bg-linear-to-r from-blue-400 px-2 py-2.5"
+          class="relative flex items-center gap-1.5 bg-linear-to-r from-blue-400 to-blue-300/50 px-2 py-2.5"
         >
           <div class="relative w-fit shrink-0 grow-0 overflow-hidden rounded-full bg-white">
             <NuxtImg

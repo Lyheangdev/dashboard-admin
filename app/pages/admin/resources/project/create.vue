@@ -127,6 +127,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 name="customer_id"
                 placeholder="Choose customer"
                 :values="cusomters"
+                enable-search
               />
               <BaseFieldErrorMessage :msg="errors?.customer_id" />
             </BaseFieldSet>

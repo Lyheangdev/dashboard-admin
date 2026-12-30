@@ -10,6 +10,9 @@ export const useUpdateWorkorderForm = () => {
     z.object({
       project_id: z.string().min(1, { error: 'Please select project' }),
       code: z.string().min(1, { error: 'Please input code' }),
+      qty: z
+        .number({ error: 'Please input valid number' })
+        .positive({ error: 'Please input value greater than 0' }),
       status: z.string().min(1, { error: 'Please select status' }),
       note: z.string().optional(),
     }),
@@ -36,6 +39,7 @@ export const useUpdateWorkorderForm = () => {
 
   const { value: project_id, meta: projectMeta } = useField<string>('project_id');
   const { value: code, meta: codeMeta } = useField<string>('code');
+  const { value: qty, meta: qtyMeta } = useField<number>('qty');
   const { value: status, meta: statusMeta } = useField<string>('status');
   const { value: note, meta: noteMeta } = useField<string>('note');
 
@@ -48,6 +52,7 @@ export const useUpdateWorkorderForm = () => {
             project_id: `${workorder.value?.data?.project_id}` || '',
             code: `${workorder.value?.data?.code}`,
             status: `${workorder.value?.data.status}`,
+            qty: workorder.value?.data?.qty || 0,
             note: `${workorder.value?.data?.note}`,
           },
         });
@@ -61,6 +66,7 @@ export const useUpdateWorkorderForm = () => {
     errors,
     project_id,
     code,
+    qty,
     status,
     note,
     isDirtyForm: computed(() => formMeta.value.dirty),
@@ -68,6 +74,7 @@ export const useUpdateWorkorderForm = () => {
     isValidProject: computed(() => projectMeta.valid),
     isValidStatus: computed(() => statusMeta.valid),
     isValidCode: computed(() => codeMeta.valid),
+    isValidQty: computed(() => qtyMeta.valid),
     isValidNote: computed(() => noteMeta.valid),
     clearForm: () => {
       resetForm();

@@ -16,6 +16,7 @@ export const lineStatusOptions = [
 ];
 
 export const workorderStatusOptions = [
+  { label: 'New', value: EWORKORDER_STATUS.NEW },
   { label: 'Running', value: EWORKORDER_STATUS.RUNNING },
   { label: 'Cut-Off', value: EWORKORDER_STATUS.CUTOFF },
   { label: 'Closed', value: EWORKORDER_STATUS.CLOSED },
@@ -57,6 +58,9 @@ export const getLineStatus = (status: string) => {
 
 export const getWorkorderStatus = (status: string) => {
   switch (status) {
+    case EWORKORDER_STATUS.NEW:
+      return 'New';
+
     case EWORKORDER_STATUS.RUNNING:
       return 'Running';
 

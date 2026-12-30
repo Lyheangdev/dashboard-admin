@@ -18,6 +18,7 @@ export enum ELINE_STATUS {
 }
 
 export enum EWORKORDER_STATUS {
+  NEW = '4',
   RUNNING = '1',
   CLOSED = '2',
   CUTOFF = '3',

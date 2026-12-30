@@ -179,9 +179,11 @@ const unsaveChanged = () => {
               <BaseFieldSet label="Customer">
                 <BaseSelect
                   v-model="customer_id"
+                  :disabled="formState.isLoading || !formState.editable"
                   name="customer_id"
                   placeholder="Choose customer"
                   :values="cusomters"
+                  enable-search
                 />
                 <BaseFieldErrorMessage :msg="errors?.customer_id" />
               </BaseFieldSet>

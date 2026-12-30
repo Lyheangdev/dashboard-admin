@@ -100,9 +100,9 @@ const displayDate = computed(() =>
     <Transition name="popup" mode="out-in">
       <div
         v-if="open"
-        class="absolute top-full right-0 z-40! mt-0.5 w-full max-w-96 min-w-64 rounded-lg border border-gray-200/70 bg-white drop-shadow-2xl"
+        class="absolute top-full right-0 z-40! mt-0.5 w-full max-w-96 min-w-64 rounded-xl border border-gray-200 bg-white drop-shadow-2xl"
       >
-        <div class="mt-1 flex items-center justify-between px-1.5 py-1">
+        <div class="mt-1 flex items-center justify-between px-2 py-1">
           <button
             type="button"
             class="flex size-6 cursor-pointer items-center justify-center rounded-md bg-blue-400"

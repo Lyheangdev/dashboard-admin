@@ -25,7 +25,11 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="flex flex-col select-none">
-    <p class="font-extralight text-gray-700">{{ getToday() }}</p>
+    <div class="ml-2 flex items-center gap-1.5">
+      <p class="font-extralight text-gray-700">
+        {{ getToday() }}
+      </p>
+    </div>
     <div class="flex items-center gap-3">
       <AnimateNumber
         :value="Number.parseInt(clock.hours)"
@@ -52,8 +56,5 @@ onBeforeUnmount(() => {
         :enable-watch="true"
       />
     </div>
-    <p class="ml-1 w-fit rounded-md bg-blue-50 px-2.5 py-1.5 text-xs text-gray-500">
-      Asia/Phnom_Penh <span class="ml-2 font-semibold text-blue-400">UTC+07:00</span>
-    </p>
   </div>
 </template>

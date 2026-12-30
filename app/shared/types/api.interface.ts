@@ -151,6 +151,7 @@ export interface IWorkorder {
   code: string | null;
   status: number | null;
   note: string | null;
+  qty: number | null;
   project: IProject | null;
   created_at: string | null;
   updated_at: string | null;

@@ -24,11 +24,13 @@ const {
   code,
   status,
   note,
+  qty,
   errors,
   isValidForm,
   isValidCode,
   isValidProject,
   isValidStatus,
+  isValidQty,
   isValidNote,
 } = useCreateWorkorderForm();
 
@@ -52,6 +54,7 @@ const onSubmit = handleSubmit(async (formdata) => {
           project_id: parseInt(formdata.project_id),
           code: formdata.code || '',
           status: parseInt(formdata.status),
+          qty: formdata.qty,
           note: formdata.note || '',
         },
         credentials: 'include',
@@ -109,7 +112,7 @@ const onSubmit = handleSubmit(async (formdata) => {
               <BaseFieldErrorMessage :msg="errors?.status" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Workorder Code" class="col-span-2" required>
+            <BaseFieldSet label="Workorder Code" class="col-span-1" required>
               <BaseInput
                 v-model="code"
                 :disabled="isLoading"
@@ -117,6 +120,19 @@ const onSubmit = handleSubmit(async (formdata) => {
                 placeholder="Please input workorder name ..."
               />
               <BaseFieldErrorMessage :msg="errors?.code" />
+            </BaseFieldSet>
+
+            <BaseFieldSet label="Joborder Qty" class="col-span-1" required>
+              <BaseInput
+                type="number"
+                v-model="qty"
+                :min="0"
+                :max="10000000"
+                :disabled="isLoading"
+                name="qty"
+                placeholder="Please joborder Qty ..."
+              />
+              <BaseFieldErrorMessage :msg="errors?.qty" />
             </BaseFieldSet>
 
             <BaseFieldSet label="Key Note" class="col-span-2" show-as-optional>
@@ -138,6 +154,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 { label: 'Project', isValid: isValidProject },
                 { label: 'Status', isValid: isValidStatus },
                 { label: 'Code', isValid: isValidCode },
+                { label: 'Joborder Qty', isValid: isValidQty },
                 { label: 'Key Note', isValid: isValidNote },
               ]"
             />

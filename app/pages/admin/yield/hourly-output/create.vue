@@ -157,7 +157,7 @@ const autoSelectOptions = computed(() => {
    */
   projectId.value = `${autoSelectProject?.id}`;
 
-  return { autoSelectProject };
+  return { autoSelectProject, autoSelectWorkorder };
 });
 
 /**
@@ -217,7 +217,7 @@ const calculateOR = computed(() => {
 
   OR = parseFloat(OR.toFixed(4));
   operation_ratio.value = OR * 100;
-  return OR * 100;
+  return (OR * 100).toFixed(4);
 });
 
 /**
@@ -299,72 +299,68 @@ const onSubmit = handleSubmit(async (formdata) => {
       </FormRequestHeader>
 
       <div class="relative rounded-b-2xl bg-white">
-        <FormTitleIntro
-          tag="Output Module"
-          title="Hourly Output Form"
-          subtitle="Submit hourly production performance"
-        />
+        <FormTitleIntro tag="Output Module" title="Output Form" />
 
         <div class="grid grid-cols-14 rounded-t-md rounded-b-2xl pl-5">
           <div class="col-span-11 grid grid-cols-3 gap-x-5 gap-y-6 pt-8 pr-4 pb-5">
-            <BaseFieldSet label="Process" class="col-span-1" required>
+            <BaseFieldSet label="Production Area" class="col-span-1" required>
               <BaseSelect
                 v-model="processId"
                 name="processId"
-                placeholder="Choose Process"
+                placeholder="Choose prod. area"
                 :values="allConfigs.processes"
                 enable-search
               />
               <BaseFieldErrorMessage :msg="errors?.process_id" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Line" class="col-span-1" required>
+            <BaseFieldSet label="Production Line" class="col-span-1" required>
               <BaseSelect
                 v-model="lineProcessId"
                 name="lineProcessId"
-                placeholder="Choose Line"
+                placeholder="Choose prod. line"
                 :values="line_processes"
                 enable-search
               />
               <BaseFieldErrorMessage :msg="errors?.line_process_id" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Shift" class="col-span-1" required>
+            <BaseFieldSet label="Production Shift" class="col-span-1" required>
               <BaseSelect
                 v-model="shift"
                 name="shift"
-                placeholder="Choose Shift"
+                placeholder="Choose prod. shift"
                 :values="shiftOptions"
               />
               <BaseFieldErrorMessage :msg="errors?.shift" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Prod. Start Time" class="col-span-1" required>
+            <BaseFieldSet label="Production Start Time" class="col-span-1" required>
               <BaseSelect
                 v-model="startDatetime"
                 name="startDatetime"
-                placeholder="Choose Start Time"
+                placeholder="Choose start time"
                 :values="prodTimeSlots"
               />
               <BaseFieldErrorMessage :msg="errors?.start_datetime" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Prod. End Time" class="col-span-1" required>
+            <BaseFieldSet label="Production End Time" class="col-span-1" required>
               <BaseSelect
                 v-model="endDatetime"
                 name="endDatetime"
-                placeholder="Choose End Time"
+                placeholder="Choose end time"
                 :values="prodTimeSlots"
               />
               <BaseFieldErrorMessage :msg="errors?.end_datetime" />
             </BaseFieldSet>
 
-            <BaseFieldSet label="Prod. Submit Date" class="col-span-1" required>
+            <BaseFieldSet label="Production Date" class="col-span-1" required>
               <DatePicker v-model="publishDate">
                 <template #default="{ displayDate, onOpen }">
                   <button
                     type="button"
-                    class="z-0! flex w-full cursor-pointer items-center justify-between rounded-lg bg-gray-100 px-3.5 py-2 text-sm"
+                    class="z-0! flex w-full cursor-pointer items-center justify-between rounded-lg border border-gray-200 bg-gray-100 px-3.5 py-2 text-sm"
                     @click.stop="onOpen"
                   >
                     <span class="text-gray-500"> {{ displayDate }}</span>
@@ -391,9 +387,19 @@ const onSubmit = handleSubmit(async (formdata) => {
                 :model-value="autoSelectOptions?.autoSelectProject?.name || 'N/A'"
                 name="project"
                 placeholder="Project"
-                enable-search
+                show-auto-check
               />
               <BaseFieldErrorMessage :msg="errors?.project_id" />
+            </BaseFieldSet>
+
+            <BaseFieldSet label="Joborder Qty" show-as-optional>
+              <BaseInput
+                :disabled="true"
+                :model-value="autoSelectOptions?.autoSelectWorkorder?.qty || 'N/A'"
+                name="joborder"
+                placeholder="Joborder Qty"
+                show-auto-check
+              />
             </BaseFieldSet>
 
             <BaseFieldSet label="Prod. Output Actual">
@@ -414,6 +420,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 :model-value="`${calculateYield}%`"
                 name="yield"
                 placeholder="Yield Output"
+                show-auto-check
               />
               <BaseFieldErrorMessage :msg="errors?.output_yield" />
             </BaseFieldSet>
@@ -424,6 +431,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 :model-value="autoSelectOptions?.autoSelectProject?.unit_per_hour || 0"
                 name="uph"
                 placeholder="Plan UPH"
+                show-auto-check
               />
             </BaseFieldSet>
 
@@ -434,6 +442,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 :disabled="true"
                 name="downtime"
                 placeholder="Downtime minutes"
+                show-auto-check
               />
               <BaseFieldErrorMessage :msg="errors?.downtime_minutes" />
             </BaseFieldSet>
@@ -445,6 +454,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 :model-value="calculateCT"
                 name="cycle_time"
                 placeholder="Cycle Time ..."
+                show-auto-check
               />
               <BaseFieldErrorMessage :msg="errors?.cycle_time" />
             </BaseFieldSet>
@@ -456,6 +466,7 @@ const onSubmit = handleSubmit(async (formdata) => {
                 :model-value="calculateOR"
                 name="operation_ratio"
                 placeholder="Operational Ratio ..."
+                show-auto-check
               />
               <BaseFieldErrorMessage :msg="errors?.operation_ratio" />
             </BaseFieldSet>
