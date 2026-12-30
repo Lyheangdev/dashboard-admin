@@ -86,13 +86,6 @@ watch(
       });
       return;
     }
-
-    if (wasConnected === false) {
-      showToast({
-        type: 'success',
-        message: 'SSE connection restored successfully.',
-      });
-    }
   },
 );
 
